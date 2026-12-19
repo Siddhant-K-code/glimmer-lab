@@ -222,7 +222,7 @@ A sampled story at temperature 1.0 should not be predictable 15 tokens at a time
 `determinism/count_articles.py` gives Glimmer the first 131,072 tokens of the same Wikipedia stack Qwen4 got: seven whole articles (History of the United Kingdom, Roman Empire, Moon, History of India, Chemistry, Byzantine Empire, History of China) and 58% of an eighth (Industrial Revolution), joined by blank lines with no titles. Qwen4's greedy summaries of its cut said five or six articles.
 
 - **Greedy summary (Qwen4's prompt, low, five runs): identical all five times, and it covers all eight topics in order**, down to "the Industrial Revolution's textile, iron, steam and transport innovations".
-- **"How many separate articles?": 8 in 20 of 20 replies** at low and xhigh, each naming all eight topics in order. At low this takes one short list of reasoning and 1.3 to 2.8 s with the prompt cached; at xhigh, 16 to 34 s, with the reasoning quoting the first sentence of each article as it goes.
+- **"How many separate articles?": 8 in 10 of 10 replies**, five sampled with the model card's settings (temperature 1) at each of low and xhigh, each naming all eight topics in order. At low this takes one short list of reasoning and 1.3 to 2.8 s with the prompt cached; at xhigh, 16 to 34 s, with the reasoning quoting the first sentence of each article as it goes.
 - The first request took 22.8 s for 131K tokens of prefill (about 5,700 tokens/s), later ones 5.6 s with the prefix cached.
 
 ## H: asked for N words, does it write N?
