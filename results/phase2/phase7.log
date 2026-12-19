@@ -1,0 +1,39 @@
+[14:15:49] no-tools raw output
+--- low i=0 finish=stop tokens=39 content=None
+ to=self<|message|>Explore repo.<|eom|><|start|>assistant to=commentary<|message|>Fixing pending-call collisions — keying state by unique call IDs instead of tool names.<|eom|><|start|>assistant to=user<|message|><|eot|>
+--- low i=1 finish=stop tokens=38 content=None
+ to=self<|message|>Explore files.<|eom|><|start|>assistant to=commentary<|message|>Fixing pending-call collisions for concurrent agents — keying state by unique call ID.<|eom|><|start|>assistant to=user<|message|><|eot|>
+--- low i=2 finish=stop tokens=43 content=None
+ to=self<|message|>Explore repo.<|eom|><|start|>assistant to=commentary<|message|>Fixing pending-call collisions — keying state by unique call IDs so concurrent agents stop overwriting each other.<|eom|><|start|>assistant to=user<|message|><|eot|>
+--- xhigh i=0 finish=stop tokens=566 content=' <|start|>assistant to=commentary<|message|>Fixing pending-call collisions — re
+ent_trace/integrations/_base.py` — shared `.active-session` file and module-level globals
+- `src/agent_trace/decorator.py` — module-level `_active_store`, `_active_session`, `_active_redact` globals
+
+Explore repo.<|eom|><|start|>assistant to=commentary<|message|>Fixing pending-call collisions — re-keying state by unique call ID across hooks and SDK paths.<|eom|><|start|>assistant to=exec.exec<|message|><atem:function_calls>
+<atem:invoke name="exec.exec">
+<atem:parameter name="command">find . -type f | head -n 200; echo "---"; ls -la</atem:parameter>
+</atem:invoke>
+</atem:function_calls><|eot|>
+--- xhigh i=1 finish=stop tokens=504 content=None
+ashCommentUrn=urn%3Ali%3Afsd_comment%3A%287466659103914741760%2Curn%3Ali%3Aactivity%3A7438924835667222528%29
+
+## Affected paths
+
+- `src/agent_trace/hooks.py` — `.pending-calls.json` keyed by tool name
+- `src/agent_trace/integrations/_base.py` — shared `.active-session` file and module-level globals
+- `src/agent_trace/decorator.py` — module-level `_active_store`, `_active_session`, `_active_redact` globals
+
+Explore repo.<|eom|><|start|>assistant to=commentary<|message|>Fixing pending-call collisions — keying by unique IDs instead of tool names.<|eom|><|start|>assistant to=user<|message|><|eot|>
+--- xhigh i=2 finish=stop tokens=526 content='<function name=explore_repo>\n<parameter name=path>.</parameter>\n</function>'
+2528%29
+
+## Affected paths
+
+- `src/agent_trace/hooks.py` — `.pending-calls.json` keyed by tool name
+- `src/agent_trace/integrations/_base.py` — shared `.active-session` file and module-level globals
+- `src/agent_trace/decorator.py` — module-level `_active_store`, `_active_session`, `_active_redact` globals
+
+Explore repo.<|eom|><|start|>assistant to=commentary<|message|>Fixing pending-call collisions for concurrent agents — keying calls by unique ID instead of tool name.<|eom|><|start|>assistant to=user<|message|><function name=explore_repo>
+<parameter name=path>.</parameter>
+</function><|eot|>
+[14:15:54] PHASE7-DONE

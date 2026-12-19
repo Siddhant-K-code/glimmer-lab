@@ -1,0 +1,372 @@
+diff --git a/docs/commands.md b/docs/commands.md
+index 3882dae..91de341 100644
+--- a/docs/commands.md
++++ b/docs/commands.md
+@@ -183,12 +183,17 @@ opt-out and deletes the local anonymous installation ID. `DO_NOT_TRACK=1` or
+ ```
+ agent-strace import <path.jsonl> [--discover]
+ ```
+-Import a Claude Code JSONL session log. `--discover` lists available sessions in `~/.claude/projects/`. It lists only regular files, or symlinks to them, and skips entries it cannot read, such as a broken symlink. The imported session starts with a `session_start` event, which holds the `cwd` when the log records a working directory.
++Import a Claude Code JSONL session log only. It reads Claude Code
++transcripts, not Codex rollouts or GitHub Copilot `events.jsonl` files:
++those are refused, as described below, instead of being imported as an
++empty `claude-code` session. `--discover` lists available sessions in `~/.claude/projects/`. It lists only regular files, or symlinks to them, and skips entries it cannot read, such as a broken symlink. The imported session starts with a `session_start` event, which holds the `cwd` when the log records a working directory.
+ 
+ The session ID is the first `sessionId` in the log that is a usable session
+ ID: 1 to 128 ASCII letters, digits, dots, underscores or hyphens, starting
+ with a letter or digit. When the log has none, the ID is the file name without
+-`.jsonl`. When that is not usable either, `import` exits 1. If the trace
++`.jsonl`. A generic file name such as `events`, `session` or a `rollout-…`
++name is not a session ID, so when the file name is not usable or is
++generic, `import` exits 1. If the trace
+ directory already holds a session with that ID, `import` writes nothing,
+ prints `Session <id> is already imported; nothing written.` with the
+ session's directory, and exits 0, so importing the same file twice does not
+@@ -211,10 +216,24 @@ These errors print one line to stderr, exit 1 and write nothing:
+ - `Session log not found: <path>`: the log does not exist.
+ - `Cannot read session log <path>: <reason>`: the log cannot be read, for
+   example because it is a directory, a symlink loop or a file you cannot read.
++- `Cannot import <path>: this is a Codex rollout; import reads Claude Code transcripts. Capture Codex with hooks: agent-strace setup --cli codex`: the first record is `session_meta`. Capture Codex sessions with hooks instead of importing rollouts.
++- `Cannot import <path>: this is a GitHub Copilot session; import reads Claude Code transcripts. Capture Copilot with hooks: agent-strace setup --cli copilot`: the first record is `session.start` with `producer: copilot-agent`. Capture Copilot sessions with hooks instead of importing `events.jsonl`.
++- `Cannot import <path>: no Claude Code transcript records in the log`: no
++  line is a Claude Code transcript record, that is a `user`, `assistant`,
++  `system` or `summary` line with a `sessionId`. A real transcript that
++  also holds other lines still imports.
++- `Cannot import <path>: file name '<name>' is too generic to use as a session ID`: the log holds no usable `sessionId` and the file name is a generic name such as `events`, `session` or a `rollout-…` name.
+ - `Cannot import <path>: <reason>`: neither the log nor its file name holds a
+   usable session ID, or the trace store refuses the session, for example
+   because it was erased.
+ 
++Compatibility: files that used to "import" as empty sessions now fail
++with exit 1. That covers Codex rollouts and Copilot `events.jsonl`
++files, which were written as empty `claude-code` sessions with 0 tool
++calls, 0 LLM requests and 0 tokens, and any other file with no Claude
++Code transcript records. Importing one of them no longer writes a
++session; use the hook capture named in the error instead.
++
+ Claude Code writes one log line per content block of a model response and
+ repeats the response's token usage on each. The import keeps that usage once,
+ on the response's last line, so token totals, request counts and
+diff --git a/src/agent_trace/jsonl_import.py b/src/agent_trace/jsonl_import.py
+index a6c0786..924bb00 100755
+--- a/src/agent_trace/jsonl_import.py
++++ b/src/agent_trace/jsonl_import.py
+@@ -32,6 +32,29 @@ _TOKEN_KEYS = (
+     "cache_read_input_tokens",
+ )
+ 
++# Entry types Claude Code writes on lines that carry a ``sessionId``. A
++# file with no such line is not a Claude Code transcript, so importing it
++# would only write an empty session. Other Claude entry types (for
++# example ``queue-operation``) do not count on their own.
++_CLAUDE_ENTRY_TYPES = frozenset({"user", "assistant", "system", "summary"})
++
++# File-name stems that describe a transcript in general, not a session.
++# Falling back to one of these (a Copilot ``events.jsonl`` is the case
++# that prompted this) would give unrelated imports the same session ID.
++_GENERIC_FILE_STEMS = frozenset({
++    "event", "events",
++    "session", "sessions",
++    "transcript", "transcripts",
++    "log", "logs",
++    "rollout", "rollouts",
++    "claude", "claude-code",
++    "codex",
++    "copilot", "copilot-agent",
++    "import",
++    "data", "output", "result", "results",
++    "unknown", "default", "untitled", "new",
++})
++
+ 
+ def _token_count(value: object) -> int:
+     """Return ``value`` if it is an int >= 0 and not a bool, else 0.
+@@ -89,6 +112,41 @@ def _usable_session_id(value: object) -> str:
+         return ""
+ 
+ 
++def _is_generic_stem(stem: str) -> bool:
++    """Return True if ``stem`` names a transcript in general, not a session.
++
++    A ``rollout-...`` stem is a Codex rollout file name, not a session ID,
++    however usable its characters are.
++    """
++    lowered = stem.lower()
++    return lowered in _GENERIC_FILE_STEMS or lowered.startswith(("rollout-", "rollout_"))
++
++
++def _unsupported_format(raw: dict[str, Any]) -> str | None:
++    """Return why ``raw`` is a known non-Claude format, else ``None``.
++
++    Only the first record is checked: a Codex rollout opens with
++    ``session_meta`` and a Copilot ``events.jsonl`` opens with
++    ``session.start`` produced by ``copilot-agent``. The producer sits in
++    ``data`` in the files Copilot writes, so look at the top level too.
++    """
++    entry_type = raw.get("type")
++    if entry_type == "session_meta":
++        return (
++            "this is a Codex rollout; import reads Claude Code transcripts. "
++            "Capture Codex with hooks: agent-strace setup --cli codex"
++        )
++    if entry_type == "session.start":
++        for container in (raw, raw.get("data"), raw.get("payload")):
++            if isinstance(container, dict) and container.get("producer") == "copilot-agent":
++                return (
++                    "this is a GitHub Copilot session; import reads Claude Code "
++                    "transcripts. Capture Copilot with hooks: "
++                    "agent-strace setup --cli copilot"
++                )
++    return None
++
++
+ def _resolve(path: str | Path) -> Path:
+     try:
+         return Path(path).expanduser().resolve()
+@@ -307,8 +365,10 @@ def import_jsonl(
+     OSError
+         The log cannot be opened or read.
+     ValueError
+-        Neither the log nor its file name holds a usable session ID, or the
+-        store refuses the session.
++        The first record is a Codex rollout or a Copilot session, no line
++        is a Claude Code transcript record, the log or its file name holds
++        no usable session ID (a generic file name such as ``events`` does
++        not count), or the store refuses the session.
+     """
+     if store is None:
+         store = TraceStore(resolve_trace_dir(trace_dir))
+@@ -332,6 +392,8 @@ def _import_jsonl(
+     first_ts = 0.0
+     last_ts = 0.0
+     entries: list[dict[str, Any]] = []
++    seen_first_record = False
++    has_claude_record = False
+ 
+     for line in _log_lines(path):
+         line = line.strip()
+@@ -348,6 +410,15 @@ def _import_jsonl(
+         if not isinstance(raw, dict) or _too_deep(raw):
+             continue
+ 
++        if not seen_first_record:
++            seen_first_record = True
++            unsupported = _unsupported_format(raw)
++            if unsupported is not None:
++                raise ValueError(unsupported)
++
++        if isinstance(raw.get("type"), str) and raw["type"] in _CLAUDE_ENTRY_TYPES and "sessionId" in raw:
++            has_claude_record = True
++
+         # Skip queue operations
+         if raw.get("type") in ("queue-operation",):
+             continue
+@@ -368,11 +439,19 @@ def _import_jsonl(
+             extra_meta["git_branch"] = raw.get("gitBranch", "")
+             extra_meta["version"] = raw.get("version", "")
+ 
++    if not has_claude_record:
++        raise ValueError("no Claude Code transcript records in the log")
++
+     # Only Claude's own sessionId becomes gen_ai.conversation.id; the file-name
+     # fallback below is not a native conversation ID.
+     conversation_id = session_id
+     if not session_id:
+-        session_id = _usable_session_id(path.stem)
++        stem_id = _usable_session_id(path.stem)
++        if stem_id and _is_generic_stem(path.stem):
++            raise ValueError(
++                f"file name {path.stem!r} is too generic to use as a session ID"
++            )
++        session_id = stem_id
+     if not session_id:
+         raise ValueError("no usable session ID in the log or the file name")
+ 
+diff --git a/tests/test_jsonl_import.py b/tests/test_jsonl_import.py
+index f992a00..2f8dffc 100644
+--- a/tests/test_jsonl_import.py
++++ b/tests/test_jsonl_import.py
+@@ -430,14 +430,16 @@ class TestJSONLImport(unittest.TestCase):
+         meta = self.store.load_meta(session_id)
+         self.assertEqual(meta.conversation_id, native)
+ 
+-    def test_import_without_session_id_has_no_conversation_id(self):
++    def test_import_without_session_id_is_refused(self):
++        # A line with no sessionId is not a Claude transcript record, so
++        # the file-name fallback must not invent a session for it.
+         path = self._write_jsonl([
+             {"type": "user", "timestamp": "2025-01-01T00:00:00Z",
+              "message": {"role": "user", "content": "Hi"}, "uuid": "u1"},
+         ])
+-        session_id = import_jsonl(path, store=self.store)
+-        self.assertEqual(session_id, "session")
+-        self.assertEqual(self.store.load_meta(session_id).conversation_id, "")
++        with self.assertRaisesRegex(ValueError, "no Claude Code transcript records"):
++            import_jsonl(path, store=self.store)
++        self.assertFalse(self.store.session_exists("session"))
+ 
+     def _reimport_log(self):
+         return self._write_jsonl([
+@@ -897,16 +899,22 @@ class TestMalformedLog(unittest.TestCase):
+                 self.assertEqual(self._meta(later)["conversation_id"], later)
+ 
+     def test_no_usable_session_id_fails_with_one_line(self):
+-        for name, line in (("has space.jsonl", _entry(None)), ("has space.jsonl", _entry("../evil")),
+-                           ("b" * 200 + ".jsonl", _entry(None))):
++        # A line with no sessionId is not a Claude record at all, so it
++        # fails before the session-ID fallback; a line whose sessionId is
++        # unusable still counts, and then the unusable file name fails.
++        for name, line, reason in (
++            ("has space.jsonl", _entry(None), "no Claude Code transcript records in the log"),
++            ("has space.jsonl", _entry("../evil"),
++             "no usable session ID in the log or the file name"),
++            ("b" * 200 + ".jsonl", _entry(None), "no Claude Code transcript records in the log"),
++        ):
+             with self.subTest(name=name, line=line):
+                 path = self._write(name, [line])
+ 
+                 code, err = self._cli(path)
+ 
+                 self.assertEqual(code, 1)
+-                self.assertEqual(
+-                    err, f"Cannot import {path}: no usable session ID in the log or the file name\n")
++                self.assertEqual(err, f"Cannot import {path}: {reason}\n")
+                 self.assertEqual(self._session_dirs(), [])
+ 
+     def test_usable_session_id_imports_with_an_unusable_file_name(self):
+@@ -915,6 +923,113 @@ class TestMalformedLog(unittest.TestCase):
+         self.assertEqual(code, 0)
+         self.assertEqual(self._session_dirs(), ["okid2"])
+ 
++    def test_codex_rollout_is_refused_before_writing(self):
++        path = self._write("rollout-2026-01-02T00-00-00-019a0000.jsonl", [
++            {"type": "session_meta", "timestamp": "2026-01-02T00:00:00Z",
++             "payload": {"id": "019a0000", "timestamp": "2026-01-02T00:00:00Z", "cwd": "/w"}},
++            {"type": "event_msg", "timestamp": "2026-01-02T00:00:01Z",
++             "payload": {"type": "item_completed",
++                         "item": {"type": "CommandExecution", "command": ["ls"]}}},
++        ])
++
++        code, err = self._cli(path)
++
++        self.assertEqual(code, 1)
++        self.assertEqual(
++            err,
++            f"Cannot import {path}: this is a Codex rollout; import reads "
++            "Claude Code transcripts. Capture Codex with hooks: "
++            "agent-strace setup --cli codex\n")
++        self.assertEqual(self._session_dirs(), [])
++
++    def test_codex_rollout_after_skipped_lines_is_still_refused(self):
++        path = self._write("rollout-1.jsonl", b"\nnot json\n"
++                           + json.dumps({"type": "session_meta", "payload": {"id": "x"}}).encode()
++                           + b"\n")
++
++        code, err = self._cli(path)
++
++        self.assertEqual(code, 1)
++        self.assertIn("Codex rollout", err)
++        self.assertEqual(self._session_dirs(), [])
++
++    def test_copilot_events_is_refused_before_writing(self):
++        records = [
++            {"type": "session.start", "timestamp": "2026-01-02T00:00:00Z",
++             "data": {"producer": "copilot-agent", "startTime": "2026-01-02T00:00:00Z",
++                      "context": {"cwd": "/w"}}},
++            {"type": "user.message", "timestamp": "2026-01-02T00:00:01Z",
++             "data": {"content": "hello"}},
++            {"type": "tool.execution_start", "timestamp": "2026-01-02T00:00:02Z",
++             "data": {"toolCallId": "t1", "toolName": "bash", "arguments": {}}},
++        ]
++        for producer_location in ("data", "top"):
++            with self.subTest(producer_location=producer_location):
++                shutil.rmtree(self.trace, ignore_errors=True)
++                if producer_location == "top":
++                    records[0] = {**records[0], "producer": "copilot-agent"}
++                    del records[0]["data"]["producer"]
++                path = self._write("events.jsonl", records)
++
++                code, err = self._cli(path)
++
++                self.assertEqual(code, 1)
++                self.assertEqual(
++                    err,
++                    f"Cannot import {path}: this is a GitHub Copilot session; "
++                    "import reads Claude Code transcripts. Capture Copilot with "
++                    "hooks: agent-strace setup --cli copilot\n")
++                self.assertEqual(self._session_dirs(), [])
++
++    def test_file_with_no_claude_records_fails_without_a_session(self):
++        for name, data in (
++            ("empty.jsonl", b""),
++            ("blank.jsonl", b"\n\n"),
++            ("unknown.jsonl", [{"type": "mystery", "sessionId": "x1"}]),
++            ("no-id.jsonl", [{"type": "user", "message": {"content": "hi"}}]),
++            ("queue-only.jsonl", [{"type": "queue-operation", "sessionId": "x1"}]),
++        ):
++            with self.subTest(name=name):
++                shutil.rmtree(self.trace, ignore_errors=True)
++                path = self._write(name, data)
++
++                code, err = self._cli(path)
++
++                self.assertEqual(code, 1)
++                self.assertEqual(
++                    err,
++                    f"Cannot import {path}: no Claude Code transcript records in the log\n")
++                self.assertEqual(self._session_dirs(), [])
++
++    def test_claude_transcript_with_unknown_lines_still_imports(self):
++        path = self._write("mixed1.jsonl", [
++            {"type": "mystery", "sessionId": "mixed1"},
++            _entry("mixed1"),
++            {"type": "future-thing", "sessionId": "mixed1"},
++        ])
++
++        code, err = self._cli(path)
++
++        self.assertEqual(code, 0, err)
++        self.assertEqual(self._session_dirs(), ["mixed1"])
++        self.assertEqual(self._prompts("mixed1"), ["hello"])
++
++    def test_generic_file_name_is_not_used_as_a_session_id(self):
++        for name in ("events.jsonl", "session.jsonl", "transcript.jsonl",
++                     "rollout-2026-01-02.jsonl", "Events.jsonl"):
++            with self.subTest(name=name):
++                shutil.rmtree(self.trace, ignore_errors=True)
++                path = self._write(name, [_entry(123)])
++
++                code, err = self._cli(path)
++
++                self.assertEqual(code, 1)
++                self.assertEqual(
++                    err,
++                    f"Cannot import {path}: file name {Path(name).stem!r} is too "
++                    "generic to use as a session ID\n")
++                self.assertEqual(self._session_dirs(), [])
++
+     def test_erased_session_fails_with_one_line(self):
+         path = self._write("er1.jsonl", [_entry("erased1")])
+         with mock.patch.dict(os.environ, {"AGENT_STRACE_TENANT_ID": "t1"}):
+@@ -1017,14 +1132,17 @@ class TestMalformedLog(unittest.TestCase):
+                 over = _with_field(1, "message.content.1.input", _nested(kind, 65 - 4))
+                 self.assertEqual(self._session(over), self._session(without))
+ 
+-    def test_log_of_only_unusable_lines_imports_as_an_empty_session(self):
++    def test_log_of_only_unusable_lines_fails_without_a_session(self):
+         path = self._write("empty2.jsonl", b'not json\n[1]\n'
+                            b'{"type":"user","sessionId":"x1","message":{"content":"\xff"}}\n'
+                            b'{"type":"user","sessionId":"x1","message":{"content":"caf\xc3')
+ 
+-        self.assertEqual(self._import(path), "empty2")
+-        self.assertEqual(len(self._events("empty2")), 2)
+-        self.assertNotIn("conversation_id", self._meta("empty2"))
++        code, err = self._cli(path)
++
++        self.assertEqual(code, 1)
++        self.assertEqual(
++            err, f"Cannot import {path}: no Claude Code transcript records in the log\n")
++        self.assertEqual(self._session_dirs(), [])
+ 
+     @unittest.skipIf(os.name == "nt", "POSIX file modes and symlinks")
+     @unittest.skipIf(hasattr(os, "geteuid") and os.geteuid() == 0, "root ignores file modes")

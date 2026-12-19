@@ -1,0 +1,286 @@
+{
+  "schema_version": "1",
+  "run_id": "meeting-schema-2k-autoregressive",
+  "collected_at": "2026-12-19T13:07:49.195697Z",
+  "plan": {
+    "schema_version": "1",
+    "provider": "vllm-box",
+    "method": "POST",
+    "endpoint_origin": "http://127.0.0.1:18000",
+    "endpoint_path": "/v1/chat/completions",
+    "endpoint_query_keys": [],
+    "model_id": "muse-glimmer-1.5",
+    "model_revision": null,
+    "credential_env_var": "NO_KEY",
+    "credential_header_name": "Authorization",
+    "header_names": [
+      "Accept",
+      "Authorization",
+      "Content-Type"
+    ],
+    "messages": [
+      {
+        "role": "user",
+        "characters": 8277,
+        "content_sha256": "sha256:6996b35390e06a37bd38ebfe6ddf33d5dfae6ca5997aad6e95c892e0ff9f696c"
+      }
+    ],
+    "request_parameters": {
+      "logprobs": true,
+      "max_tokens": 2048,
+      "model": "muse-glimmer-1.5",
+      "stream": true,
+      "temperature": 0.0,
+      "top_logprobs": 20
+    },
+    "provider_extensions": {
+      "reasoning_effort": "low"
+    },
+    "finish_reasons": {
+      "failure": [
+        "model_context_window_exceeded",
+        "network_error"
+      ],
+      "terminal": [
+        "content_filter",
+        "function_call",
+        "length",
+        "sensitive",
+        "stop",
+        "tool_calls"
+      ]
+    },
+    "request_timeout_seconds": 600.0,
+    "retained_event_limit": 20000,
+    "command": [
+      "llmtracefx-optimizer",
+      "workloads",
+      "run-api",
+      "--matrix",
+      "/home/riftuser/lab/ltfx/matrix-pack/manifest.json",
+      "--run-id",
+      "meeting-schema-2k-autoregressive",
+      "--provider",
+      "vllm-box",
+      "--endpoint",
+      "http://127.0.0.1:18000/v1/chat/completions",
+      "--model-id",
+      "muse-glimmer-1.5",
+      "--api-key-env",
+      "NO_KEY",
+      "--request-timeout",
+      "600.0",
+      "--max-stream-events",
+      "10000",
+      "--temperature",
+      "0.0",
+      "--top-logprobs",
+      "20",
+      "--reasoning-effort",
+      "low"
+    ],
+    "config_hash": "sha256:735df6b0034a5796426f4cf6a38b1eaa5fdbb394d68e516233dbe039a9bbec29",
+    "workload_hash": "sha256:6996b35390e06a37bd38ebfe6ddf33d5dfae6ca5997aad6e95c892e0ff9f696c"
+  },
+  "success": true,
+  "response_id": "chatcmpl-9fdc2871abba8d66",
+  "provider_request_id": null,
+  "response_model": "muse-glimmer-1.5",
+  "system_fingerprint": "vllm-0.35.0-1aa7a494",
+  "response_provider": null,
+  "finish_reason": "stop",
+  "finish_reason_classification": "terminal",
+  "finish_reason_code": "stop",
+  "usage": {
+    "reported": false,
+    "provenance": "provider_reported",
+    "prompt_tokens": null,
+    "completion_tokens": null,
+    "total_tokens": null,
+    "cached_prompt_tokens": null,
+    "reasoning_tokens": null,
+    "cache_write_tokens": null,
+    "cost_usd": null,
+    "malformed_fields": []
+  },
+  "timeline": {
+    "clock": "monotonic_client_perf_counter",
+    "provenance": "measured_wall_clock",
+    "response_headers_offset_ms": 16.667360000610643,
+    "first_body_chunk_offset_ms": 34.80822300025466,
+    "first_content_token_offset_ms": 226.2672830001975,
+    "last_event_offset_ms": 288.6622220003119,
+    "completed_offset_ms": 288.7494280003011,
+    "events": [
+      {
+        "index": 0,
+        "offset_ms": 34.80822300025466,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 1,
+        "offset_ms": 35.354979000658204,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 2,
+        "offset_ms": 51.69124300027761,
+        "kind": "reasoning",
+        "characters": 24
+      },
+      {
+        "index": 3,
+        "offset_ms": 67.506568000681,
+        "kind": "reasoning",
+        "characters": 23
+      },
+      {
+        "index": 4,
+        "offset_ms": 84.47679300024902,
+        "kind": "reasoning",
+        "characters": 61
+      },
+      {
+        "index": 5,
+        "offset_ms": 99.19110000009823,
+        "kind": "reasoning",
+        "characters": 45
+      },
+      {
+        "index": 6,
+        "offset_ms": 116.39744300009625,
+        "kind": "reasoning",
+        "characters": 69
+      },
+      {
+        "index": 7,
+        "offset_ms": 131.26659499994275,
+        "kind": "reasoning",
+        "characters": 43
+      },
+      {
+        "index": 8,
+        "offset_ms": 145.18587600014143,
+        "kind": "reasoning",
+        "characters": 10
+      },
+      {
+        "index": 9,
+        "offset_ms": 161.63886000049388,
+        "kind": "reasoning",
+        "characters": 22
+      },
+      {
+        "index": 10,
+        "offset_ms": 177.52116200063028,
+        "kind": "reasoning",
+        "characters": 19
+      },
+      {
+        "index": 11,
+        "offset_ms": 194.3886230001226,
+        "kind": "reasoning",
+        "characters": 59
+      },
+      {
+        "index": 12,
+        "offset_ms": 209.40093500030343,
+        "kind": "reasoning",
+        "characters": 16
+      },
+      {
+        "index": 13,
+        "offset_ms": 226.2672830001975,
+        "kind": "content",
+        "characters": 25
+      },
+      {
+        "index": 14,
+        "offset_ms": 242.13154100016254,
+        "kind": "content",
+        "characters": 40
+      },
+      {
+        "index": 15,
+        "offset_ms": 256.6742240005624,
+        "kind": "content",
+        "characters": 20
+      },
+      {
+        "index": 16,
+        "offset_ms": 273.968643000444,
+        "kind": "content",
+        "characters": 61
+      },
+      {
+        "index": 17,
+        "offset_ms": 288.3526760006134,
+        "kind": "content",
+        "characters": 16
+      },
+      {
+        "index": 18,
+        "offset_ms": 288.6622220003119,
+        "kind": "done",
+        "characters": 6
+      }
+    ],
+    "total_event_count": 19,
+    "retained_event_count": 19,
+    "dropped_event_count": 0,
+    "events_truncated": false,
+    "retained_event_limit": 20000
+  },
+  "statistics": {
+    "content_delta_count": 5,
+    "content_characters": 162,
+    "reasoning_delta_count": 12,
+    "reasoning_characters": 397,
+    "metadata_event_count": 2,
+    "comment_count": 0,
+    "inter_content_delta": {
+      "count": 4,
+      "mean_ms": 15.521348250103983,
+      "min_ms": 14.384033000169438,
+      "median_ms": 15.203470500182448,
+      "p95_ms": 17.2944189998816,
+      "max_ms": 17.2944189998816
+    },
+    "content_window_ms": 62.085393000415934,
+    "content_window_definition": "first content delta arrival to last content delta arrival, client-observed; excludes request, headers, leading metadata and the trailing usage/finish-reason/[DONE] events",
+    "content_delta_rate_per_second": 64.42739276810573,
+    "content_delta_rate_provenance": "derived",
+    "generation_window_ms": 236.66143300033582,
+    "generation_window_definition": "first generated event arrival, reasoning or content, to the last, client-observed; equals content_window_ms when no reasoning delta was streamed",
+    "provider_completion_tokens_per_second": null,
+    "provider_completion_tokens_per_second_note": "provider-reported completion tokens divided by generation_window_ms; mixed provenance. completion_tokens includes reasoning tokens where the provider counts them, so the wider generation window is the matching denominator. The window starts at the first generated delta, so that delta's own generation time is excluded, and when the delta count is far below completion_tokens the window endpoints are delta boundaries rather than token boundaries. Treat this as a coarse estimate, not a measured per-token rate.",
+    "provider_completion_tokens_per_second_unavailable_reason": "the provider reported no completion token count, so there is no provider token count to divide by the observed generation window",
+    "provider_visible_completion_tokens_per_second": null,
+    "provider_visible_completion_tokens_per_second_note": "(completion tokens minus provider-reported reasoning tokens) divided by content_window_ms; mixed provenance. It is null whenever the provider did not report a reasoning token count, because a missing count is not zero and assuming it were would inflate the visible rate."
+  },
+  "rate_limit_headers": {},
+  "route_headers": {},
+  "stream_terminated_with_done": true,
+  "stream_had_unterminated_event": false,
+  "reasoning_content_returned": true,
+  "reasoning_text_persisted": false,
+  "failure": null,
+  "stream_conformance": {
+    "status": "pass",
+    "rules_checked": [
+      "reasoning-in-content",
+      "buffered-stream"
+    ],
+    "findings": []
+  },
+  "logprobs": {
+    "top_logprobs": 20,
+    "positions_seen": 0,
+    "positions_recorded": 0,
+    "reasoning_positions_skipped": 97,
+    "error": "a stream chunk carried reasoning and answer text together, so its logprobs cannot be kept apart from the reasoning",
+    "positions": []
+  }
+}

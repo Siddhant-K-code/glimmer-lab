@@ -1,0 +1,311 @@
+diff --git a/.claude-plugin/marketplace.json b/.claude-plugin/marketplace.json
+index 3a04e2e..9037e35 100644
+--- a/.claude-plugin/marketplace.json
++++ b/.claude-plugin/marketplace.json
+@@ -10,7 +10,7 @@
+       "name": "agent-strace",
+       "source": "./",
+       "description": "Capture and investigate Claude Code agent sessions with local AgentTrace hooks.",
+-      "version": "0.121.1"
++      "version": "0.121.2"
+     }
+   ]
+ }
+diff --git a/.claude-plugin/plugin.json b/.claude-plugin/plugin.json
+index ef11ab5..729c4cb 100644
+--- a/.claude-plugin/plugin.json
++++ b/.claude-plugin/plugin.json
+@@ -1,7 +1,7 @@
+ {
+   "name": "agent-strace",
+   "displayName": "AgentTrace",
+-  "version": "0.121.1",
++  "version": "0.121.2",
+   "description": "Capture and investigate Claude Code agent sessions with local AgentTrace hooks, a trace analyst, and reusable skills.",
+   "author": {
+     "name": "Siddhant Khare",
+diff --git a/.github/plugin/marketplace.json b/.github/plugin/marketplace.json
+index 8fda694..2f86960 100644
+--- a/.github/plugin/marketplace.json
++++ b/.github/plugin/marketplace.json
+@@ -6,13 +6,13 @@
+   },
+   "metadata": {
+     "description": "GitHub Copilot CLI plugins for agent observability.",
+-    "version": "0.121.1"
++    "version": "0.121.2"
+   },
+   "plugins": [
+     {
+       "name": "agent-strace",
+       "description": "Capture, replay, and analyze GitHub Copilot CLI agent sessions.",
+-      "version": "0.121.1",
++      "version": "0.121.2",
+       "source": ".",
+       "author": {
+         "name": "Siddhant Khare",
+diff --git a/README.md b/README.md
+index 59bfd30..3eea5ec 100644
+--- a/README.md
++++ b/README.md
+@@ -263,7 +263,7 @@ Supported: OpenAI Agents SDK, LangChain, LangGraph, CrewAI, LiteLLM, Anthropic S
+ **GitHub Actions**: run evals in CI, post results to the step summary, fail on regression:
+ 
+ ```yaml
+-- uses: Siddhant-K-code/agent-trace@v0.121.1
++- uses: Siddhant-K-code/agent-trace@v0.121.2
+   with:
+     config: .agent-evals.yaml
+     baseline: .agent-evals-baseline.json
+diff --git a/docs/commands.md b/docs/commands.md
+index 3882dae..ee41e8c 100644
+--- a/docs/commands.md
++++ b/docs/commands.md
+@@ -183,7 +183,7 @@ opt-out and deletes the local anonymous installation ID. `DO_NOT_TRACK=1` or
+ ```
+ agent-strace import <path.jsonl> [--discover]
+ ```
+-Import a Claude Code JSONL session log. `--discover` lists available sessions in `~/.claude/projects/`. It lists only regular files, or symlinks to them, and skips entries it cannot read, such as a broken symlink. The imported session starts with a `session_start` event, which holds the `cwd` when the log records a working directory.
++Import a Claude Code JSONL session log only; it does not import Codex rollouts or Copilot CLI `events.jsonl` files. `--discover` lists available sessions in `~/.claude/projects/`. It lists only regular files, or symlinks to them, and skips entries it cannot read, such as a broken symlink. The imported session starts with a `session_start` event, which holds the `cwd` when the log records a working directory.
+ 
+ The session ID is the first `sessionId` in the log that is a usable session
+ ID: 1 to 128 ASCII letters, digits, dots, underscores or hyphens, starting
+@@ -214,6 +214,12 @@ These errors print one line to stderr, exit 1 and write nothing:
+ - `Cannot import <path>: <reason>`: neither the log nor its file name holds a
+   usable session ID, or the trace store refuses the session, for example
+   because it was erased.
++- `Cannot import <path>: is a Codex rollout; import reads Claude Code transcripts. Capture Codex with hooks: agent-strace setup --cli codex`: the file is a Codex rollout (`session_meta` first record).
++- `Cannot import <path>: is a Copilot CLI events file; import reads Claude Code transcripts. Capture Copilot with hooks: agent-strace setup --cli copilot`: the file is a Copilot CLI `events.jsonl` (`session.start` with `producer: copilot-agent`).
++- `Cannot import <path>: contains no Claude Code transcript records; import reads Claude Code transcripts`: no line is a Claude Code transcript record.
++
++Compatibility note: files that earlier versions imported as empty
++`claude-code` sessions now fail with exit 1 instead of writing a session.
+ 
+ Claude Code writes one log line per content block of a model response and
+ repeats the response's token usage on each. The import keeps that usage once,
+@@ -3086,7 +3092,7 @@ permissions:
+   pull-requests: write
+ 
+ steps:
+-  - uses: Siddhant-K-code/agent-trace@v0.121.1
++  - uses: Siddhant-K-code/agent-trace@v0.121.2
+     with:
+       config: .agent-evals.yaml
+       baseline: .agent-evals-baseline.json
+diff --git a/docs/review.md b/docs/review.md
+index 820edc9..0a4a23a 100644
+--- a/docs/review.md
++++ b/docs/review.md
+@@ -220,7 +220,7 @@ jobs:
+       - uses: actions/checkout@v4
+         with:
+           ref: ${{ github.event.pull_request.head.sha }}
+-      - uses: Siddhant-K-code/agent-trace@v0.121.1
++      - uses: Siddhant-K-code/agent-trace@v0.121.2
+         with:
+           run-eval: "false"
+           review: "true"
+diff --git a/examples/ci/agent-eval.yml b/examples/ci/agent-eval.yml
+index 27669b3..0da3690 100644
+--- a/examples/ci/agent-eval.yml
++++ b/examples/ci/agent-eval.yml
+@@ -34,7 +34,7 @@ jobs:
+       # Uses the reusable action bundled with agent-trace.
+       # Results appear in the GitHub Actions step summary automatically.
+       - name: Run agent-trace eval
+-        uses: Siddhant-K-code/agent-trace@v0.121.1
++        uses: Siddhant-K-code/agent-trace@v0.121.2
+         with:
+           baseline: .agent-traces/baselines/main.json
+           tolerance: "0.05"
+diff --git a/plugin.json b/plugin.json
+index 3a43c79..9f3dcba 100644
+--- a/plugin.json
++++ b/plugin.json
+@@ -1,7 +1,7 @@
+ {
+   "name": "agent-strace",
+   "description": "Capture, replay, and analyze GitHub Copilot CLI agent sessions.",
+-  "version": "0.121.1",
++  "version": "0.121.2",
+   "author": {
+     "name": "Siddhant Khare",
+     "email": "<redacted>"
+diff --git a/plugins/agent-strace-codex/.codex-plugin/plugin.json b/plugins/agent-strace-codex/.codex-plugin/plugin.json
+index 1313b90..2e28a76 100644
+--- a/plugins/agent-strace-codex/.codex-plugin/plugin.json
++++ b/plugins/agent-strace-codex/.codex-plugin/plugin.json
+@@ -1,6 +1,6 @@
+ {
+   "name": "agent-strace",
+-  "version": "0.121.1",
++  "version": "0.121.2",
+   "description": "Capture and investigate OpenAI Codex agent sessions with local AgentTrace hooks and a reusable skill.",
+   "author": {
+     "name": "Siddhant Khare",
+diff --git a/plugins/agent-strace/plugin.json b/plugins/agent-strace/plugin.json
+index e49cb02..5e5dbaf 100644
+--- a/plugins/agent-strace/plugin.json
++++ b/plugins/agent-strace/plugin.json
+@@ -2,7 +2,7 @@
+   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+   "name": "agent-strace",
+   "description": "Capture, replay, and analyze GitHub Copilot CLI agent sessions.",
+-  "version": "0.121.1",
++  "version": "0.121.2",
+   "author": {
+     "name": "Siddhant Khare",
+     "email": "<redacted>"
+diff --git a/server.json b/server.json
+index 0652dcd..0f7f97a 100644
+--- a/server.json
++++ b/server.json
+@@ -8,13 +8,13 @@
+     "source": "github"
+   },
+   "websiteUrl": "https://github.com/Siddhant-K-code/agent-trace/blob/main/docs/mcp.md",
+-  "version": "0.121.1",
++  "version": "0.121.2",
+   "packages": [
+     {
+       "registryType": "pypi",
+       "registryBaseUrl": "https://pypi.org",
+       "identifier": "agent-strace",
+-      "version": "0.121.1",
++      "version": "0.121.2",
+       "runtimeHint": "uvx",
+       "transport": {
+         "type": "stdio"
+diff --git a/src/agent_trace/__init__.py b/src/agent_trace/__init__.py
+index dcf1fa2..e6b3b56 100644
+--- a/src/agent_trace/__init__.py
++++ b/src/agent_trace/__init__.py
+@@ -2,7 +2,7 @@
+ 
+ from __future__ import annotations
+ 
+-__version__ = "0.121.1"
++__version__ = "0.121.2"
+ 
+ # The decorator API is exported lazily (PEP 562) so ``import agent_trace``
+ # stays cheap and does not load the store until a name is first used.
+diff --git a/src/agent_trace/jsonl_import.py b/src/agent_trace/jsonl_import.py
+index a6c0786..36e0f27 100755
+--- a/src/agent_trace/jsonl_import.py
++++ b/src/agent_trace/jsonl_import.py
+@@ -332,6 +332,8 @@ def _import_jsonl(
+     first_ts = 0.0
+     last_ts = 0.0
+     entries: list[dict[str, Any]] = []
++    seen_first_record = False
++    has_claude_record = False
+ 
+     for line in _log_lines(path):
+         line = line.strip()
+@@ -348,6 +350,26 @@ def _import_jsonl(
+         if not isinstance(raw, dict) or _too_deep(raw):
+             continue
+ 
++        if not seen_first_record:
++            seen_first_record = True
++            if raw.get("type") == "session_meta":
++                raise ValueError(
++                    "is a Codex rollout; import reads Claude Code transcripts. "
++                    "Capture Codex with hooks: agent-strace setup --cli codex"
++                )
++            data = raw.get("data")
++            producer = raw.get("producer")
++            if not isinstance(producer, str) and isinstance(data, dict):
++                producer = data.get("producer")
++            if raw.get("type") == "session.start" and producer == "copilot-agent":
++                raise ValueError(
++                    "is a Copilot CLI events file; import reads Claude Code transcripts. "
++                    "Capture Copilot with hooks: agent-strace setup --cli copilot"
++                )
++
++        if raw.get("type") in ("user", "assistant", "system", "summary"):
++            has_claude_record = True
++
+         # Skip queue operations
+         if raw.get("type") in ("queue-operation",):
+             continue
+@@ -368,6 +390,12 @@ def _import_jsonl(
+             extra_meta["git_branch"] = raw.get("gitBranch", "")
+             extra_meta["version"] = raw.get("version", "")
+ 
++    if not has_claude_record:
++        raise ValueError(
++            "contains no Claude Code transcript records; "
++            "import reads Claude Code transcripts"
++        )
++
+     # Only Claude's own sessionId becomes gen_ai.conversation.id; the file-name
+     # fallback below is not a native conversation ID.
+     conversation_id = session_id
+diff --git a/tests/test_jsonl_import.py b/tests/test_jsonl_import.py
+index f992a00..043cdbe 100644
+--- a/tests/test_jsonl_import.py
++++ b/tests/test_jsonl_import.py
+@@ -1017,14 +1017,58 @@ class TestMalformedLog(unittest.TestCase):
+                 over = _with_field(1, "message.content.1.input", _nested(kind, 65 - 4))
+                 self.assertEqual(self._session(over), self._session(without))
+ 
+-    def test_log_of_only_unusable_lines_imports_as_an_empty_session(self):
++    def test_log_of_only_unusable_lines_fails_with_one_line(self):
+         path = self._write("empty2.jsonl", b'not json\n[1]\n'
+                            b'{"type":"user","sessionId":"x1","message":{"content":"\xff"}}\n'
+                            b'{"type":"user","sessionId":"x1","message":{"content":"caf\xc3')
+ 
+-        self.assertEqual(self._import(path), "empty2")
+-        self.assertEqual(len(self._events("empty2")), 2)
+-        self.assertNotIn("conversation_id", self._meta("empty2"))
++        code, err = self._cli(path)
++
++        self.assertEqual(code, 1)
++        self.assertEqual(
++            err,
++            f"Cannot import {path}: contains no Claude Code transcript records; "
++            "import reads Claude Code transcripts\n",
++        )
++        self.assertEqual(self._session_dirs(), [])
++
++    def test_codex_rollout_is_refused_before_writing(self):
++        path = self._write("rollout-1.jsonl", [
++            {"type": "session_meta", "payload": {"id": "cx1"}},
++            {"type": "response_item", "payload": {"type": "function_call"}},
++        ])
++
++        code, err = self._cli(path)
++
++        self.assertEqual(code, 1)
++        self.assertEqual(
++            err,
++            f"Cannot import {path}: is a Codex rollout; import reads Claude Code "
++            "transcripts. Capture Codex with hooks: agent-strace setup --cli codex\n",
++        )
++        self.assertEqual(self._session_dirs(), [])
++
++    def test_copilot_events_file_is_refused_before_writing(self):
++        for name, first in (
++            ("events.jsonl", {"type": "session.start", "producer": "copilot-agent"}),
++            ("events.jsonl", {"type": "session.start", "data": {"producer": "copilot-agent"}}),
++        ):
++            with self.subTest(first=first):
++                path = self._write(name, [first, {"type": "user.message"}])
++                code, err = self._cli(path)
++                self.assertEqual(code, 1)
++                self.assertIn("is a Copilot CLI events file", err)
++                self.assertIn("agent-strace setup --cli copilot", err)
++                self.assertEqual(self._session_dirs(), [])
++
++    def test_file_with_no_claude_records_does_not_use_file_stem(self):
++        path = self._write("events.jsonl", [{"type": "something_else", "sessionId": "x"}])
++
++        code, err = self._cli(path)
++
++        self.assertEqual(code, 1)
++        self.assertIn("contains no Claude Code transcript records", err)
++        self.assertEqual(self._session_dirs(), [])
+ 
+     @unittest.skipIf(os.name == "nt", "POSIX file modes and symlinks")
+     @unittest.skipIf(hasattr(os, "geteuid") and os.geteuid() == 0, "root ignores file modes")

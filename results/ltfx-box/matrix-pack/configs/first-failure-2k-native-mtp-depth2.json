@@ -1,0 +1,27 @@
+{
+  "run_id": "first-failure-2k-native-mtp-depth2",
+  "command": [
+    "llmtracefx-optimizer",
+    "native-mtp",
+    "collect",
+    "--run-id",
+    "first-failure-2k-native-mtp-depth2",
+    "--target-model-path",
+    "<TARGET_MODEL_PATH>",
+    "--mtp-sidecar-path",
+    "<MTP_SIDECAR_PATH>",
+    "--model-id",
+    "muse-glimmer-1.5",
+    "--prompt-file",
+    "/home/riftuser/lab/ltfx/matrix-pack/prompts/first-failure-2k.txt",
+    "--output-dir",
+    "/home/riftuser/lab/ltfx/matrix-pack/runs/first-failure-2k-native-mtp-depth2",
+    "--max-tokens",
+    "2048",
+    "--configured-depth",
+    "2"
+  ],
+  "results_dir": "/home/riftuser/lab/ltfx/matrix-pack/runner/first-failure-2k-native-mtp-depth2",
+  "warmup_repetitions": 0,
+  "measured_repetitions": 1
+}

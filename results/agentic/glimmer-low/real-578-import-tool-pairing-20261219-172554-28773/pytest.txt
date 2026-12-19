@@ -1,0 +1,141 @@
+............................................................................... [ 48%]
+....................F......................... [ 76%]
+...............................F.......                                                                 [100%]
+=================================== FAILURES ===================================
+____________ TestJSONLImport.test_failed_tool_result_keeps_is_error ____________
+
+self = <tests.test_jsonl_import.TestJSONLImport testMethod=test_failed_tool_result_keeps_is_error>
+
+    def test_failed_tool_result_keeps_is_error(self):
+        path = self._write_jsonl([
+            {
+                "type": "user",
+                "sessionId": "err1",
+                "timestamp": "2025-01-01T00:00:00Z",
+                "message": {"role": "user", "content": [
+                    {"type": "tool_result", "tool_use_id": "t1", "content": "boom", "is_error": True},
+                    {"type": "tool_result", "tool_use_id": "t2", "content": "ok"},
+                ]},
+                "uuid": "u1",
+            },
+        ])
+    
+        session_id = import_jsonl(path, store=self.store)
+        results = {
+            event.data["tool_use_id"]: event.data
+            for event in self.store.load_events(session_id)
+            if event.event_type == EventType.TOOL_RESULT
+        }
+    
+>       self.assertIs(results["t1"]["is_error"], True)
+                      ^^^^^^^^^^^^^
+E       KeyError: 't1'
+
+tests/test_jsonl_import.py:70: KeyError
+__ TestImportedToolResults.test_a_result_pairs_only_within_its_context_stream __
+
+self = <tests.test_jsonl_import.TestImportedToolResults testMethod=test_a_result_pairs_only_within_its_context_stream>
+
+    def test_a_result_pairs_only_within_its_context_stream(self):
+        sidechain = {"isSidechain": True, "agentId": "explore"}
+        sid = self._import([
+            _prompt_line(),
+            _assistant_line("a1", "2026-01-01T10:00:01.000Z", "msg_1",
+                            [_tool_use("toolu_main", "Glob", pattern="*.py")], _USAGE),
+            _assistant_line("a2", "2026-01-01T10:00:01.000Z", "msg_1",
+                            [_tool_use("toolu_both", "Grep", pattern="x")], _USAGE,
+                            stop_reason="tool_use"),
+            {**_assistant_line("s1", "2026-01-01T10:00:02.000Z", "msg_s1",
+                               [_tool_use("toolu_both", "Read", file_path="a.py")], _USAGE,
+                               stop_reason="tool_use"), **sidechain},
+            {**_results_line("s2", "2026-01-01T10:00:03.000Z",
+                             {"tool_use_id": "toolu_both", "content": "read"},
+                             {"tool_use_id": "toolu_main", "content": "stray"}), **sidechain},
+            _results_line("u2", "2026-01-01T10:00:04.000Z",
+                          {"tool_use_id": "toolu_both", "content": "grep"},
+                          {"tool_use_id": "toolu_main", "content": "glob"}),
+        ])
+        events = self.store.load_events(sid)
+        calls = {e.event_id: e.data["tool_name"] for e in events
+                 if e.event_type == EventType.TOOL_CALL}
+        paired = {(r.data["context_stream"], r.data["tool_use_id"]): calls.get(r.parent_id)
+                  for r in events if r.event_type == EventType.TOOL_RESULT}
+>       self.assertEqual(paired, {
+            ("sidechain:explore", "toolu_both"): "Read",
+            ("sidechain:explore", "toolu_main"): None,
+            ("main", "toolu_both"): "Grep",
+            ("main", "toolu_main"): "Glob",
+        })
+E       AssertionError: {('si[73 chars]n'): 'Glob', ('main', 'toolu_both'): None, ('m[21 chars]None} != {('si[73 chars]n'): None, ('main', 'toolu_both'): 'Grep', ('m[23 chars]lob'}
+E       - {('main', 'toolu_both'): None,
+E       ?                          ^^^
+E       
+E       + {('main', 'toolu_both'): 'Grep',
+E       ?                          ^^^ ++
+E       
+E       -  ('main', 'toolu_main'): None,
+E       ?                          ^ ^^
+E       
+E       +  ('main', 'toolu_main'): 'Glob',
+E       ?                          ^^^ ^^
+E       
+E          ('sidechain:explore', 'toolu_both'): 'Read',
+E       -  ('sidechain:explore', 'toolu_main'): 'Glob'}
+E       ?                                       ^^^ ^^
+E       
+E       +  ('sidechain:explore', 'toolu_main'): None}
+E       ?                                       ^ ^^
+
+tests/test_jsonl_import.py:1615: AssertionError
+_ TestImportedToolResults.test_an_unpaired_error_result_stays_a_failed_tool_span (convert='session_to_otlp_genai') _
+
+self = <tests.test_jsonl_import.TestImportedToolResults testMethod=test_an_unpaired_error_result_stays_a_failed_tool_span>
+
+    def test_an_unpaired_error_result_stays_a_failed_tool_span(self):
+        # The log starts after the call was made. The result is still a tool
+        # call, not the INTERNAL span of an error with no call (#573).
+        sid = self._import([
+            _results_line("u2", "2026-01-01T10:00:01.000Z",
+                          {"tool_use_id": "toolu_gone", "content": "Permission denied",
+                           "is_error": True}),
+        ])
+        for convert, name, op in ((session_to_otlp_genai, "execute_tool tool", "execute_tool"),
+                                  (session_to_otlp, "tool/tool", "tool.call")):
+            with self.subTest(convert=convert.__name__):
+                [span] = self._tool_spans(sid, convert)
+>               self.assertEqual(span["name"], name)
+E               AssertionError: 'execute_tool error' != 'execute_tool tool'
+E               - execute_tool error
+E               ?              ^^^ ^
+E               + execute_tool tool
+E               ?              ^ ^^
+
+tests/test_jsonl_import.py:1552: AssertionError
+_ TestImportedToolResults.test_an_unpaired_error_result_stays_a_failed_tool_span (convert='session_to_otlp') _
+
+self = <tests.test_jsonl_import.TestImportedToolResults testMethod=test_an_unpaired_error_result_stays_a_failed_tool_span>
+
+    def test_an_unpaired_error_result_stays_a_failed_tool_span(self):
+        # The log starts after the call was made. The result is still a tool
+        # call, not the INTERNAL span of an error with no call (#573).
+        sid = self._import([
+            _results_line("u2", "2026-01-01T10:00:01.000Z",
+                          {"tool_use_id": "toolu_gone", "content": "Permission denied",
+                           "is_error": True}),
+        ])
+        for convert, name, op in ((session_to_otlp_genai, "execute_tool tool", "execute_tool"),
+                                  (session_to_otlp, "tool/tool", "tool.call")):
+            with self.subTest(convert=convert.__name__):
+                [span] = self._tool_spans(sid, convert)
+>               self.assertEqual(span["name"], name)
+E               AssertionError: 'error' != 'tool/tool'
+E               - error
+E               + tool/tool
+
+tests/test_jsonl_import.py:1552: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_jsonl_import.py::TestJSONLImport::test_failed_tool_result_keeps_is_error
+FAILED tests/test_jsonl_import.py::TestImportedToolResults::test_a_result_pairs_only_within_its_context_stream
+SUBFAILED(convert='session_to_otlp_genai') tests/test_jsonl_import.py::TestImportedToolResults::test_an_unpaired_error_result_stays_a_failed_tool_span
+SUBFAILED(convert='session_to_otlp') tests/test_jsonl_import.py::TestImportedToolResults::test_an_unpaired_error_result_stays_a_failed_tool_span
+4 failed, 162 passed, 562 subtests passed in 12.02s

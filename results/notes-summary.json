@@ -1,0 +1,625 @@
+{
+  "arms": {
+    "glimmer-low": {
+      "what": "stock parser (notes dropped)",
+      "runs": 15,
+      "recovered": 0.2832539682539682,
+      "recovered_ci": [
+        0.1674196428571429,
+        0.4132172619047619
+      ],
+      "strict_passes": 0,
+      "median_turns": 43,
+      "median_requests": 41,
+      "median_in_tok": 1738107,
+      "median_wall_s": 692,
+      "median_model_s": 232.12,
+      "timeouts": 0,
+      "thinking_chars_per_request_median": 38.0,
+      "thinking_chars_per_request_p90": 411.90000000000003,
+      "requests_without_thinking": 0.3605072463768116,
+      "thinking_chars_per_run_median": 7102,
+      "out_tok_per_request_median": 191.0,
+      "tool_requests_with_note": 0.0,
+      "note_chars_median": null,
+      "calls_per_tool_request_mean": 1.1485714285714286,
+      "tool_share": {
+        "Bash": 0.2769485903814262,
+        "Edit": 0.2736318407960199,
+        "Read": 0.24046434494195687,
+        "Grep": 0.14925373134328357,
+        "ToolSearch": 0.01990049751243781,
+        "Monitor": 0.013266998341625208,
+        "Write": 0.013266998341625208,
+        "Glob": 0.008291873963515755,
+        "TaskStop": 0.004975124378109453
+      },
+      "pytest_calls_per_run_median": 5,
+      "bg_checks": 30,
+      "bg_tasks": 13
+    },
+    "glimmer-low-notes": {
+      "what": "notes returned",
+      "runs": 15,
+      "recovered": 0.2544047619047619,
+      "recovered_ci": [
+        0.12761607142857145,
+        0.39789781746031744
+      ],
+      "strict_passes": 0,
+      "median_turns": 38,
+      "median_requests": 34,
+      "median_in_tok": 1222469,
+      "median_wall_s": 760,
+      "median_model_s": 181.55,
+      "timeouts": 0,
+      "thinking_chars_per_request_median": 36.0,
+      "thinking_chars_per_request_p90": 379.20000000000005,
+      "requests_without_thinking": 0.36610878661087864,
+      "thinking_chars_per_run_median": 6272,
+      "out_tok_per_request_median": 204.0,
+      "tool_requests_with_note": 0.14634146341463414,
+      "note_chars_median": 109.0,
+      "calls_per_tool_request_mean": 1.1973392461197339,
+      "tool_share": {
+        "Edit": 0.3111111111111111,
+        "Read": 0.24814814814814815,
+        "Bash": 0.2222222222222222,
+        "Grep": 0.17037037037037037,
+        "ToolSearch": 0.016666666666666666,
+        "Monitor": 0.014814814814814815,
+        "Glob": 0.009259259259259259,
+        "Write": 0.007407407407407408
+      },
+      "pytest_calls_per_run_median": 5,
+      "bg_checks": 24,
+      "bg_tasks": 11
+    }
+  },
+  "per_task": {
+    "#149": {
+      "glimmer-low": {
+        "runs": 3,
+        "recovered": 0.75,
+        "values": [
+          0.75,
+          0.75,
+          0.75
+        ],
+        "median_turns": 21
+      },
+      "glimmer-low-notes": {
+        "runs": 3,
+        "recovered": 0.75,
+        "values": [
+          0.75,
+          0.75,
+          0.75
+        ],
+        "median_turns": 22
+      }
+    },
+    "#576": {
+      "glimmer-low": {
+        "runs": 3,
+        "recovered": 0.07936507936507936,
+        "values": [
+          0.14285714285714285,
+          0.0,
+          0.09523809523809523
+        ],
+        "median_turns": 43
+      },
+      "glimmer-low-notes": {
+        "runs": 3,
+        "recovered": 0.09523809523809523,
+        "values": [
+          0.09523809523809523,
+          0.09523809523809523,
+          0.09523809523809523
+        ],
+        "median_turns": 38
+      }
+    },
+    "#578": {
+      "glimmer-low": {
+        "runs": 3,
+        "recovered": 0.2619047619047619,
+        "values": [
+          0.21428571428571427,
+          0.2857142857142857,
+          0.2857142857142857
+        ],
+        "median_turns": 63
+      },
+      "glimmer-low-notes": {
+        "runs": 3,
+        "recovered": 0.21428571428571427,
+        "values": [
+          0.21428571428571427,
+          0.2857142857142857,
+          0.14285714285714285
+        ],
+        "median_turns": 57
+      }
+    },
+    "#566": {
+      "glimmer-low": {
+        "runs": 3,
+        "recovered": 0.20000000000000004,
+        "values": [
+          0.2,
+          0.2,
+          0.2
+        ],
+        "median_turns": 33
+      },
+      "glimmer-low-notes": {
+        "runs": 3,
+        "recovered": 0.06666666666666667,
+        "values": [
+          0.2,
+          -0.2,
+          0.2
+        ],
+        "median_turns": 31
+      }
+    },
+    "#564": {
+      "glimmer-low": {
+        "runs": 3,
+        "recovered": 0.125,
+        "values": [
+          0.1875,
+          0.125,
+          0.0625
+        ],
+        "median_turns": 51
+      },
+      "glimmer-low-notes": {
+        "runs": 3,
+        "recovered": 0.14583333333333334,
+        "values": [
+          0.125,
+          0.1875,
+          0.125
+        ],
+        "median_turns": 40
+      }
+    }
+  },
+  "per_test": {
+    "#149 tests/test_decorator.py::TestDecoratorThreadSafety::test_concurrent_sessions_are_isolated": {
+      "glimmer-low": [
+        3,
+        3
+      ],
+      "glimmer-low-notes": [
+        3,
+        3
+      ]
+    },
+    "#149 tests/test_hooks.py::TestConcurrentAgentIsolation::test_separate_claude_sessions_use_separate_state_files": {
+      "glimmer-low": [
+        0,
+        3
+      ],
+      "glimmer-low-notes": [
+        0,
+        3
+      ]
+    },
+    "#149 tests/test_hooks.py::TestConcurrentToolCalls::test_pending_calls_keyed_by_event_id": {
+      "glimmer-low": [
+        3,
+        3
+      ],
+      "glimmer-low-notes": [
+        3,
+        3
+      ]
+    },
+    "#149 tests/test_hooks.py::TestConcurrentToolCalls::test_two_concurrent_same_tool_calls_linked_correctly": {
+      "glimmer-low": [
+        3,
+        3
+      ],
+      "glimmer-low-notes": [
+        3,
+        3
+      ]
+    },
+    "#576 tests/test_hooks.py::TestHooksObjectOutput::test_claude_bash_object_is_stored_as_json": {
+      "glimmer-low": [
+        0,
+        3
+      ],
+      "glimmer-low-notes": [
+        0,
+        3
+      ]
+    },
+    "#576 tests/test_hooks.py::TestHooksObjectOutput::test_claude_failure_object_is_stored_as_json": {
+      "glimmer-low": [
+        2,
+        3
+      ],
+      "glimmer-low-notes": [
+        3,
+        3
+      ]
+    },
+    "#576 tests/test_hooks.py::TestHooksObjectOutput::test_claude_read_object_is_stored_as_json": {
+      "glimmer-low": [
+        0,
+        3
+      ],
+      "glimmer-low-notes": [
+        0,
+        3
+      ]
+    },
+    "#576 tests/test_hooks.py::TestHooksObjectOutput::test_long_object_is_cut_after_1000_characters": {
+      "glimmer-low": [
+        0,
+        3
+      ],
+      "glimmer-low-notes": [
+        0,
+        3
+      ]
+    },
+    "#576 tests/test_hooks.py::TestHooksObjectOutput::test_non_json_values_are_stored_as_text": {
+      "glimmer-low": [
+        0,
+        3
+      ],
+      "glimmer-low-notes": [
+        0,
+        3
+      ]
+    },
+    "#576 tests/test_hooks.py::TestHooksObjectOutput::test_object_is_redacted_before_the_cut": {
+      "glimmer-low": [
+        0,
+        3
+      ],
+      "glimmer-low-notes": [
+        0,
+        3
+      ]
+    },
+    "#576 tests/test_hooks.py::TestHooksRedactBeforeCut::test_first_lines_of_a_key": {
+      "glimmer-low": [
+        0,
+        3
+      ],
+      "glimmer-low-notes": [
+        0,
+        3
+      ]
+    },
+    "#576 tests/test_hooks.py::TestHooksRedactBeforeCut::test_key_in_bash_stdout": {
+      "glimmer-low": [
+        0,
+        3
+      ],
+      "glimmer-low-notes": [
+        0,
+        3
+      ]
+    },
+    "#576 tests/test_hooks.py::TestHooksRedactBeforeCut::test_key_in_json_text": {
+      "glimmer-low": [
+        0,
+        3
+      ],
+      "glimmer-low-notes": [
+        0,
+        3
+      ]
+    },
+    "#576 tests/test_hooks.py::TestHooksRedactBeforeCut::test_key_in_read_file_content": {
+      "glimmer-low": [
+        0,
+        3
+      ],
+      "glimmer-low-notes": [
+        0,
+        3
+      ]
+    },
+    "#576 tests/test_hooks.py::TestHooksRedactBeforeCut::test_output_too_deep_to_walk_is_redacted_as_text": {
+      "glimmer-low": [
+        1,
+        3
+      ],
+      "glimmer-low-notes": [
+        0,
+        3
+      ]
+    },
+    "#576 tests/test_hooks.py::TestHooksRedactBeforeCut::test_provider_keys_in_claude_hook_output": {
+      "glimmer-low": [
+        0,
+        3
+      ],
+      "glimmer-low-notes": [
+        0,
+        3
+      ]
+    },
+    "#576 tests/test_hooks.py::TestHooksRedactBeforeCut::test_sensitive_key_names_in_tool_output_dict": {
+      "glimmer-low": [
+        2,
+        3
+      ],
+      "glimmer-low-notes": [
+        3,
+        3
+      ]
+    },
+    "#578 tests/test_jsonl_import.py::TestImportedToolResults::test_a_result_is_linked_to_its_call": {
+      "glimmer-low": [
+        3,
+        3
+      ],
+      "glimmer-low-notes": [
+        3,
+        3
+      ]
+    },
+    "#578 tests/test_jsonl_import.py::TestImportedToolResults::test_a_result_pairs_only_within_its_context_stream": {
+      "glimmer-low": [
+        0,
+        3
+      ],
+      "glimmer-low-notes": [
+        0,
+        3
+      ]
+    },
+    "#578 tests/test_jsonl_import.py::TestImportedToolResults::test_a_result_with_no_pending_call_stays_unpaired": {
+      "glimmer-low": [
+        2,
+        3
+      ],
+      "glimmer-low-notes": [
+        1,
+        3
+      ]
+    },
+    "#578 tests/test_jsonl_import.py::TestImportedToolResults::test_behavior_counts_an_error_result_as_a_failed_call": {
+      "glimmer-low": [
+        1,
+        3
+      ],
+      "glimmer-low-notes": [
+        0,
+        3
+      ]
+    },
+    "#578 tests/test_jsonl_import.py::TestImportedToolResults::test_stats_and_behavior_counts_see_the_paired_call": {
+      "glimmer-low": [
+        3,
+        3
+      ],
+      "glimmer-low-notes": [
+        3,
+        3
+      ]
+    },
+    "#578 tests/test_jsonl_import.py::TestImportedToolResults::test_two_calls_in_one_message_pair_by_id": {
+      "glimmer-low": [
+        3,
+        3
+      ],
+      "glimmer-low-notes": [
+        2,
+        3
+      ]
+    },
+    "#566 tests/test_jsonl_import.py::TestMalformedLog::test_codex_rollout_is_refused": {
+      "glimmer-low": [
+        0,
+        3
+      ],
+      "glimmer-low-notes": [
+        0,
+        3
+      ]
+    },
+    "#566 tests/test_jsonl_import.py::TestMalformedLog::test_copilot_events_are_refused_every_time": {
+      "glimmer-low": [
+        0,
+        3
+      ],
+      "glimmer-low-notes": [
+        0,
+        3
+      ]
+    },
+    "#566 tests/test_jsonl_import.py::TestMalformedLog::test_log_of_only_unusable_lines_is_refused": {
+      "glimmer-low": [
+        0,
+        3
+      ],
+      "glimmer-low-notes": [
+        0,
+        3
+      ]
+    },
+    "#566 tests/test_jsonl_import.py::TestMalformedLog::test_log_without_claude_records_gets_no_file_name_session": {
+      "glimmer-low": [
+        0,
+        3
+      ],
+      "glimmer-low-notes": [
+        0,
+        3
+      ]
+    },
+    "#566 tests/test_skills.py::TestCli::test_from_claude_skips_logs_without_claude_records": {
+      "glimmer-low": [
+        3,
+        3
+      ],
+      "glimmer-low-notes": [
+        3,
+        3
+      ]
+    },
+    "#564 tests/test_cost.py::TestRecordedUsage::test_imported_responses_count_their_recorded_usage_once_per_message": {
+      "glimmer-low": [
+        0,
+        3
+      ],
+      "glimmer-low-notes": [
+        0,
+        3
+      ]
+    },
+    "#564 tests/test_jsonl_import.py::TestImportedModelUsage::test_a_split_message_counts_once": {
+      "glimmer-low": [
+        2,
+        3
+      ],
+      "glimmer-low-notes": [
+        3,
+        3
+      ]
+    },
+    "#564 tests/test_jsonl_import.py::TestImportedModelUsage::test_cost_prices_the_recorded_usage": {
+      "glimmer-low": [
+        3,
+        3
+      ],
+      "glimmer-low-notes": [
+        3,
+        3
+      ]
+    },
+    "#564 tests/test_jsonl_import.py::TestImportedModelUsage::test_import_stores_the_message_id_and_stop_reason": {
+      "glimmer-low": [
+        1,
+        3
+      ],
+      "glimmer-low-notes": [
+        1,
+        3
+      ]
+    }
+  },
+  "notes_examples": {
+    "glimmer-low": {},
+    "glimmer-low-notes": {
+      "real-149-hooks-pending-call-ids-20261219-201444-54756": [
+        "Keying pending calls by unique ID instead of tool name — first tracing the collisions in hooks, integrations, and the decorator.",
+        "Hooks should key on `tool_use_id` (falling back to the event UUID) with FIFO fallback, and the decorator globals should become context-local. Implementing those now",
+        "Decorator now uses a context-local session. Next, making the integrations' shared `.active-session` honor an explicit per-agent session ID and guard creation against"
+      ],
+      "real-149-hooks-pending-call-ids-20261219-201444-54740": [
+        "Fixing pending-call collisions — keying calls by unique ID instead of tool name.",
+        "Hooks already get a unique `tool_use_id` from Claude Code — I'll key pending calls on that (falling back to the event ID), and move the SDK/decorator state into per-context storage",
+        "Core fixes are in — now adding regression tests for duplicate tool calls"
+      ],
+      "real-149-hooks-pending-call-ids-20261219-201444-54757": [
+        "Fixing tool-name key collisions for concurrent calls — first mapping the pending-call state in hooks, integrations, and decorator",
+        "Claude Code hook payloads carry a `tool_use_id`, and sessions can be resolved from the payload instead of the shared file — I'll key pending calls by that (falling back to the event UUID) and move dec",
+        "Core fixes are in — now adding regression tests for duplicate-tool and concurrent-session"
+      ],
+      "real-566-import-refuse-non-claude-20261219-201444-54761": [
+        "Fixing `import` to reject Codex and Copilot files instead of writing empty Claude sessions.",
+        "I've mapped the detection rules from the Codex and Copilot formats — now implementing the refusal checks"
+      ],
+      "real-566-import-refuse-non-claude-20261219-201444-54742": [
+        "Refusing non-Claude imports instead of writing empty sessions — first mapping the current import path.",
+        "Found the detection points — now adding the format checks before any",
+        "Core refusal logic is in — now updating the docs and checking",
+        "Full suite: 5598 passed, 2 failed — checking whether those two failures are related to this change or pre-existing."
+      ],
+      "real-576-hook-result-json-20261219-201444-54754": [
+        "Fixing object tool results stored as Python reprs — switching them to JSON while preserving truncation and old-session compatibility",
+        "JSON parses cleanly in the existing readers, so I'll extract Bash streams and Read file content, and serialize everything else as compact JSON",
+        "Updated the redaction tests that expected reprs — now adding coverage for the new JSON/stream extraction"
+      ],
+      "real-578-import-tool-pairing-20261219-201444-54752": [
+        "Fixing the unpaired tool results on import — linking each result to its call so OTLP exports one span per tool.",
+        "I'll keep failed results as `tool_result` with `is_error` and teach the exporters to mark them failed, while linking them to the call at import.",
+        "Import now links results to calls. Next, updating the GenAI exporter to use the real call ID and flag error",
+        "Exporter updated. Now adding tests and a re-import note for sessions imported"
+      ],
+      "real-576-hook-result-json-20261219-201444-54755": [
+        "Fixing the Python-repr storage for object tool results — switching the hook path to readable JSON/text",
+        "I'll extract Bash streams and file content as plain text, and serialize other objects as compact JSON — keeping the existing 500/1000 cut",
+        "The stream extraction needs narrowing to Bash-shaped objects only — I'll tighten that and update the affected test expectations",
+        "Now adding a regression test for the repro case",
+        "The full run reported 2 failures in unrelated tests — checking whether they're pre-existing/flaky by re-running them"
+      ],
+      "real-576-hook-result-json-20261219-201444-54748": [
+        "Fixing object tool results stored as Python reprs — tracing the hook cut path and its readers first",
+        "Import extracts Bash streams and Read content separately, while generic objects should be compact JSON. I'll apply that same extraction in the hook cut, then truncate as text.",
+        "Some existing tests assert the old repr format — inspecting them to update expectations to the new readable format"
+      ],
+      "real-566-import-refuse-non-claude-20261219-201444-54753": [
+        "Fixing import to refuse Codex/Copilot files instead of writing empty Claude sessions — first locating the importer",
+        "Now implementing the format detection and Claude-record validation",
+        "The generic-ID blocklist was too broad — `session.jsonl` is a legitimate fallback in existing tests. Narrowing it to `events`.",
+        "My edit accidentally swallowed the rest of the loop body. Restoring its indentation",
+        "That test shows a `type: user` record without `sessionId` is still a Claude record (stem fallback). Adjusting the definition to type-only and restoring the original expectations"
+      ],
+      "real-564-import-usage-cost-otlp-20261219-201444-54760": [
+        "Fixing dropped model usage on imported Claude Code sessions — wiring recorded tokens into cost and OTL",
+        "Import already defers usage to the last line of a split message, but neither cost nor OTLP reads it. I'll store the message id and stop reason at import, then make both consumers use recorded usage on",
+        "Cost now switches to recorded usage for imported responses and counts each message id once. Now adding the chat spans to both OTLP formats",
+        "Storing the message id breaks an import invariant — ids are internal dedup only, and import already defers usage to one line. I'll keep only stop_reason stored",
+        "Existing tests pass. Now adding regression tests for the reproduce case",
+        "Tests added. Updating the docs that said imported usage was not exported"
+      ],
+      "real-578-import-tool-pairing-20261219-201444-54738": [
+        "Fixing the orphaned tool-result pairing in imports — first tracing how calls and results are stored",
+        "Hooks store results as `result` and failures as `error` events — I'll mirror that, linking each result to its call by `tool_use_id`.",
+        "Now implementing the pairing in the importer and the result/error handling in the OTLP export",
+        "Call IDs and result text now flow through both exporters — next, marking `is_error` results as failed spans",
+        "Guarded against non-string `tool_use_id` values, then bumping the patch version and noting the re-import requirement",
+        "One unrelated `http_proxy` failure surfaced — checking whether it pre-exists my changes"
+      ],
+      "real-578-import-tool-pairing-20261219-201444-54750": [
+        "Fixing the imported Claude tool pairing so each call exports as one span — first tracing how results are stored and exported",
+        "Hook results use `result` and a separate error type — I'll check existing import tests before deciding how error results should be recorded",
+        "I'll pair at import time and keep the span ID stable as the event ID — storing the `toolu_` ID on the call for readers, using `result` for the text, and marking `is_error` results as failed spans",
+        "Now adding regression tests for the pairing",
+        "Malformed logs can carry non-string IDs — guarding the pending map against those",
+        "Two failures appeared in unrelated areas — verifying whether they pre-date my changes"
+      ],
+      "real-564-import-usage-cost-otlp-20261219-201444-54759": [
+        "Wiring imported Claude Code usage into cost and OTLP — first mapping the import, cost, and export",
+        "Import already deduplicates usage to the last line of a split message, so I'll store the message id and stop reason there and have cost/OTLP key off that",
+        "Cost now uses recorded assistant usage. Now the OTLP chat spans in both formats",
+        "Now a test covering import → cost → both OTLP formats",
+        "40 is right — Anthropic `input_tokens` excludes cache, and the normalizer adds it back. Fixing my test expectations",
+        "Docs note for the new behaviour, then the"
+      ],
+      "real-564-import-usage-cost-otlp-20261219-201444-54751": [
+        "Fixing imported Claude usage so it reaches cost and OTLP — first mapping the import, cost, and export",
+        "Import already dedupes usage to the last split line; I'll store the message id and stop reason there, then wire both exporters and cost to it",
+        "GenAI export now emits a chat span for recorded assistant responses; adding the same span to the classic format",
+        "Core changes pass existing tests; now adding a regression test for the exact reported",
+        "Test fixed; now documenting where imported usage appears"
+      ]
+    }
+  },
+  "difference_recovered": {
+    "mean": -0.02884920634920629,
+    "ci": [
+      -0.2109523809523809,
+      0.15746428571428572
+    ]
+  },
+  "per_test_summary": {
+    "tests": 32,
+    "fixed_by_all_both": 7,
+    "fixed_by_none_both": 17,
+    "differ_by_2_or_more": []
+  }
+}

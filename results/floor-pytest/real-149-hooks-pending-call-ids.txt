@@ -1,0 +1,124 @@
+.......F.........................FFF                                     [100%]
+=================================== FAILURES ===================================
+_______ TestDecoratorThreadSafety.test_concurrent_sessions_are_isolated ________
+
+self = <tests.test_decorator.TestDecoratorThreadSafety testMethod=test_concurrent_sessions_are_isolated>
+
+    def test_concurrent_sessions_are_isolated(self):
+        """Two threads each running start_session/end_session must not share state."""
+        import threading
+    
+        results = {}
+        errors = []
+    
+        def run_agent(agent_name):
+            try:
+                sid = start_session(name=agent_name, trace_dir=self.tmpdir)
+    
+                @trace_tool
+                def work() -> str:
+                    return agent_name
+    
+                work()
+                work()
+                meta = end_session()
+                results[agent_name] = (sid, meta.tool_calls)
+            except Exception as e:
+                errors.append(e)
+    
+        t1 = threading.Thread(target=run_agent, args=("agent-alpha",))
+        t2 = threading.Thread(target=run_agent, args=("agent-beta",))
+        t1.start()
+        t2.start()
+        t1.join()
+        t2.join()
+    
+>       self.assertEqual(errors, [])
+E       AssertionError: Lists differ: [AttributeError("'NoneType' object has no attribute 'tool_calls'")] != []
+E       
+E       First list contains 1 additional elements.
+E       First extra element 0:
+E       AttributeError("'NoneType' object has no attribute 'tool_calls'")
+E       
+E       - [AttributeError("'NoneType' object has no attribute 'tool_calls'")]
+E       + []
+
+tests/test_decorator.py:187: AssertionError
+_________ TestConcurrentToolCalls.test_pending_calls_keyed_by_event_id _________
+
+self = <tests.test_hooks.TestConcurrentToolCalls testMethod=test_pending_calls_keyed_by_event_id>
+
+    def test_pending_calls_keyed_by_event_id(self):
+        """Pending calls file must use event_id as key, not tool name."""
+        handle_pre_tool({"tool_name": "Read", "tool_input": {"file_path": "/a"}})
+        handle_pre_tool({"tool_name": "Read", "tool_input": {"file_path": "/b"}})
+    
+        pending = _read_pending_calls()
+>       self.assertEqual(len(pending), 2)
+E       AssertionError: 1 != 2
+
+tests/test_hooks.py:436: AssertionError
+_ TestConcurrentToolCalls.test_two_concurrent_same_tool_calls_linked_correctly _
+
+self = <tests.test_hooks.TestConcurrentToolCalls testMethod=test_two_concurrent_same_tool_calls_linked_correctly>
+
+    def test_two_concurrent_same_tool_calls_linked_correctly(self):
+        """Two Bash calls in flight simultaneously must each link to their own result."""
+        handle_pre_tool({"tool_name": "Bash", "tool_input": {"command": "echo first"}})
+        handle_pre_tool({"tool_name": "Bash", "tool_input": {"command": "echo second"}})
+    
+        store = TraceStore(self.tmpdir)
+        events = store.load_events(self.session_id)
+        calls = [e for e in events if e.event_type == EventType.TOOL_CALL]
+        self.assertEqual(len(calls), 2)
+    
+        # Resolve first call
+        handle_post_tool({"tool_name": "Bash", "tool_output": "first"}, failed=False)
+        # Resolve second call
+        handle_post_tool({"tool_name": "Bash", "tool_output": "second"}, failed=False)
+    
+        events = store.load_events(self.session_id)
+        results = [e for e in events if e.event_type == EventType.TOOL_RESULT]
+        self.assertEqual(len(results), 2)
+    
+        # Both results must have a parent_id pointing to one of the calls
+        call_ids = {c.event_id for c in calls}
+        for result in results:
+>           self.assertIn(result.parent_id, call_ids, "result must link to a call event_id")
+E           AssertionError: '' not found in {'d3a15d9afb58', '8d6d749231d2'} : result must link to a call event_id
+
+tests/test_hooks.py:424: AssertionError
+_ TestConcurrentAgentIsolation.test_separate_claude_sessions_use_separate_state_files _
+
+self = <tests.test_hooks.TestConcurrentAgentIsolation testMethod=test_separate_claude_sessions_use_separate_state_files>
+
+    def test_separate_claude_sessions_use_separate_state_files(self):
+        """Two Claude Code sessions must write to different .active-session files."""
+        # Agent 1
+        os.environ["AGENT_TRACE_CLAUDE_SESSION_ID"] = "agent1session00001"
+        handle_session_start({"session_id": "agent1session00001", "source": "startup"})
+        sid1 = _read_active_session()
+    
+        # Agent 2
+        os.environ["AGENT_TRACE_CLAUDE_SESSION_ID"] = "agent2session00002"
+        handle_session_start({"session_id": "agent2session00002", "source": "startup"})
+        sid2 = _read_active_session()
+    
+        self.assertNotEqual(sid1, sid2)
+    
+        # Switch back to agent 1 — its session must still be intact
+        os.environ["AGENT_TRACE_CLAUDE_SESSION_ID"] = "agent1session00001"
+>       self.assertEqual(_read_active_session(), sid1)
+E       AssertionError: 'agent2session000' != 'agent1session000'
+E       - agent2session000
+E       ?      ^
+E       + agent1session000
+E       ?      ^
+
+tests/test_hooks.py:470: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_decorator.py::TestDecoratorThreadSafety::test_concurrent_sessions_are_isolated
+FAILED tests/test_hooks.py::TestConcurrentToolCalls::test_pending_calls_keyed_by_event_id
+FAILED tests/test_hooks.py::TestConcurrentToolCalls::test_two_concurrent_same_tool_calls_linked_correctly
+FAILED tests/test_hooks.py::TestConcurrentAgentIsolation::test_separate_claude_sessions_use_separate_state_files
+4 failed, 32 passed in 0.76s

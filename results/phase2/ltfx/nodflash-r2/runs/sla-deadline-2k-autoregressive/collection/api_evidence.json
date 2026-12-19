@@ -1,0 +1,5279 @@
+{
+  "schema_version": "1",
+  "run_id": "sla-deadline-2k-autoregressive",
+  "collected_at": "2026-12-19T13:11:22.378395Z",
+  "plan": {
+    "schema_version": "1",
+    "provider": "vllm-box",
+    "method": "POST",
+    "endpoint_origin": "http://127.0.0.1:18000",
+    "endpoint_path": "/v1/chat/completions",
+    "endpoint_query_keys": [],
+    "model_id": "muse-glimmer-1.5",
+    "model_revision": null,
+    "credential_env_var": "NO_KEY",
+    "credential_header_name": "Authorization",
+    "header_names": [
+      "Accept",
+      "Authorization",
+      "Content-Type"
+    ],
+    "messages": [
+      {
+        "role": "user",
+        "characters": 8261,
+        "content_sha256": "sha256:45e02a72bb1846c216d6edb6fc17b5cce8c700c3432f6c88aecb8e81fbc749e1"
+      }
+    ],
+    "request_parameters": {
+      "logprobs": true,
+      "max_tokens": 2048,
+      "model": "muse-glimmer-1.5",
+      "stream": true,
+      "temperature": 0.0,
+      "top_logprobs": 20
+    },
+    "provider_extensions": {
+      "reasoning_effort": "low"
+    },
+    "finish_reasons": {
+      "failure": [
+        "model_context_window_exceeded",
+        "network_error"
+      ],
+      "terminal": [
+        "content_filter",
+        "function_call",
+        "length",
+        "sensitive",
+        "stop",
+        "tool_calls"
+      ]
+    },
+    "request_timeout_seconds": 600.0,
+    "retained_event_limit": 20000,
+    "command": [
+      "llmtracefx-optimizer",
+      "workloads",
+      "run-api",
+      "--matrix",
+      "/home/riftuser/lab/ltfx/matrix-pack/manifest.json",
+      "--run-id",
+      "sla-deadline-2k-autoregressive",
+      "--provider",
+      "vllm-box",
+      "--endpoint",
+      "http://127.0.0.1:18000/v1/chat/completions",
+      "--model-id",
+      "muse-glimmer-1.5",
+      "--api-key-env",
+      "NO_KEY",
+      "--request-timeout",
+      "600.0",
+      "--max-stream-events",
+      "10000",
+      "--temperature",
+      "0.0",
+      "--top-logprobs",
+      "20",
+      "--reasoning-effort",
+      "low"
+    ],
+    "config_hash": "sha256:735df6b0034a5796426f4cf6a38b1eaa5fdbb394d68e516233dbe039a9bbec29",
+    "workload_hash": "sha256:45e02a72bb1846c216d6edb6fc17b5cce8c700c3432f6c88aecb8e81fbc749e1"
+  },
+  "success": true,
+  "response_id": "chatcmpl-953ffafc422b537a",
+  "provider_request_id": null,
+  "response_model": "muse-glimmer-1.5",
+  "system_fingerprint": "vllm-0.35.0-a543e2d3",
+  "response_provider": null,
+  "finish_reason": "stop",
+  "finish_reason_classification": "terminal",
+  "finish_reason_code": "stop",
+  "usage": {
+    "reported": false,
+    "provenance": "provider_reported",
+    "prompt_tokens": null,
+    "completion_tokens": null,
+    "total_tokens": null,
+    "cached_prompt_tokens": null,
+    "reasoning_tokens": null,
+    "cache_write_tokens": null,
+    "cost_usd": null,
+    "malformed_fields": []
+  },
+  "timeline": {
+    "clock": "monotonic_client_perf_counter",
+    "provenance": "measured_wall_clock",
+    "response_headers_offset_ms": 15.958302000399271,
+    "first_body_chunk_offset_ms": 33.654857000328775,
+    "first_content_token_offset_ms": 1626.6535849999855,
+    "last_event_offset_ms": 2178.3151460003864,
+    "completed_offset_ms": 2178.390589000628,
+    "events": [
+      {
+        "index": 0,
+        "offset_ms": 33.654857000328775,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 1,
+        "offset_ms": 34.12149199994019,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 2,
+        "offset_ms": 46.817361000648816,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 3,
+        "offset_ms": 60.50710199997411,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 4,
+        "offset_ms": 73.70464300038293,
+        "kind": "reasoning",
+        "characters": 1
+      },
+      {
+        "index": 5,
+        "offset_ms": 86.71009900081117,
+        "kind": "reasoning",
+        "characters": 8
+      },
+      {
+        "index": 6,
+        "offset_ms": 100.55515500062029,
+        "kind": "reasoning",
+        "characters": 7
+      },
+      {
+        "index": 7,
+        "offset_ms": 113.79086700071639,
+        "kind": "reasoning",
+        "characters": 7
+      },
+      {
+        "index": 8,
+        "offset_ms": 127.2057890000724,
+        "kind": "reasoning",
+        "characters": 1
+      },
+      {
+        "index": 9,
+        "offset_ms": 140.6478420003623,
+        "kind": "reasoning",
+        "characters": 2
+      },
+      {
+        "index": 10,
+        "offset_ms": 153.8873910003531,
+        "kind": "reasoning",
+        "characters": 1
+      },
+      {
+        "index": 11,
+        "offset_ms": 167.32515600051556,
+        "kind": "reasoning",
+        "characters": 2
+      },
+      {
+        "index": 12,
+        "offset_ms": 180.76304100031848,
+        "kind": "reasoning",
+        "characters": 8
+      },
+      {
+        "index": 13,
+        "offset_ms": 193.96079100079078,
+        "kind": "reasoning",
+        "characters": 1
+      },
+      {
+        "index": 14,
+        "offset_ms": 207.4159090007015,
+        "kind": "reasoning",
+        "characters": 8
+      },
+      {
+        "index": 15,
+        "offset_ms": 220.82955700079765,
+        "kind": "reasoning",
+        "characters": 6
+      },
+      {
+        "index": 16,
+        "offset_ms": 234.03537400008645,
+        "kind": "reasoning",
+        "characters": 1
+      },
+      {
+        "index": 17,
+        "offset_ms": 247.53257100019255,
+        "kind": "reasoning",
+        "characters": 2
+      },
+      {
+        "index": 18,
+        "offset_ms": 260.87322200055496,
+        "kind": "reasoning",
+        "characters": 1
+      },
+      {
+        "index": 19,
+        "offset_ms": 274.1311260006114,
+        "kind": "reasoning",
+        "characters": 2
+      },
+      {
+        "index": 20,
+        "offset_ms": 287.553852000201,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 21,
+        "offset_ms": 300.98928200004593,
+        "kind": "reasoning",
+        "characters": 4
+      },
+      {
+        "index": 22,
+        "offset_ms": 314.28365600004327,
+        "kind": "reasoning",
+        "characters": 2
+      },
+      {
+        "index": 23,
+        "offset_ms": 327.6652530003048,
+        "kind": "reasoning",
+        "characters": 1
+      },
+      {
+        "index": 24,
+        "offset_ms": 341.02671400069084,
+        "kind": "reasoning",
+        "characters": 2
+      },
+      {
+        "index": 25,
+        "offset_ms": 354.36134400060837,
+        "kind": "reasoning",
+        "characters": 4
+      },
+      {
+        "index": 26,
+        "offset_ms": 367.74858300032065,
+        "kind": "reasoning",
+        "characters": 2
+      },
+      {
+        "index": 27,
+        "offset_ms": 381.1131590000514,
+        "kind": "reasoning",
+        "characters": 2
+      },
+      {
+        "index": 28,
+        "offset_ms": 394.4563439999911,
+        "kind": "reasoning",
+        "characters": 1
+      },
+      {
+        "index": 29,
+        "offset_ms": 407.7930080002261,
+        "kind": "reasoning",
+        "characters": 6
+      },
+      {
+        "index": 30,
+        "offset_ms": 421.2483470000734,
+        "kind": "reasoning",
+        "characters": 5
+      },
+      {
+        "index": 31,
+        "offset_ms": 434.5037050006795,
+        "kind": "reasoning",
+        "characters": 5
+      },
+      {
+        "index": 32,
+        "offset_ms": 447.91065200024605,
+        "kind": "reasoning",
+        "characters": 7
+      },
+      {
+        "index": 33,
+        "offset_ms": 461.26995800022996,
+        "kind": "reasoning",
+        "characters": 8
+      },
+      {
+        "index": 34,
+        "offset_ms": 474.5918230000825,
+        "kind": "reasoning",
+        "characters": 6
+      },
+      {
+        "index": 35,
+        "offset_ms": 487.93305500021233,
+        "kind": "reasoning",
+        "characters": 1
+      },
+      {
+        "index": 36,
+        "offset_ms": 501.36462899990875,
+        "kind": "reasoning",
+        "characters": 6
+      },
+      {
+        "index": 37,
+        "offset_ms": 514.89229300023,
+        "kind": "reasoning",
+        "characters": 9
+      },
+      {
+        "index": 38,
+        "offset_ms": 527.7886330004549,
+        "kind": "reasoning",
+        "characters": 4
+      },
+      {
+        "index": 39,
+        "offset_ms": 541.4620629999263,
+        "kind": "reasoning",
+        "characters": 1
+      },
+      {
+        "index": 40,
+        "offset_ms": 554.8122830005013,
+        "kind": "reasoning",
+        "characters": 1
+      },
+      {
+        "index": 41,
+        "offset_ms": 568.1650960004845,
+        "kind": "reasoning",
+        "characters": 8
+      },
+      {
+        "index": 42,
+        "offset_ms": 581.5206150000449,
+        "kind": "reasoning",
+        "characters": 6
+      },
+      {
+        "index": 43,
+        "offset_ms": 594.8579700007031,
+        "kind": "reasoning",
+        "characters": 6
+      },
+      {
+        "index": 44,
+        "offset_ms": 608.2880809999551,
+        "kind": "reasoning",
+        "characters": 7
+      },
+      {
+        "index": 45,
+        "offset_ms": 621.6197040002953,
+        "kind": "reasoning",
+        "characters": 1
+      },
+      {
+        "index": 46,
+        "offset_ms": 634.8328840003887,
+        "kind": "reasoning",
+        "characters": 5
+      },
+      {
+        "index": 47,
+        "offset_ms": 648.3090410001751,
+        "kind": "reasoning",
+        "characters": 3
+      },
+      {
+        "index": 48,
+        "offset_ms": 661.7003380006281,
+        "kind": "reasoning",
+        "characters": 2
+      },
+      {
+        "index": 49,
+        "offset_ms": 674.9546250002822,
+        "kind": "reasoning",
+        "characters": 1
+      },
+      {
+        "index": 50,
+        "offset_ms": 688.3799570005067,
+        "kind": "reasoning",
+        "characters": 2
+      },
+      {
+        "index": 51,
+        "offset_ms": 701.8074020006679,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 52,
+        "offset_ms": 714.9671900006069,
+        "kind": "reasoning",
+        "characters": 4
+      },
+      {
+        "index": 53,
+        "offset_ms": 728.4600480006702,
+        "kind": "reasoning",
+        "characters": 2
+      },
+      {
+        "index": 54,
+        "offset_ms": 741.8812730002173,
+        "kind": "reasoning",
+        "characters": 1
+      },
+      {
+        "index": 55,
+        "offset_ms": 755.1155720002498,
+        "kind": "reasoning",
+        "characters": 2
+      },
+      {
+        "index": 56,
+        "offset_ms": 768.589766000332,
+        "kind": "reasoning",
+        "characters": 2
+      },
+      {
+        "index": 57,
+        "offset_ms": 781.9433009999557,
+        "kind": "reasoning",
+        "characters": 1
+      },
+      {
+        "index": 58,
+        "offset_ms": 795.2127170001404,
+        "kind": "reasoning",
+        "characters": 1
+      },
+      {
+        "index": 59,
+        "offset_ms": 808.6869710004976,
+        "kind": "reasoning",
+        "characters": 1
+      },
+      {
+        "index": 60,
+        "offset_ms": 822.0422690001215,
+        "kind": "reasoning",
+        "characters": 2
+      },
+      {
+        "index": 61,
+        "offset_ms": 835.3136190007717,
+        "kind": "reasoning",
+        "characters": 1
+      },
+      {
+        "index": 62,
+        "offset_ms": 848.7779740007682,
+        "kind": "reasoning",
+        "characters": 1
+      },
+      {
+        "index": 63,
+        "offset_ms": 862.1223919999466,
+        "kind": "reasoning",
+        "characters": 10
+      },
+      {
+        "index": 64,
+        "offset_ms": 875.4097320006622,
+        "kind": "reasoning",
+        "characters": 1
+      },
+      {
+        "index": 65,
+        "offset_ms": 888.8161380000383,
+        "kind": "reasoning",
+        "characters": 1
+      },
+      {
+        "index": 66,
+        "offset_ms": 902.1516080001675,
+        "kind": "reasoning",
+        "characters": 1
+      },
+      {
+        "index": 67,
+        "offset_ms": 915.4839430002539,
+        "kind": "reasoning",
+        "characters": 2
+      },
+      {
+        "index": 68,
+        "offset_ms": 928.926467000565,
+        "kind": "reasoning",
+        "characters": 1
+      },
+      {
+        "index": 69,
+        "offset_ms": 942.2835790001045,
+        "kind": "reasoning",
+        "characters": 5
+      },
+      {
+        "index": 70,
+        "offset_ms": 955.5967980004425,
+        "kind": "reasoning",
+        "characters": 4
+      },
+      {
+        "index": 71,
+        "offset_ms": 968.9734980001958,
+        "kind": "reasoning",
+        "characters": 10
+      },
+      {
+        "index": 72,
+        "offset_ms": 982.4000810003781,
+        "kind": "reasoning",
+        "characters": 1
+      },
+      {
+        "index": 73,
+        "offset_ms": 995.6567030003498,
+        "kind": "reasoning",
+        "characters": 2
+      },
+      {
+        "index": 74,
+        "offset_ms": 1009.0286430004198,
+        "kind": "reasoning",
+        "characters": 1
+      },
+      {
+        "index": 75,
+        "offset_ms": 1022.5817059999827,
+        "kind": "reasoning",
+        "characters": 2
+      },
+      {
+        "index": 76,
+        "offset_ms": 1035.7509320001554,
+        "kind": "reasoning",
+        "characters": 2
+      },
+      {
+        "index": 77,
+        "offset_ms": 1049.124285000289,
+        "kind": "reasoning",
+        "characters": 1
+      },
+      {
+        "index": 78,
+        "offset_ms": 1062.5838920004753,
+        "kind": "reasoning",
+        "characters": 1
+      },
+      {
+        "index": 79,
+        "offset_ms": 1075.8139230001689,
+        "kind": "reasoning",
+        "characters": 2
+      },
+      {
+        "index": 80,
+        "offset_ms": 1089.2961819999982,
+        "kind": "reasoning",
+        "characters": 2
+      },
+      {
+        "index": 81,
+        "offset_ms": 1102.7454080003736,
+        "kind": "reasoning",
+        "characters": 1
+      },
+      {
+        "index": 82,
+        "offset_ms": 1115.7635480003592,
+        "kind": "reasoning",
+        "characters": 2
+      },
+      {
+        "index": 83,
+        "offset_ms": 1129.5316690002437,
+        "kind": "reasoning",
+        "characters": 1
+      },
+      {
+        "index": 84,
+        "offset_ms": 1142.8181670007689,
+        "kind": "reasoning",
+        "characters": 2
+      },
+      {
+        "index": 85,
+        "offset_ms": 1156.3678840002467,
+        "kind": "reasoning",
+        "characters": 10
+      },
+      {
+        "index": 86,
+        "offset_ms": 1169.8086850001346,
+        "kind": "reasoning",
+        "characters": 3
+      },
+      {
+        "index": 87,
+        "offset_ms": 1182.96778200056,
+        "kind": "reasoning",
+        "characters": 7
+      },
+      {
+        "index": 88,
+        "offset_ms": 1196.7327560005288,
+        "kind": "reasoning",
+        "characters": 5
+      },
+      {
+        "index": 89,
+        "offset_ms": 1210.0065600006928,
+        "kind": "reasoning",
+        "characters": 5
+      },
+      {
+        "index": 90,
+        "offset_ms": 1223.5017140001219,
+        "kind": "reasoning",
+        "characters": 3
+      },
+      {
+        "index": 91,
+        "offset_ms": 1236.9613900000331,
+        "kind": "reasoning",
+        "characters": 3
+      },
+      {
+        "index": 92,
+        "offset_ms": 1250.4719230000774,
+        "kind": "reasoning",
+        "characters": 1
+      },
+      {
+        "index": 93,
+        "offset_ms": 1263.4389560007548,
+        "kind": "reasoning",
+        "characters": 2
+      },
+      {
+        "index": 94,
+        "offset_ms": 1277.1614810008032,
+        "kind": "reasoning",
+        "characters": 9
+      },
+      {
+        "index": 95,
+        "offset_ms": 1290.7424069999252,
+        "kind": "reasoning",
+        "characters": 3
+      },
+      {
+        "index": 96,
+        "offset_ms": 1304.1360880006323,
+        "kind": "reasoning",
+        "characters": 8
+      },
+      {
+        "index": 97,
+        "offset_ms": 1317.6090590004605,
+        "kind": "reasoning",
+        "characters": 1
+      },
+      {
+        "index": 98,
+        "offset_ms": 1331.0498700002427,
+        "kind": "reasoning",
+        "characters": 5
+      },
+      {
+        "index": 99,
+        "offset_ms": 1344.3502950003676,
+        "kind": "reasoning",
+        "characters": 4
+      },
+      {
+        "index": 100,
+        "offset_ms": 1357.9684420001286,
+        "kind": "reasoning",
+        "characters": 9
+      },
+      {
+        "index": 101,
+        "offset_ms": 1371.3197530005345,
+        "kind": "reasoning",
+        "characters": 12
+      },
+      {
+        "index": 102,
+        "offset_ms": 1384.6343340001113,
+        "kind": "reasoning",
+        "characters": 3
+      },
+      {
+        "index": 103,
+        "offset_ms": 1398.3169319999433,
+        "kind": "reasoning",
+        "characters": 8
+      },
+      {
+        "index": 104,
+        "offset_ms": 1411.4803380007288,
+        "kind": "reasoning",
+        "characters": 7
+      },
+      {
+        "index": 105,
+        "offset_ms": 1425.0852889999805,
+        "kind": "reasoning",
+        "characters": 1
+      },
+      {
+        "index": 106,
+        "offset_ms": 1438.486224999906,
+        "kind": "reasoning",
+        "characters": 1
+      },
+      {
+        "index": 107,
+        "offset_ms": 1451.9763990001593,
+        "kind": "reasoning",
+        "characters": 2
+      },
+      {
+        "index": 108,
+        "offset_ms": 1465.3845970005932,
+        "kind": "reasoning",
+        "characters": 1
+      },
+      {
+        "index": 109,
+        "offset_ms": 1478.920919000302,
+        "kind": "reasoning",
+        "characters": 2
+      },
+      {
+        "index": 110,
+        "offset_ms": 1492.3264429999108,
+        "kind": "reasoning",
+        "characters": 10
+      },
+      {
+        "index": 111,
+        "offset_ms": 1505.6722140006968,
+        "kind": "reasoning",
+        "characters": 1
+      },
+      {
+        "index": 112,
+        "offset_ms": 1519.1095460004362,
+        "kind": "reasoning",
+        "characters": 12
+      },
+      {
+        "index": 113,
+        "offset_ms": 1532.5715980006862,
+        "kind": "reasoning",
+        "characters": 5
+      },
+      {
+        "index": 114,
+        "offset_ms": 1545.9534970004825,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 115,
+        "offset_ms": 1559.4660630004,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 116,
+        "offset_ms": 1572.7778090003994,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 117,
+        "offset_ms": 1586.3857070007725,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 118,
+        "offset_ms": 1600.0036530003854,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 119,
+        "offset_ms": 1613.218796000183,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 120,
+        "offset_ms": 1626.6535849999855,
+        "kind": "content",
+        "characters": 2
+      },
+      {
+        "index": 121,
+        "offset_ms": 1639.9040460000833,
+        "kind": "content",
+        "characters": 1
+      },
+      {
+        "index": 122,
+        "offset_ms": 1653.7106290006705,
+        "kind": "content",
+        "characters": 2
+      },
+      {
+        "index": 123,
+        "offset_ms": 1666.825613000583,
+        "kind": "content",
+        "characters": 10
+      },
+      {
+        "index": 124,
+        "offset_ms": 1680.5117370004155,
+        "kind": "content",
+        "characters": 1
+      },
+      {
+        "index": 125,
+        "offset_ms": 1693.8114810000116,
+        "kind": "content",
+        "characters": 5
+      },
+      {
+        "index": 126,
+        "offset_ms": 1707.3663290002514,
+        "kind": "content",
+        "characters": 1
+      },
+      {
+        "index": 127,
+        "offset_ms": 1720.8054360007736,
+        "kind": "content",
+        "characters": 1
+      },
+      {
+        "index": 128,
+        "offset_ms": 1734.0849300007903,
+        "kind": "content",
+        "characters": 5
+      },
+      {
+        "index": 129,
+        "offset_ms": 1747.7786899999046,
+        "kind": "content",
+        "characters": 1
+      },
+      {
+        "index": 130,
+        "offset_ms": 1761.0134800006563,
+        "kind": "content",
+        "characters": 2
+      },
+      {
+        "index": 131,
+        "offset_ms": 1775.0806280000688,
+        "kind": "content",
+        "characters": 8
+      },
+      {
+        "index": 132,
+        "offset_ms": 1788.0092180002976,
+        "kind": "content",
+        "characters": 3
+      },
+      {
+        "index": 133,
+        "offset_ms": 1801.2118670003474,
+        "kind": "content",
+        "characters": 8
+      },
+      {
+        "index": 134,
+        "offset_ms": 1814.8731760002192,
+        "kind": "content",
+        "characters": 5
+      },
+      {
+        "index": 135,
+        "offset_ms": 1828.1451259999812,
+        "kind": "content",
+        "characters": 8
+      },
+      {
+        "index": 136,
+        "offset_ms": 1841.841401000238,
+        "kind": "content",
+        "characters": 3
+      },
+      {
+        "index": 137,
+        "offset_ms": 1855.2284400002463,
+        "kind": "content",
+        "characters": 8
+      },
+      {
+        "index": 138,
+        "offset_ms": 1868.6526090004918,
+        "kind": "content",
+        "characters": 7
+      },
+      {
+        "index": 139,
+        "offset_ms": 1882.11159399998,
+        "kind": "content",
+        "characters": 1
+      },
+      {
+        "index": 140,
+        "offset_ms": 1896.0878690004392,
+        "kind": "content",
+        "characters": 2
+      },
+      {
+        "index": 141,
+        "offset_ms": 1909.046476000185,
+        "kind": "content",
+        "characters": 1
+      },
+      {
+        "index": 142,
+        "offset_ms": 1922.3057420003897,
+        "kind": "content",
+        "characters": 2
+      },
+      {
+        "index": 143,
+        "offset_ms": 1935.8517330001632,
+        "kind": "content",
+        "characters": 1
+      },
+      {
+        "index": 144,
+        "offset_ms": 1950.3376930006198,
+        "kind": "content",
+        "characters": 8
+      },
+      {
+        "index": 145,
+        "offset_ms": 1962.852178000503,
+        "kind": "content",
+        "characters": 1
+      },
+      {
+        "index": 146,
+        "offset_ms": 1976.242053000533,
+        "kind": "content",
+        "characters": 1
+      },
+      {
+        "index": 147,
+        "offset_ms": 1989.5143339999777,
+        "kind": "content",
+        "characters": 5
+      },
+      {
+        "index": 148,
+        "offset_ms": 2003.0529010000464,
+        "kind": "content",
+        "characters": 1
+      },
+      {
+        "index": 149,
+        "offset_ms": 2016.5399990000878,
+        "kind": "content",
+        "characters": 2
+      },
+      {
+        "index": 150,
+        "offset_ms": 2029.9658900003124,
+        "kind": "content",
+        "characters": 8
+      },
+      {
+        "index": 151,
+        "offset_ms": 2043.4979040001053,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 152,
+        "offset_ms": 2056.621403000463,
+        "kind": "content",
+        "characters": 7
+      },
+      {
+        "index": 153,
+        "offset_ms": 2070.7327550007903,
+        "kind": "content",
+        "characters": 5
+      },
+      {
+        "index": 154,
+        "offset_ms": 2083.6702920005337,
+        "kind": "content",
+        "characters": 1
+      },
+      {
+        "index": 155,
+        "offset_ms": 2097.318385000108,
+        "kind": "content",
+        "characters": 2
+      },
+      {
+        "index": 156,
+        "offset_ms": 2110.6817290001345,
+        "kind": "content",
+        "characters": 1
+      },
+      {
+        "index": 157,
+        "offset_ms": 2124.1010680005274,
+        "kind": "content",
+        "characters": 2
+      },
+      {
+        "index": 158,
+        "offset_ms": 2137.6257669999177,
+        "kind": "content",
+        "characters": 3
+      },
+      {
+        "index": 159,
+        "offset_ms": 2150.890755000546,
+        "kind": "content",
+        "characters": 10
+      },
+      {
+        "index": 160,
+        "offset_ms": 2164.558677000059,
+        "kind": "content",
+        "characters": 1
+      },
+      {
+        "index": 161,
+        "offset_ms": 2178.032058000099,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 162,
+        "offset_ms": 2178.3151460003864,
+        "kind": "done",
+        "characters": 6
+      }
+    ],
+    "total_event_count": 163,
+    "retained_event_count": 163,
+    "dropped_event_count": 0,
+    "events_truncated": false,
+    "retained_event_limit": 20000
+  },
+  "statistics": {
+    "content_delta_count": 40,
+    "content_characters": 146,
+    "reasoning_delta_count": 108,
+    "reasoning_characters": 392,
+    "metadata_event_count": 14,
+    "comment_count": 0,
+    "inter_content_delta": {
+      "count": 39,
+      "mean_ms": 13.792438256412144,
+      "min_ms": 12.51448499988328,
+      "median_ms": 13.42589100022451,
+      "p95_ms": 14.485960000456544,
+      "max_ms": 26.655513000150677
+    },
+    "content_window_ms": 537.9050920000736,
+    "content_window_definition": "first content delta arrival to last content delta arrival, client-observed; excludes request, headers, leading metadata and the trailing usage/finish-reason/[DONE] events",
+    "content_delta_rate_per_second": 72.50349658336133,
+    "content_delta_rate_provenance": "derived",
+    "generation_window_ms": 2090.854033999676,
+    "generation_window_definition": "first generated event arrival, reasoning or content, to the last, client-observed; equals content_window_ms when no reasoning delta was streamed",
+    "provider_completion_tokens_per_second": null,
+    "provider_completion_tokens_per_second_note": "provider-reported completion tokens divided by generation_window_ms; mixed provenance. completion_tokens includes reasoning tokens where the provider counts them, so the wider generation window is the matching denominator. The window starts at the first generated delta, so that delta's own generation time is excluded, and when the delta count is far below completion_tokens the window endpoints are delta boundaries rather than token boundaries. Treat this as a coarse estimate, not a measured per-token rate.",
+    "provider_completion_tokens_per_second_unavailable_reason": "the provider reported no completion token count, so there is no provider token count to divide by the observed generation window",
+    "provider_visible_completion_tokens_per_second": null,
+    "provider_visible_completion_tokens_per_second_note": "(completion tokens minus provider-reported reasoning tokens) divided by content_window_ms; mixed provenance. It is null whenever the provider did not report a reasoning token count, because a missing count is not zero and assuming it were would inflate the visible rate."
+  },
+  "rate_limit_headers": {},
+  "route_headers": {},
+  "stream_terminated_with_done": true,
+  "stream_had_unterminated_event": false,
+  "reasoning_content_returned": true,
+  "reasoning_text_persisted": false,
+  "failure": null,
+  "stream_conformance": {
+    "status": "pass",
+    "rules_checked": [
+      "reasoning-in-content",
+      "buffered-stream"
+    ],
+    "findings": []
+  },
+  "logprobs": {
+    "top_logprobs": 20,
+    "positions_seen": 48,
+    "positions_recorded": 48,
+    "reasoning_positions_skipped": 113,
+    "error": null,
+    "positions": [
+      [
+        "<|eom|>",
+        -0.3178759813308716,
+        [
+          [
+            "<|eom|>",
+            -0.3178759813308716
+          ],
+          [
+            "Ensure",
+            -1.8178759813308716
+          ],
+          [
+            "Need",
+            -2.567875862121582
+          ],
+          [
+            "Do",
+            -4.255375862121582
+          ],
+          [
+            "Make",
+            -4.567875862121582
+          ],
+          [
+            "Provide",
+            -5.692875862121582
+          ],
+          [
+            "One",
+            -5.692875862121582
+          ],
+          [
+            "Follow",
+            -7.567875862121582
+          ],
+          [
+            "Probably",
+            -7.692875862121582
+          ],
+          [
+            "\"",
+            -8.317875862121582
+          ],
+          [
+            "Must",
+            -8.817875862121582
+          ],
+          [
+            "Keep",
+            -8.942875862121582
+          ],
+          [
+            "Use",
+            -9.192875862121582
+          ],
+          [
+            "Instruction",
+            -9.255375862121582
+          ],
+          [
+            "Deliver",
+            -9.817875862121582
+          ],
+          [
+            "Output",
+            -9.942875862121582
+          ],
+          [
+            "Single",
+            -10.692875862121582
+          ],
+          [
+            "Just",
+            -10.755375862121582
+          ],
+          [
+            "Needs",
+            -11.724125862121582
+          ],
+          [
+            "First",
+            -11.974125862121582
+          ]
+        ]
+      ],
+      [
+        "<|start|>",
+        -7.152555099310121e-07,
+        [
+          [
+            "<|start|>",
+            -7.152555099310121e-07
+          ],
+          [
+            "assistant",
+            -14.125000953674316
+          ],
+          [
+            "<|message|>",
+            -19.0
+          ],
+          [
+            " to",
+            -19.6875
+          ],
+          [
+            " ",
+            -22.21875
+          ],
+          [
+            "ain",
+            -22.375
+          ],
+          [
+            "ed",
+            -22.71875
+          ],
+          [
+            "ence",
+            -22.90625
+          ],
+          [
+            " output",
+            -23.125
+          ],
+          [
+            "?",
+            -23.125
+          ],
+          [
+            "ent",
+            -23.1875
+          ],
+          [
+            ":",
+            -23.3125
+          ],
+          [
+            "ell",
+            -23.34375
+          ],
+          [
+            "pler",
+            -23.375
+          ],
+          [
+            " assistant",
+            -23.375
+          ],
+          [
+            "s",
+            -23.5625
+          ],
+          [
+            "_output",
+            -23.65625
+          ],
+          [
+            " step",
+            -23.8125
+          ],
+          [
+            " user",
+            -23.84375
+          ],
+          [
+            " answer",
+            -23.875
+          ]
+        ]
+      ],
+      [
+        "assistant",
+        -1.1920928244535389e-07,
+        [
+          [
+            "assistant",
+            -1.1920928244535389e-07
+          ],
+          [
+            "ace",
+            -16.44140625
+          ],
+          [
+            "<|start|>",
+            -18.09375
+          ],
+          [
+            "aces",
+            -18.5234375
+          ],
+          [
+            "ublic",
+            -19.125
+          ],
+          [
+            "reci",
+            -19.234375
+          ],
+          [
+            "ractice",
+            -19.28125
+          ],
+          [
+            "ause",
+            -19.328125
+          ],
+          [
+            "erson",
+            -19.515625
+          ],
+          [
+            "iciency",
+            -19.828125
+          ],
+          [
+            "aid",
+            -20.28125
+          ],
+          [
+            "abase",
+            -20.40625
+          ],
+          [
+            "iciary",
+            -20.5
+          ],
+          [
+            "\u52a9\u7406",
+            -20.515625
+          ],
+          [
+            "<|eot|>",
+            -20.59375
+          ],
+          [
+            "Assistant",
+            -20.671875
+          ],
+          [
+            "action",
+            -20.71875
+          ],
+          [
+            " assistant",
+            -20.71875
+          ],
+          [
+            "article",
+            -20.75
+          ],
+          [
+            "lex",
+            -20.8125
+          ]
+        ]
+      ],
+      [
+        " to",
+        0.0,
+        [
+          [
+            " to",
+            0.0
+          ],
+          [
+            "assistant",
+            -18.25
+          ],
+          [
+            " tothe",
+            -19.0390625
+          ],
+          [
+            " ",
+            -21.296875
+          ],
+          [
+            "ACE",
+            -21.328125
+          ],
+          [
+            "<|start|>",
+            -22.015625
+          ],
+          [
+            ":",
+            -22.046875
+          ],
+          [
+            " only",
+            -22.1875
+          ],
+          [
+            " sentence",
+            -22.34375
+          ],
+          [
+            " this",
+            -22.375
+          ],
+          [
+            " name",
+            -22.640625
+          ],
+          [
+            " reply",
+            -22.640625
+          ],
+          [
+            " s\u0103",
+            -22.8125
+          ],
+          [
+            " the",
+            -22.828125
+          ],
+          [
+            "<|message|>",
+            -22.953125
+          ],
+          [
+            " explanation",
+            -22.984375
+          ],
+          [
+            " on",
+            -22.984375
+          ],
+          [
+            " id",
+            -23.09375
+          ],
+          [
+            " import",
+            -23.1875
+          ],
+          [
+            " because",
+            -23.21875
+          ]
+        ]
+      ],
+      [
+        "=user",
+        -4.768370445162873e-07,
+        [
+          [
+            "=user",
+            -4.768370445162873e-07
+          ],
+          [
+            " user",
+            -15.125
+          ],
+          [
+            ":user",
+            -16.15625
+          ],
+          [
+            "<|start|>",
+            -16.8984375
+          ],
+          [
+            "/user",
+            -17.5
+          ],
+          [
+            "=self",
+            -17.83984375
+          ],
+          [
+            "=",
+            -18.294921875
+          ],
+          [
+            "",
+            -19.2421875
+          ],
+          [
+            ".user",
+            -19.296875
+          ],
+          [
+            "(user",
+            -19.52734375
+          ],
+          [
+            "<|message|>",
+            -19.6640625
+          ],
+          [
+            "assistant",
+            -20.75
+          ],
+          [
+            "$user",
+            -20.75
+          ],
+          [
+            "",
+            -20.9375
+          ],
+          [
+            "[user",
+            -21.140625
+          ],
+          [
+            "Development",
+            -21.265625
+          ],
+          [
+            "jte",
+            -21.671875
+          ],
+          [
+            "",
+            -22.046875
+          ],
+          [
+            "575",
+            -22.078125
+          ],
+          [
+            "\tuser",
+            -22.296875
+          ]
+        ]
+      ],
+      [
+        "<|message|>",
+        -3.576278118089249e-07,
+        [
+          [
+            "<|message|>",
+            -3.576278118089249e-07
+          ],
+          [
+            " Excellence",
+            -19.375
+          ],
+          [
+            " technical",
+            -19.546875
+          ],
+          [
+            " Smart",
+            -19.71875
+          ],
+          [
+            " text",
+            -19.96875
+          ],
+          [
+            "612",
+            -20.03125
+          ],
+          [
+            "Text",
+            -20.375
+          ],
+          [
+            ":",
+            -20.5
+          ],
+          [
+            " Khan",
+            -20.53125
+          ],
+          [
+            "ore",
+            -20.6875
+          ],
+          [
+            "cd",
+            -20.78125
+          ],
+          [
+            " standards",
+            -20.84375
+          ],
+          [
+            " on",
+            -20.9375
+          ],
+          [
+            ".compile",
+            -20.9375
+          ],
+          [
+            "ued",
+            -21.0
+          ],
+          [
+            "\u6709\u6548\u5730",
+            -21.03125
+          ],
+          [
+            " textual",
+            -21.0625
+          ],
+          [
+            " subjective",
+            -21.0625
+          ],
+          [
+            "547",
+            -21.125
+          ],
+          [
+            " exactly",
+            -21.125
+          ]
+        ]
+      ],
+      [
+        "10",
+        -1.9073468138230965e-06,
+        [
+          [
+            "10",
+            -1.9073468138230965e-06
+          ],
+          [
+            "**",
+            -13.468751907348633
+          ],
+          [
+            "18",
+            -15.734376907348633
+          ],
+          [
+            "11",
+            -16.023439407348633
+          ],
+          [
+            "HH",
+            -16.648439407348633
+          ],
+          [
+            " ",
+            -16.925783157348633
+          ],
+          [
+            "##",
+            -17.309083938598633
+          ],
+          [
+            "12",
+            -17.368165969848633
+          ],
+          [
+            "16",
+            -17.492189407348633
+          ],
+          [
+            "15",
+            -17.832033157348633
+          ],
+          [
+            "<|message|>",
+            -18.132814407348633
+          ],
+          [
+            "14",
+            -18.210939407348633
+          ],
+          [
+            "17",
+            -18.320314407348633
+          ],
+          [
+            "09",
+            -18.421876907348633
+          ],
+          [
+            "The",
+            -18.718751907348633
+          ],
+          [
+            "13",
+            -18.796876907348633
+          ],
+          [
+            "###",
+            -19.210939407348633
+          ],
+          [
+            "19",
+            -19.242189407348633
+          ],
+          [
+            "22",
+            -19.375001907348633
+          ],
+          [
+            "1",
+            -19.531251907348633
+          ]
+        ]
+      ],
+      [
+        ":",
+        0.0,
+        [
+          [
+            ":",
+            0.0
+          ],
+          [
+            "<|start|>",
+            -18.59375
+          ],
+          [
+            "\uff1a",
+            -19.96875
+          ],
+          [
+            ".",
+            -20.15625
+          ],
+          [
+            "&#",
+            -20.1875
+          ],
+          [
+            " :",
+            -20.53125
+          ],
+          [
+            "\\:",
+            -20.625
+          ],
+          [
+            " ",
+            -20.875
+          ],
+          [
+            " Wednesday",
+            -21.03125
+          ],
+          [
+            "_",
+            -21.0625
+          ],
+          [
+            "-",
+            -21.15625
+          ],
+          [
+            ",",
+            -21.40625
+          ],
+          [
+            "20",
+            -21.46875
+          ],
+          [
+            "%",
+            -21.59375
+          ],
+          [
+            "\\u",
+            -22.03125
+          ],
+          [
+            "h",
+            -22.0625
+          ],
+          [
+            "",
+            -22.4375
+          ],
+          [
+            "<|message|>",
+            -22.4375
+          ],
+          [
+            "\u02d0",
+            -22.53125
+          ],
+          [
+            "**",
+            -22.53125
+          ]
+        ]
+      ],
+      [
+        "20",
+        -2.3841855067985307e-07,
+        [
+          [
+            "20",
+            -2.3841855067985307e-07
+          ],
+          [
+            "30",
+            -16.12890625
+          ],
+          [
+            "40",
+            -16.390625
+          ],
+          [
+            "22",
+            -18.53125
+          ],
+          [
+            " ",
+            -18.578125
+          ],
+          [
+            "50",
+            -18.71875
+          ],
+          [
+            "00",
+            -19.140625
+          ],
+          [
+            "21",
+            -19.40625
+          ],
+          [
+            "29",
+            -20.1875
+          ],
+          [
+            " Tw",
+            -20.65625
+          ],
+          [
+            "32",
+            -20.75
+          ],
+          [
+            "52",
+            -20.78125
+          ],
+          [
+            "28",
+            -20.78125
+          ],
+          [
+            "10",
+            -20.78125
+          ],
+          [
+            "19",
+            -20.90625
+          ],
+          [
+            " only",
+            -20.90625
+          ],
+          [
+            "45",
+            -21.1875
+          ],
+          [
+            "15",
+            -21.1875
+          ],
+          [
+            "<|eot|>",
+            -21.4375
+          ],
+          [
+            "26",
+            -21.5
+          ]
+        ]
+      ],
+      [
+        " Wednesday",
+        -2.622600959512056e-06,
+        [
+          [
+            " Wednesday",
+            -2.622600959512056e-06
+          ],
+          [
+            ",",
+            -13.42187786102295
+          ],
+          [
+            " Thursday",
+            -14.85547161102295
+          ],
+          [
+            " Tuesday",
+            -15.66015911102295
+          ],
+          [
+            " Wed",
+            -16.035158157348633
+          ],
+          [
+            "Wednesday",
+            -16.125001907348633
+          ],
+          [
+            " on",
+            -16.335939407348633
+          ],
+          [
+            " W",
+            -16.882814407348633
+          ],
+          [
+            " Friday",
+            -17.000001907348633
+          ],
+          [
+            ":",
+            -17.117189407348633
+          ],
+          [
+            " Monday",
+            -17.718751907348633
+          ],
+          [
+            "\n",
+            -18.312501907348633
+          ],
+          [
+            "<|eot|>",
+            -18.500001907348633
+          ],
+          [
+            " followed",
+            -18.562501907348633
+          ],
+          [
+            "<|eom|>",
+            -18.562501907348633
+          ],
+          [
+            " **",
+            -18.609376907348633
+          ],
+          [
+            " Sunday",
+            -18.859376907348633
+          ],
+          [
+            " ",
+            -19.000001907348633
+          ],
+          [
+            " following",
+            -19.281251907348633
+          ],
+          [
+            " Saturday",
+            -19.343751907348633
+          ]
+        ]
+      ],
+      [
+        ".",
+        -0.18892362713813782,
+        [
+          [
+            ".",
+            -0.18892362713813782
+          ],
+          [
+            "\n\n",
+            -1.9389235973358154
+          ],
+          [
+            "\n",
+            -3.8139235973358154
+          ],
+          [
+            ",",
+            -5.8764238357543945
+          ],
+          [
+            " \u2014",
+            -6.5014238357543945
+          ],
+          [
+            ":",
+            -7.3139238357543945
+          ],
+          [
+            ".\n\n",
+            -8.001423835754395
+          ],
+          [
+            " ",
+            -8.376423835754395
+          ],
+          [
+            ".\n",
+            -8.563923835754395
+          ],
+          [
+            " -",
+            -8.563923835754395
+          ],
+          [
+            " Tuesday",
+            -9.751423835754395
+          ],
+          [
+            " \n",
+            -10.063923835754395
+          ],
+          [
+            " The",
+            -10.188923835754395
+          ],
+          [
+            " \n\n",
+            -10.470173835754395
+          ],
+          [
+            "  \n",
+            -10.563923835754395
+          ],
+          [
+            " Only",
+            -10.782673835754395
+          ],
+          [
+            " \u2013",
+            -10.782673835754395
+          ],
+          [
+            " because",
+            -10.876423835754395
+          ],
+          [
+            " Because",
+            -11.626423835754395
+          ],
+          [
+            " One",
+            -11.907673835754395
+          ]
+        ]
+      ],
+      [
+        " Only",
+        -1.1498664617538452,
+        [
+          [
+            " Only",
+            -1.1498664617538452
+          ],
+          [
+            " From",
+            -1.2123664617538452
+          ],
+          [
+            " ",
+            -1.3373664617538452
+          ],
+          [
+            " The",
+            -2.9623665809631348
+          ],
+          [
+            " There",
+            -3.0873665809631348
+          ],
+          [
+            " One",
+            -4.024866580963135
+          ],
+          [
+            " Tuesday",
+            -6.087366580963135
+          ],
+          [
+            " \n",
+            -6.399866580963135
+          ],
+          [
+            " \n\n",
+            -6.462366580963135
+          ],
+          [
+            " After",
+            -7.462366580963135
+          ],
+          [
+            " Opening",
+            -7.899866580963135
+          ],
+          [
+            " This",
+            -8.149866104125977
+          ],
+          [
+            " With",
+            -8.337366104125977
+          ],
+          [
+            " Starting",
+            -8.337366104125977
+          ],
+          [
+            " It",
+            -8.837366104125977
+          ],
+          [
+            " Two",
+            -8.993616104125977
+          ],
+          [
+            " Adding",
+            -9.649866104125977
+          ],
+          [
+            " Of",
+            -9.962366104125977
+          ],
+          [
+            " Counting",
+            -10.118616104125977
+          ],
+          [
+            " A",
+            -10.243616104125977
+          ]
+        ]
+      ],
+      [
+        " ",
+        -4.768370445162873e-07,
+        [
+          [
+            " ",
+            -4.768370445162873e-07
+          ],
+          [
+            " one",
+            -15.25
+          ],
+          [
+            " the",
+            -16.03125
+          ],
+          [
+            " a",
+            -17.0625
+          ],
+          [
+            " counting",
+            -17.1875
+          ],
+          [
+            " $",
+            -17.1875
+          ],
+          [
+            " support",
+            -17.3203125
+          ],
+          [
+            "1",
+            -17.34375
+          ],
+          [
+            " two",
+            -18.1015625
+          ],
+          [
+            " about",
+            -18.4822998046875
+          ],
+          [
+            " **",
+            -18.751953125
+          ],
+          [
+            " an",
+            -18.96484375
+          ],
+          [
+            " hour",
+            -19.03515625
+          ],
+          [
+            " supporting",
+            -19.1875
+          ],
+          [
+            " i",
+            -19.3046875
+          ],
+          [
+            "<|eot|>",
+            -19.45703125
+          ],
+          [
+            " part",
+            -19.6171875
+          ],
+          [
+            " three",
+            -19.640625
+          ],
+          [
+            " Tuesday",
+            -19.6875
+          ],
+          [
+            " hours",
+            -19.734375
+          ]
+        ]
+      ],
+      [
+        "1",
+        -3.4570634852570947e-06,
+        [
+          [
+            "1",
+            -3.4570634852570947e-06
+          ],
+          [
+            "01",
+            -13.343753814697266
+          ],
+          [
+            "40",
+            -14.093753814697266
+          ],
+          [
+            "100",
+            -15.046878814697266
+          ],
+          [
+            "10",
+            -15.234378814697266
+          ],
+          [
+            "15",
+            -15.625003814697266
+          ],
+          [
+            "80",
+            -16.375003814697266
+          ],
+          [
+            "20",
+            -16.453128814697266
+          ],
+          [
+            "00",
+            -16.531253814697266
+          ],
+          [
+            "16",
+            -17.031253814697266
+          ],
+          [
+            "11",
+            -17.265628814697266
+          ],
+          [
+            "2",
+            -17.320316314697266
+          ],
+          [
+            "90",
+            -17.460941314697266
+          ],
+          [
+            "17",
+            -17.460941314697266
+          ],
+          [
+            " ",
+            -17.937503814697266
+          ],
+          [
+            "09",
+            -17.945316314697266
+          ],
+          [
+            "3",
+            -18.048831939697266
+          ],
+          [
+            "110",
+            -18.50522232055664
+          ],
+          [
+            "9",
+            -18.617191314697266
+          ],
+          [
+            "8",
+            -18.810550689697266
+          ]
+        ]
+      ],
+      [
+        " hour",
+        -0.004475695546716452,
+        [
+          [
+            " hour",
+            -0.004475695546716452
+          ],
+          [
+            "h",
+            -5.7544755935668945
+          ],
+          [
+            ":",
+            -7.0044755935668945
+          ],
+          [
+            " hours",
+            -8.379475593566895
+          ],
+          [
+            "\u5c0f\u65f6",
+            -9.129475593566895
+          ],
+          [
+            ".",
+            -11.598225593566895
+          ],
+          [
+            " h",
+            -11.941975593566895
+          ],
+          [
+            "hour",
+            -11.973225593566895
+          ],
+          [
+            " hr",
+            -12.098225593566895
+          ],
+          [
+            " support",
+            -12.254475593566895
+          ],
+          [
+            " Hour",
+            -12.316975593566895
+          ],
+          [
+            " Stunde",
+            -12.395100593566895
+          ],
+          [
+            " \u0633\u0627\u0639\u062a",
+            -12.863850593566895
+          ],
+          [
+            " minute",
+            -13.316975593566895
+          ],
+          [
+            "-hour",
+            -13.379475593566895
+          ],
+          [
+            " \u00f3ra",
+            -14.387288093566895
+          ],
+          [
+            "hr",
+            -14.516194343566895
+          ],
+          [
+            "\u5c0f\u6642",
+            -14.965413093566895
+          ],
+          [
+            " gi\u1edd",
+            -15.385029792785645
+          ],
+          [
+            "",
+            -15.523030281066895
+          ]
+        ]
+      ],
+      [
+        " ",
+        -0.012509571388363838,
+        [
+          [
+            " ",
+            -0.012509571388363838
+          ],
+          [
+            " and",
+            -4.387509346008301
+          ],
+          [
+            ",",
+            -16.801572799682617
+          ],
+          [
+            "<|message|>",
+            -17.799619674682617
+          ],
+          [
+            "<|eom|>",
+            -18.260557174682617
+          ],
+          [
+            "<|eot|>",
+            -18.762510299682617
+          ],
+          [
+            " remaining",
+            -18.903135299682617
+          ],
+          [
+            " \u0438",
+            -19.489072799682617
+          ],
+          [
+            " to",
+            -19.856260299682617
+          ],
+          [
+            " until",
+            -19.895322799682617
+          ],
+          [
+            "\u00a0",
+            -20.137510299682617
+          ],
+          [
+            " or",
+            -20.293760299682617
+          ],
+          [
+            "40",
+            -20.418760299682617
+          ],
+          [
+            " from",
+            -20.450010299682617
+          ],
+          [
+            " of",
+            -20.496885299682617
+          ],
+          [
+            "<|start|>",
+            -20.528135299682617
+          ],
+          [
+            "\n",
+            -20.528135299682617
+          ],
+          [
+            " remains",
+            -20.543760299682617
+          ],
+          [
+            " $",
+            -20.684385299682617
+          ],
+          [
+            " (",
+            -20.793760299682617
+          ]
+        ]
+      ],
+      [
+        "40",
+        -0.00010895135346800089,
+        [
+          [
+            "40",
+            -0.00010895135346800089
+          ],
+          [
+            "20",
+            -9.12510871887207
+          ],
+          [
+            "10",
+            -18.71885871887207
+          ],
+          [
+            "50",
+            -19.06260871887207
+          ],
+          [
+            "<|eom|>",
+            -19.34385871887207
+          ],
+          [
+            "<|message|>",
+            -19.50010871887207
+          ],
+          [
+            " ",
+            -19.78135871887207
+          ],
+          [
+            "30",
+            -19.78135871887207
+          ],
+          [
+            "80",
+            -20.28135871887207
+          ],
+          [
+            "22",
+            -20.46885871887207
+          ],
+          [
+            "1",
+            -20.56260871887207
+          ],
+          [
+            "25",
+            -20.56260871887207
+          ],
+          [
+            "32",
+            -20.56260871887207
+          ],
+          [
+            "0",
+            -20.56260871887207
+          ],
+          [
+            "39",
+            -20.68760871887207
+          ],
+          [
+            " remaining",
+            -20.87510871887207
+          ],
+          [
+            "41",
+            -21.09385871887207
+          ],
+          [
+            "24",
+            -21.28135871887207
+          ],
+          [
+            " Carlson",
+            -21.31260871887207
+          ],
+          [
+            "52",
+            -21.31260871887207
+          ]
+        ]
+      ],
+      [
+        " minutes",
+        -4.6491513785440475e-06,
+        [
+          [
+            " minutes",
+            -4.6491513785440475e-06
+          ],
+          [
+            " support",
+            -12.437504768371582
+          ],
+          [
+            " of",
+            -15.111332893371582
+          ],
+          [
+            "<|eot|>",
+            -15.415287971496582
+          ],
+          [
+            " mins",
+            -17.890628814697266
+          ],
+          [
+            " Minutes",
+            -18.125003814697266
+          ],
+          [
+            " hours",
+            -18.171878814697266
+          ],
+          [
+            " min",
+            -18.375003814697266
+          ],
+          [
+            " minutos",
+            -18.421878814697266
+          ],
+          [
+            " was",
+            -18.421878814697266
+          ],
+          [
+            "<|eom|>",
+            -18.437503814697266
+          ],
+          [
+            " remaining",
+            -18.500003814697266
+          ],
+          [
+            "minutes",
+            -18.515628814697266
+          ],
+          [
+            " remained",
+            -18.515628814697266
+          ],
+          [
+            " is",
+            -18.640628814697266
+          ],
+          [
+            "m",
+            -18.734378814697266
+          ],
+          [
+            " elapsed",
+            -18.796878814697266
+          ],
+          [
+            " remain",
+            -18.953128814697266
+          ],
+          [
+            " supports",
+            -19.000003814697266
+          ],
+          [
+            " counted",
+            -19.093753814697266
+          ]
+        ]
+      ],
+      [
+        " of",
+        -0.5657157301902771,
+        [
+          [
+            " of",
+            -0.5657157301902771
+          ],
+          [
+            " remain",
+            -1.0032157897949219
+          ],
+          [
+            " remained",
+            -2.878215789794922
+          ],
+          [
+            " remains",
+            -4.878215789794922
+          ],
+          [
+            " run",
+            -7.128215789794922
+          ],
+          [
+            " el",
+            -8.003215789794922
+          ],
+          [
+            " elapsed",
+            -9.034465789794922
+          ],
+          [
+            " ran",
+            -9.034465789794922
+          ],
+          [
+            " runs",
+            -9.909465789794922
+          ],
+          [
+            " count",
+            -10.596965789794922
+          ],
+          [
+            " counted",
+            -11.128215789794922
+          ],
+          [
+            " until",
+            -11.253215789794922
+          ],
+          [
+            " were",
+            -11.721965789794922
+          ],
+          [
+            " remaining",
+            -12.409465789794922
+          ],
+          [
+            " counts",
+            -12.690715789794922
+          ],
+          [
+            " pass",
+            -12.893840789794922
+          ],
+          [
+            " are",
+            -13.190715789794922
+          ],
+          [
+            " accrue",
+            -13.362590789794922
+          ],
+          [
+            " accrued",
+            -14.143840789794922
+          ],
+          [
+            " to",
+            -14.378215789794922
+          ]
+        ]
+      ],
+      [
+        " support",
+        -0.0032717054709792137,
+        [
+          [
+            " support",
+            -0.0032717054709792137
+          ],
+          [
+            " Tuesday",
+            -5.815771579742432
+          ],
+          [
+            " the",
+            -8.19077205657959
+          ],
+          [
+            " supported",
+            -13.15952205657959
+          ],
+          [
+            " business",
+            -13.50327205657959
+          ],
+          [
+            " Tue",
+            -13.59702205657959
+          ],
+          [
+            " service",
+            -13.64389705657959
+          ],
+          [
+            " Support",
+            -13.84702205657959
+          ],
+          [
+            " Wednesday",
+            -14.44077205657959
+          ],
+          [
+            " response",
+            -15.15952205657959
+          ],
+          [
+            " ",
+            -15.47983455657959
+          ],
+          [
+            " ticket",
+            -15.65952205657959
+          ],
+          [
+            " counted",
+            -15.94077205657959
+          ],
+          [
+            " Thursday",
+            -16.046239852905273
+          ],
+          [
+            " remaining",
+            -16.276708602905273
+          ],
+          [
+            " supporting",
+            -16.296239852905273
+          ],
+          [
+            " clock",
+            -16.315771102905273
+          ],
+          [
+            " that",
+            -16.374364852905273
+          ],
+          [
+            " Tues",
+            -16.530614852905273
+          ],
+          [
+            "support",
+            -16.700536727905273
+          ]
+        ]
+      ],
+      [
+        " time",
+        -0.04051635414361954,
+        [
+          [
+            " time",
+            -0.04051635414361954
+          ],
+          [
+            " hours",
+            -3.2280163764953613
+          ],
+          [
+            " remained",
+            -10.165515899658203
+          ],
+          [
+            " remain",
+            -11.196765899658203
+          ],
+          [
+            "-time",
+            -11.946765899658203
+          ],
+          [
+            " clock",
+            -12.634265899658203
+          ],
+          [
+            " remains",
+            -12.899890899658203
+          ],
+          [
+            "-hours",
+            -13.399890899658203
+          ],
+          [
+            " were",
+            -13.946765899658203
+          ],
+          [
+            " runs",
+            -14.634265899658203
+          ],
+          [
+            " run",
+            -14.681140899658203
+          ],
+          [
+            " was",
+            -14.813953399658203
+          ],
+          [
+            " ran",
+            -14.915515899658203
+          ],
+          [
+            " counted",
+            -15.110828399658203
+          ],
+          [
+            " elapsed",
+            -15.235828399658203
+          ],
+          [
+            " business",
+            -15.446765899658203
+          ],
+          [
+            "-run",
+            -15.517078399658203
+          ],
+          [
+            "time",
+            -15.728015899658203
+          ],
+          [
+            "-clock",
+            -15.875476837158203
+          ],
+          [
+            " on",
+            -16.027576446533203
+          ]
+        ]
+      ],
+      [
+        " remains",
+        -1.058822751045227,
+        [
+          [
+            " remains",
+            -1.058822751045227
+          ],
+          [
+            " remained",
+            -1.058822751045227
+          ],
+          [
+            " remain",
+            -1.183822751045227
+          ],
+          [
+            " elapsed",
+            -9.621322631835938
+          ],
+          [
+            " el",
+            -9.902572631835938
+          ],
+          [
+            " runs",
+            -10.715072631835938
+          ],
+          [
+            " remaining",
+            -11.871322631835938
+          ],
+          [
+            " was",
+            -11.965072631835938
+          ],
+          [
+            " ran",
+            -12.418197631835938
+          ],
+          [
+            " run",
+            -12.480697631835938
+          ],
+          [
+            " were",
+            -12.949447631835938
+          ],
+          [
+            " is",
+            -13.511947631835938
+          ],
+          [
+            " (",
+            -14.465072631835938
+          ],
+          [
+            " passes",
+            -14.668197631835938
+          ],
+          [
+            " Tuesday",
+            -15.160385131835938
+          ],
+          [
+            " pass",
+            -15.457260131835938
+          ],
+          [
+            " are",
+            -15.562728881835938
+          ],
+          [
+            "<|eom|>",
+            -16.350814819335938
+          ],
+          [
+            " on",
+            -16.511947631835938
+          ],
+          [
+            " El",
+            -16.515853881835938
+          ]
+        ]
+      ],
+      [
+        " on",
+        -0.013367787934839725,
+        [
+          [
+            " on",
+            -0.013367787934839725
+          ],
+          [
+            " Tuesday",
+            -4.325867652893066
+          ],
+          [
+            " before",
+            -10.294617652893066
+          ],
+          [
+            " after",
+            -10.825867652893066
+          ],
+          [
+            " from",
+            -14.200867652893066
+          ],
+          [
+            " that",
+            -14.294617652893066
+          ],
+          [
+            " until",
+            -14.372742652893066
+          ],
+          [
+            " at",
+            -15.075867652893066
+          ],
+          [
+            "<|eot|>",
+            -15.622742652893066
+          ],
+          [
+            "on",
+            -16.036806106567383
+          ],
+          [
+            " in",
+            -16.232118606567383
+          ],
+          [
+            " available",
+            -16.337587356567383
+          ],
+          [
+            " today",
+            -16.384462356567383
+          ],
+          [
+            "Tuesday",
+            -16.859682083129883
+          ],
+          [
+            " Tue",
+            -16.870912551879883
+          ],
+          [
+            " to",
+            -17.053407669067383
+          ],
+          [
+            " between",
+            -17.202821731567383
+          ],
+          [
+            " Tues",
+            -17.818056106567383
+          ],
+          [
+            " when",
+            -18.099306106567383
+          ],
+          [
+            " the",
+            -18.153993606567383
+          ]
+        ]
+      ],
+      [
+        " Tuesday",
+        -3.576272320060525e-06,
+        [
+          [
+            " Tuesday",
+            -3.576272320060525e-06
+          ],
+          [
+            " the",
+            -12.617191314697266
+          ],
+          [
+            "Tuesday",
+            -16.640628814697266
+          ],
+          [
+            " opening",
+            -17.593753814697266
+          ],
+          [
+            " Wednesday",
+            -18.062503814697266
+          ],
+          [
+            " Monday",
+            -18.250003814697266
+          ],
+          [
+            " Tue",
+            -18.375003814697266
+          ],
+          [
+            " Thursday",
+            -18.468753814697266
+          ],
+          [
+            " Friday",
+            -18.468753814697266
+          ],
+          [
+            " Tues",
+            -18.562503814697266
+          ],
+          [
+            " Dienstag",
+            -18.781253814697266
+          ],
+          [
+            " open",
+            -18.906253814697266
+          ],
+          [
+            " a",
+            -19.031253814697266
+          ],
+          [
+            " ",
+            -19.218753814697266
+          ],
+          [
+            "<|eom|>",
+            -19.437503814697266
+          ],
+          [
+            "<|message|>",
+            -19.937503814697266
+          ],
+          [
+            "<|eot|>",
+            -19.937503814697266
+          ],
+          [
+            " that",
+            -20.000003814697266
+          ],
+          [
+            " Selasa",
+            -20.031253814697266
+          ],
+          [
+            " your",
+            -20.250003814697266
+          ]
+        ]
+      ],
+      [
+        " before",
+        -0.6428271532058716,
+        [
+          [
+            " before",
+            -0.6428271532058716
+          ],
+          [
+            ",",
+            -1.3928271532058716
+          ],
+          [
+            " until",
+            -2.330327033996582
+          ],
+          [
+            " after",
+            -2.642827033996582
+          ],
+          [
+            " from",
+            -2.892827033996582
+          ],
+          [
+            " to",
+            -6.830327033996582
+          ],
+          [
+            " (",
+            -7.080327033996582
+          ],
+          [
+            " and",
+            -10.705327033996582
+          ],
+          [
+            " evening",
+            -11.361577033996582
+          ],
+          [
+            " afternoon",
+            -11.674077033996582
+          ],
+          [
+            " so",
+            -11.830327033996582
+          ],
+          [
+            " followed",
+            -13.080327033996582
+          ],
+          [
+            " up",
+            -13.377202033996582
+          ],
+          [
+            " plus",
+            -13.845952033996582
+          ],
+          [
+            " at",
+            -14.338139533996582
+          ],
+          [
+            "<|eot|>",
+            -14.486577033996582
+          ],
+          [
+            " leaving",
+            -14.674077033996582
+          ],
+          [
+            " by",
+            -14.924077033996582
+          ],
+          [
+            " between",
+            -15.088139533996582
+          ],
+          [
+            " starting",
+            -15.154545783996582
+          ]
+        ]
+      ],
+      [
+        " ",
+        -0.02670247294008732,
+        [
+          [
+            " ",
+            -0.02670247294008732
+          ],
+          [
+            " closing",
+            -3.901702404022217
+          ],
+          [
+            " the",
+            -5.401702404022217
+          ],
+          [
+            " close",
+            -6.464202404022217
+          ],
+          [
+            " hours",
+            -9.714202880859375
+          ],
+          [
+            " closure",
+            -11.651702880859375
+          ],
+          [
+            " counting",
+            -13.495452880859375
+          ],
+          [
+            " it",
+            -13.964202880859375
+          ],
+          [
+            " adding",
+            -14.214202880859375
+          ],
+          [
+            "17",
+            -14.854827880859375
+          ],
+          [
+            " support",
+            -14.964202880859375
+          ],
+          [
+            " business",
+            -15.214202880859375
+          ],
+          [
+            " clock",
+            -15.300140380859375
+          ],
+          [
+            " shutdown",
+            -15.448577880859375
+          ],
+          [
+            " Friday",
+            -15.526702880859375
+          ],
+          [
+            " midnight",
+            -15.964202880859375
+          ],
+          [
+            " Closing",
+            -15.987640380859375
+          ],
+          [
+            " its",
+            -16.358734130859375
+          ],
+          [
+            " shutting",
+            -16.526702880859375
+          ],
+          [
+            " work",
+            -16.692718505859375
+          ]
+        ]
+      ],
+      [
+        "17",
+        -4.768370445162873e-07,
+        [
+          [
+            "17",
+            -4.768370445162873e-07
+          ],
+          [
+            "3",
+            -15.59765625
+          ],
+          [
+            "1",
+            -16.216796875
+          ],
+          [
+            "5",
+            -16.296875
+          ],
+          [
+            "15",
+            -16.5986328125
+          ],
+          [
+            "09",
+            -18.15625
+          ],
+          [
+            " ",
+            -18.5625
+          ],
+          [
+            "13",
+            -18.703125
+          ],
+          [
+            "2",
+            -18.703125
+          ],
+          [
+            "19",
+            -18.828125
+          ],
+          [
+            "18",
+            -18.984375
+          ],
+          [
+            "11",
+            -19.59375
+          ],
+          [
+            "9",
+            -19.78125
+          ],
+          [
+            "4",
+            -20.09375
+          ],
+          [
+            "170",
+            -20.109375
+          ],
+          [
+            "14",
+            -20.125
+          ],
+          [
+            "12",
+            -20.171875
+          ],
+          [
+            "<|eom|>",
+            -20.25
+          ],
+          [
+            "16",
+            -20.28125
+          ],
+          [
+            "21",
+            -20.34375
+          ]
+        ]
+      ],
+      [
+        ":",
+        0.0,
+        [
+          [
+            ":",
+            0.0
+          ],
+          [
+            ",",
+            -18.08984375
+          ],
+          [
+            ".",
+            -18.71875
+          ],
+          [
+            "\u02d0",
+            -20.046875
+          ],
+          [
+            "\u0000",
+            -20.140625
+          ],
+          [
+            " ",
+            -20.234375
+          ],
+          [
+            "%",
+            -20.53125
+          ],
+          [
+            "{:",
+            -20.5625
+          ],
+          [
+            "",
+            -20.703125
+          ],
+          [
+            "&#",
+            -20.828125
+          ],
+          [
+            " hours",
+            -20.921875
+          ],
+          [
+            "<|message|>",
+            -21.0
+          ],
+          [
+            "<|eot|>",
+            -21.21875
+          ],
+          [
+            " :",
+            -21.25
+          ],
+          [
+            "-",
+            -21.3125
+          ],
+          [
+            "\u200b",
+            -21.34375
+          ],
+          [
+            "<|eom|>",
+            -21.5625
+          ],
+          [
+            "h",
+            -21.5625
+          ],
+          [
+            "\u0903",
+            -21.59375
+          ],
+          [
+            "\uff1a",
+            -21.59375
+          ]
+        ]
+      ],
+      [
+        "00",
+        -3.576278118089249e-07,
+        [
+          [
+            "00",
+            -3.576278118089249e-07
+          ],
+          [
+            "20",
+            -16.2265625
+          ],
+          [
+            " ",
+            -16.265625
+          ],
+          [
+            "30",
+            -16.6796875
+          ],
+          [
+            "\u06f0\u06f0",
+            -18.953125
+          ],
+          [
+            "\u200b",
+            -19.0
+          ],
+          [
+            "0",
+            -19.546875
+          ],
+          [
+            "40",
+            -19.609375
+          ],
+          [
+            "<|eot|>",
+            -19.6875
+          ],
+          [
+            "oo",
+            -19.6875
+          ],
+          [
+            "01",
+            -19.78125
+          ],
+          [
+            "OO",
+            -19.875
+          ],
+          [
+            "XX",
+            -20.3125
+          ],
+          [
+            "\u0660\u0660",
+            -20.40625
+          ],
+          [
+            "15",
+            -20.5
+          ],
+          [
+            "000",
+            -20.640625
+          ],
+          [
+            "xx",
+            -20.65625
+          ],
+          [
+            " the",
+            -20.6875
+          ],
+          [
+            "MM",
+            -21.125
+          ],
+          [
+            "05",
+            -21.125
+          ]
+        ]
+      ],
+      [
+        ",",
+        -0.011114117689430714,
+        [
+          [
+            ",",
+            -0.011114117689430714
+          ],
+          [
+            " closes",
+            -4.886114120483398
+          ],
+          [
+            " close",
+            -6.323614120483398
+          ],
+          [
+            " closing",
+            -6.636114120483398
+          ],
+          [
+            " closure",
+            -8.011114120483398
+          ],
+          [
+            " shutdown",
+            -10.011114120483398
+          ],
+          [
+            " ends",
+            -11.667364120483398
+          ],
+          [
+            " shut",
+            -12.979864120483398
+          ],
+          [
+            " closed",
+            -13.292364120483398
+          ],
+          [
+            "\u5173\u95ed",
+            -13.604864120483398
+          ],
+          [
+            " is",
+            -13.823614120483398
+          ],
+          [
+            " sluit",
+            -14.198614120483398
+          ],
+          [
+            " clos",
+            -14.261114120483398
+          ],
+          [
+            " stops",
+            -14.761114120483398
+          ],
+          [
+            " so",
+            -14.807989120483398
+          ],
+          [
+            " (",
+            -14.839239120483398
+          ],
+          [
+            " closer",
+            -14.901739120483398
+          ],
+          [
+            " and",
+            -15.011114120483398
+          ],
+          [
+            " sh",
+            -15.104864120483398
+          ],
+          [
+            "closes",
+            -15.136114120483398
+          ]
+        ]
+      ],
+      [
+        " leaving",
+        -0.16024461388587952,
+        [
+          [
+            " leaving",
+            -0.16024461388587952
+          ],
+          [
+            " so",
+            -1.9102445840835571
+          ],
+          [
+            " with",
+            -11.410244941711426
+          ],
+          [
+            " and",
+            -12.160244941711426
+          ],
+          [
+            " requiring",
+            -13.238369941711426
+          ],
+          [
+            " plus",
+            -13.941494941711426
+          ],
+          [
+            "<|eot|>",
+            -14.699307441711426
+          ],
+          [
+            " then",
+            -15.003994941711426
+          ],
+          [
+            " followed",
+            -15.535244941711426
+          ],
+          [
+            " Leaving",
+            -15.941494941711426
+          ],
+          [
+            "le",
+            -16.02743148803711
+          ],
+          [
+            " after",
+            -16.14071273803711
+          ],
+          [
+            " the",
+            -16.83407211303711
+          ],
+          [
+            " counting",
+            -17.78524398803711
+          ],
+          [
+            " pa",
+            -17.83993148803711
+          ],
+          [
+            "so",
+            -17.89461898803711
+          ],
+          [
+            " using",
+            -18.31649398803711
+          ],
+          [
+            " which",
+            -18.36336898803711
+          ],
+          [
+            "<|eom|>",
+            -18.50399398803711
+          ],
+          [
+            " accounting",
+            -18.50399398803711
+          ]
+        ]
+      ],
+      [
+        " ",
+        -2.729855441430118e-05,
+        [
+          [
+            " ",
+            -2.729855441430118e-05
+          ],
+          [
+            " a",
+            -11.000027656555176
+          ],
+          [
+            " the",
+            -11.687527656555176
+          ],
+          [
+            " another",
+            -13.125027656555176
+          ],
+          [
+            " an",
+            -15.750027656555176
+          ],
+          [
+            "1",
+            -18.26369857788086
+          ],
+          [
+            "<|eot|>",
+            -18.52212142944336
+          ],
+          [
+            " about",
+            -19.13283920288086
+          ],
+          [
+            " one",
+            -19.15627670288086
+          ],
+          [
+            " only",
+            -19.30471420288086
+          ],
+          [
+            "<|start|>",
+            -19.82815170288086
+          ],
+          [
+            " exactly",
+            -19.89065170288086
+          ],
+          [
+            " just",
+            -19.97658920288086
+          ],
+          [
+            " $",
+            -19.97658920288086
+          ],
+          [
+            " over",
+            -20.20315170288086
+          ],
+          [
+            " enough",
+            -20.93752670288086
+          ],
+          [
+            ",",
+            -20.96877670288086
+          ],
+          [
+            " remaining",
+            -21.09377670288086
+          ],
+          [
+            " of",
+            -21.21877670288086
+          ],
+          [
+            " last",
+            -21.23440170288086
+          ]
+        ]
+      ],
+      [
+        "1",
+        -2.3841855067985307e-07,
+        [
+          [
+            "1",
+            -2.3841855067985307e-07
+          ],
+          [
+            "2",
+            -15.21875
+          ],
+          [
+            "3",
+            -16.734375
+          ],
+          [
+            "20",
+            -16.8828125
+          ],
+          [
+            "10",
+            -17.8759765625
+          ],
+          [
+            "80",
+            -17.943359375
+          ],
+          [
+            "4",
+            -18.5703125
+          ],
+          [
+            "0",
+            -18.796875
+          ],
+          [
+            "8",
+            -18.8515625
+          ],
+          [
+            " ",
+            -18.875
+          ],
+          [
+            "5",
+            -19.2265625
+          ],
+          [
+            "11",
+            -19.796875
+          ],
+          [
+            "40",
+            -20.03125
+          ],
+          [
+            "50",
+            -20.328125
+          ],
+          [
+            "7",
+            -20.34375
+          ],
+          [
+            "9",
+            -20.5
+          ],
+          [
+            "6",
+            -20.75
+          ],
+          [
+            "100",
+            -20.890625
+          ],
+          [
+            "90",
+            -21.0
+          ],
+          [
+            "30",
+            -21.28125
+          ]
+        ]
+      ],
+      [
+        " hour",
+        -7.152555099310121e-07,
+        [
+          [
+            " hour",
+            -7.152555099310121e-07
+          ],
+          [
+            " hours",
+            -14.507813453674316
+          ],
+          [
+            "\u5c0f\u65f6",
+            -15.585450172424316
+          ],
+          [
+            " remaining",
+            -17.65625
+          ],
+          [
+            " minute",
+            -17.90625
+          ],
+          [
+            "<|eot|>",
+            -18.046875
+          ],
+          [
+            ".",
+            -18.15625
+          ],
+          [
+            " Stunde",
+            -18.15625
+          ],
+          [
+            " Hour",
+            -18.375
+          ],
+          [
+            "<|start|>",
+            -18.90625
+          ],
+          [
+            " more",
+            -18.9375
+          ],
+          [
+            " full",
+            -18.96875
+          ],
+          [
+            " \u0633\u0627\u0639\u062a",
+            -19.203125
+          ],
+          [
+            " additional",
+            -19.203125
+          ],
+          [
+            " house",
+            -19.3125
+          ],
+          [
+            "hour",
+            -19.4375
+          ],
+          [
+            " extra",
+            -19.46875
+          ],
+          [
+            " hospital",
+            -19.59375
+          ],
+          [
+            " hook",
+            -19.75
+          ],
+          [
+            " godzin",
+            -19.875
+          ]
+        ]
+      ],
+      [
+        " ",
+        -7.152531907195225e-06,
+        [
+          [
+            " ",
+            -7.152531907195225e-06
+          ],
+          [
+            " and",
+            -11.843756675720215
+          ],
+          [
+            " of",
+            -19.08985137939453
+          ],
+          [
+            "<|eot|>",
+            -19.22852325439453
+          ],
+          [
+            " remaining",
+            -19.62110137939453
+          ],
+          [
+            "<|start|>",
+            -20.51563262939453
+          ],
+          [
+            "<|eom|>",
+            -20.51563262939453
+          ],
+          [
+            "<|message|>",
+            -20.71875762939453
+          ],
+          [
+            ",",
+            -20.84375762939453
+          ],
+          [
+            " twenty",
+            -21.70313262939453
+          ],
+          [
+            "20",
+            -21.76563262939453
+          ],
+          [
+            "\n",
+            -21.78125762939453
+          ],
+          [
+            " $",
+            -22.09375762939453
+          ],
+          [
+            " or",
+            -22.23438262939453
+          ],
+          [
+            " left",
+            -22.28125762939453
+          ],
+          [
+            " later",
+            -22.29688262939453
+          ],
+          [
+            " due",
+            -22.37500762939453
+          ],
+          [
+            " needed",
+            -22.39063262939453
+          ],
+          [
+            " to",
+            -22.46875762939453
+          ],
+          [
+            " for",
+            -22.65625762939453
+          ]
+        ]
+      ],
+      [
+        "20",
+        -4.768370445162873e-07,
+        [
+          [
+            "20",
+            -4.768370445162873e-07
+          ],
+          [
+            "40",
+            -15.04296875
+          ],
+          [
+            "10",
+            -16.6328125
+          ],
+          [
+            "15",
+            -18.703125
+          ],
+          [
+            "30",
+            -18.765625
+          ],
+          [
+            " ",
+            -18.921875
+          ],
+          [
+            "50",
+            -19.46875
+          ],
+          [
+            " starting",
+            -20.0
+          ],
+          [
+            "12",
+            -20.3125
+          ],
+          [
+            "<|eom|>",
+            -20.40625
+          ],
+          [
+            "19",
+            -20.53125
+          ],
+          [
+            "18",
+            -20.8125
+          ],
+          [
+            "16",
+            -20.84375
+          ],
+          [
+            "1",
+            -20.875
+          ],
+          [
+            "80",
+            -21.03125
+          ],
+          [
+            "0",
+            -21.21875
+          ],
+          [
+            "22",
+            -21.3125
+          ],
+          [
+            "25",
+            -21.375
+          ],
+          [
+            "35",
+            -21.4375
+          ],
+          [
+            "<|start|>",
+            -21.46875
+          ]
+        ]
+      ],
+      [
+        " minutes",
+        -1.1920922133867862e-06,
+        [
+          [
+            " minutes",
+            -1.1920922133867862e-06
+          ],
+          [
+            " remaining",
+            -14.911133766174316
+          ],
+          [
+            " of",
+            -15.127930641174316
+          ],
+          [
+            " into",
+            -15.671875953674316
+          ],
+          [
+            "<|eot|>",
+            -16.156251907348633
+          ],
+          [
+            " counted",
+            -16.437501907348633
+          ],
+          [
+            " support",
+            -17.203126907348633
+          ],
+          [
+            " hours",
+            -17.500001907348633
+          ],
+          [
+            " seconds",
+            -17.750001907348633
+          ],
+          [
+            " more",
+            -17.968751907348633
+          ],
+          [
+            " months",
+            -18.000001907348633
+          ],
+          [
+            " un",
+            -18.359376907348633
+          ],
+          [
+            " Minutes",
+            -18.406251907348633
+          ],
+          [
+            " additional",
+            -18.625001907348633
+          ],
+          [
+            " unused",
+            -18.671876907348633
+          ],
+          [
+            " minutos",
+            -18.750001907348633
+          ],
+          [
+            " required",
+            -18.828126907348633
+          ],
+          [
+            " needed",
+            -18.906251907348633
+          ],
+          [
+            " to",
+            -18.968751907348633
+          ],
+          [
+            "minutes",
+            -19.125001907348633
+          ]
+        ]
+      ],
+      [
+        " to",
+        -0.1183604747056961,
+        [
+          [
+            " to",
+            -0.1183604747056961
+          ],
+          [
+            " of",
+            -2.3683605194091797
+          ],
+          [
+            " that",
+            -4.74336051940918
+          ],
+          [
+            " counted",
+            -5.61836051940918
+          ],
+          [
+            " into",
+            -5.80586051940918
+          ],
+          [
+            ",",
+            -6.43086051940918
+          ],
+          [
+            " due",
+            -8.11836051940918
+          ],
+          [
+            " carried",
+            -8.93086051940918
+          ],
+          [
+            " for",
+            -9.11836051940918
+          ],
+          [
+            " needed",
+            -9.11836051940918
+          ],
+          [
+            " which",
+            -9.11836051940918
+          ],
+          [
+            " from",
+            -9.21211051940918
+          ],
+          [
+            " on",
+            -9.86836051940918
+          ],
+          [
+            " after",
+            -10.39961051940918
+          ],
+          [
+            " starting",
+            -10.74336051940918
+          ],
+          [
+            " until",
+            -10.86836051940918
+          ],
+          [
+            " counting",
+            -11.61836051940918
+          ],
+          [
+            " required",
+            -11.64961051940918
+          ],
+          [
+            " remaining",
+            -11.80586051940918
+          ],
+          [
+            " the",
+            -12.49336051940918
+          ]
+        ]
+      ],
+      [
+        " run",
+        -0.7712700963020325,
+        [
+          [
+            " run",
+            -0.7712700963020325
+          ],
+          [
+            " el",
+            -0.8337700963020325
+          ],
+          [
+            " count",
+            -2.6462700366973877
+          ],
+          [
+            " be",
+            -3.5837700366973877
+          ],
+          [
+            " accrue",
+            -6.333770275115967
+          ],
+          [
+            " complete",
+            -6.771270275115967
+          ],
+          [
+            " carry",
+            -7.052520275115967
+          ],
+          [
+            " expire",
+            -7.677520275115967
+          ],
+          [
+            " the",
+            -9.802519798278809
+          ],
+          [
+            " accumulate",
+            -9.833769798278809
+          ],
+          [
+            " add",
+            -10.271269798278809
+          ],
+          [
+            " clock",
+            -10.990019798278809
+          ],
+          [
+            " resume",
+            -11.224394798278809
+          ],
+          [
+            " elapsed",
+            -11.630644798278809
+          ],
+          [
+            " Wednesday",
+            -11.771269798278809
+          ],
+          [
+            " reach",
+            -12.036894798278809
+          ],
+          [
+            " apply",
+            -12.771269798278809
+          ],
+          [
+            " occur",
+            -12.841582298278809
+          ],
+          [
+            " roll",
+            -12.919707298278809
+          ],
+          [
+            " next",
+            -13.005644798278809
+          ]
+        ]
+      ],
+      [
+        " from",
+        -0.32900765538215637,
+        [
+          [
+            " from",
+            -0.32900765538215637
+          ],
+          [
+            " on",
+            -1.329007625579834
+          ],
+          [
+            " starting",
+            -4.454007625579834
+          ],
+          [
+            " into",
+            -6.641507625579834
+          ],
+          [
+            " the",
+            -6.641507625579834
+          ],
+          [
+            " during",
+            -7.891507625579834
+          ],
+          [
+            " Wednesday",
+            -8.016508102416992
+          ],
+          [
+            ",",
+            -8.266508102416992
+          ],
+          [
+            " at",
+            -8.735258102416992
+          ],
+          [
+            " until",
+            -8.829008102416992
+          ],
+          [
+            " after",
+            -9.485258102416992
+          ],
+          [
+            " in",
+            -11.547758102416992
+          ],
+          [
+            " beginning",
+            -11.829008102416992
+          ],
+          [
+            " before",
+            -12.047758102416992
+          ],
+          [
+            " next",
+            -12.422758102416992
+          ],
+          [
+            " counting",
+            -13.563383102416992
+          ],
+          [
+            " over",
+            -13.579008102416992
+          ],
+          [
+            " to",
+            -14.016508102416992
+          ],
+          [
+            " early",
+            -14.204008102416992
+          ],
+          [
+            " when",
+            -14.704008102416992
+          ]
+        ]
+      ],
+      [
+        " ",
+        -0.017466770485043526,
+        [
+          [
+            " ",
+            -0.017466770485043526
+          ],
+          [
+            " Wednesday",
+            -4.1424665451049805
+          ],
+          [
+            " the",
+            -6.5799665451049805
+          ],
+          [
+            " opening",
+            -10.32996654510498
+          ],
+          [
+            " Thursday",
+            -12.79871654510498
+          ],
+          [
+            " when",
+            -12.98621654510498
+          ],
+          [
+            " Wed",
+            -13.01746654510498
+          ],
+          [
+            " Monday",
+            -13.70496654510498
+          ],
+          [
+            " Tuesday",
+            -14.01746654510498
+          ],
+          [
+            " next",
+            -14.62684154510498
+          ],
+          [
+            "Wednesday",
+            -14.97059154510498
+          ],
+          [
+            " reopen",
+            -14.97059154510498
+          ],
+          [
+            " support",
+            -15.77527904510498
+          ],
+          [
+            " Friday",
+            -15.82996654510498
+          ],
+          [
+            " Mittwoch",
+            -16.658092498779297
+          ],
+          [
+            " start",
+            -16.849498748779297
+          ],
+          [
+            " Saturday",
+            -16.908092498779297
+          ],
+          [
+            " a",
+            -17.308483123779297
+          ],
+          [
+            "<|eot|>",
+            -17.378795623779297
+          ],
+          [
+            " weekday",
+            -17.651256561279297
+          ]
+        ]
+      ],
+      [
+        "09",
+        -1.9073468138230965e-06,
+        [
+          [
+            "09",
+            -1.9073468138230965e-06
+          ],
+          [
+            "9",
+            -13.203126907348633
+          ],
+          [
+            "<|eot|>",
+            -18.843751907348633
+          ],
+          [
+            "08",
+            -19.062501907348633
+          ],
+          [
+            "10",
+            -19.531251907348633
+          ],
+          [
+            " ",
+            -19.703126907348633
+          ],
+          [
+            "11",
+            -20.031251907348633
+          ],
+          [
+            "07",
+            -20.093751907348633
+          ],
+          [
+            "1",
+            -20.468751907348633
+          ],
+          [
+            "090",
+            -20.750001907348633
+          ],
+          [
+            "0",
+            -20.812501907348633
+          ],
+          [
+            "90",
+            -20.968751907348633
+          ],
+          [
+            "",
+            -21.187501907348633
+          ],
+          [
+            "06",
+            -21.218751907348633
+          ],
+          [
+            "00",
+            -21.250001907348633
+          ],
+          [
+            "<|eom|>",
+            -21.281251907348633
+          ],
+          [
+            "13",
+            -21.406251907348633
+          ],
+          [
+            "19",
+            -21.531251907348633
+          ],
+          [
+            "12",
+            -21.531251907348633
+          ],
+          [
+            "14",
+            -21.531251907348633
+          ]
+        ]
+      ],
+      [
+        ":",
+        0.0,
+        [
+          [
+            ":",
+            0.0
+          ],
+          [
+            " Wednesday",
+            -18.4765625
+          ],
+          [
+            " on",
+            -19.6875
+          ],
+          [
+            "<|message|>",
+            -19.90625
+          ],
+          [
+            " opening",
+            -20.3125
+          ],
+          [
+            "{:",
+            -20.984375
+          ],
+          [
+            ".",
+            -21.21875
+          ],
+          [
+            " hours",
+            -21.5
+          ],
+          [
+            " ",
+            -21.515625
+          ],
+          [
+            "%",
+            -21.59375
+          ],
+          [
+            "00",
+            -21.59375
+          ],
+          [
+            "<|start|>",
+            -21.6875
+          ],
+          [
+            " Friday",
+            -21.78125
+          ],
+          [
+            " Wed",
+            -21.8125
+          ],
+          [
+            ":-",
+            -22.1875
+          ],
+          [
+            ":W",
+            -22.28125
+          ],
+          [
+            "\uff1a",
+            -22.34375
+          ],
+          [
+            "<|eot|>",
+            -22.375
+          ],
+          [
+            " Tuesday",
+            -22.40625
+          ],
+          [
+            " Monday",
+            -22.65625
+          ]
+        ]
+      ],
+      [
+        "00",
+        -2.3841855067985307e-07,
+        [
+          [
+            "00",
+            -2.3841855067985307e-07
+          ],
+          [
+            "20",
+            -16.28125
+          ],
+          [
+            "30",
+            -16.7734375
+          ],
+          [
+            "<|eot|>",
+            -18.84375
+          ],
+          [
+            "0",
+            -18.84375
+          ],
+          [
+            "01",
+            -18.8828125
+          ],
+          [
+            " ",
+            -19.125
+          ],
+          [
+            "15",
+            -19.390625
+          ],
+          [
+            "OO",
+            -19.5
+          ],
+          [
+            "40",
+            -19.515625
+          ],
+          [
+            "oo",
+            -20.046875
+          ],
+          [
+            "10",
+            -20.203125
+          ],
+          [
+            "02",
+            -20.3125
+          ],
+          [
+            "45",
+            -20.34375
+          ],
+          [
+            "03",
+            -20.4375
+          ],
+          [
+            "05",
+            -20.625
+          ],
+          [
+            "09",
+            -20.703125
+          ],
+          [
+            "<|eom|>",
+            -20.703125
+          ],
+          [
+            "\u06f0\u06f0",
+            -20.703125
+          ],
+          [
+            "",
+            -20.875
+          ]
+        ]
+      ],
+      [
+        " on",
+        -0.0449351891875267,
+        [
+          [
+            " on",
+            -0.0449351891875267
+          ],
+          [
+            " Wednesday",
+            -3.2324352264404297
+          ],
+          [
+            " the",
+            -5.48243522644043
+          ],
+          [
+            " support",
+            -8.10743522644043
+          ],
+          [
+            " opening",
+            -11.29493522644043
+          ],
+          [
+            " next",
+            -12.88868522644043
+          ],
+          [
+            " Wed",
+            -13.10743522644043
+          ],
+          [
+            " to",
+            -14.88868522644043
+          ],
+          [
+            ",",
+            -15.01368522644043
+          ],
+          [
+            "<|eot|>",
+            -15.12306022644043
+          ],
+          [
+            " until",
+            -15.45118522644043
+          ],
+          [
+            "-",
+            -16.07618522644043
+          ],
+          [
+            " onwards",
+            -16.25587272644043
+          ],
+          [
+            " open",
+            -16.59962272644043
+          ],
+          [
+            " sharp",
+            -16.59962272644043
+          ],
+          [
+            " reopen",
+            -16.79884147644043
+          ],
+          [
+            "Wednesday",
+            -16.81446647644043
+          ],
+          [
+            "the",
+            -17.06934928894043
+          ],
+          [
+            " into",
+            -17.20509147644043
+          ],
+          [
+            " for",
+            -17.62696647644043
+          ]
+        ]
+      ],
+      [
+        " Wednesday",
+        -1.2993727978027891e-05,
+        [
+          [
+            " Wednesday",
+            -1.2993727978027891e-05
+          ],
+          [
+            " the",
+            -11.31251335144043
+          ],
+          [
+            "ward",
+            -16.04688835144043
+          ],
+          [
+            " Wed",
+            -16.12989616394043
+          ],
+          [
+            "Wednesday",
+            -16.51856803894043
+          ],
+          [
+            " next",
+            -16.55860710144043
+          ],
+          [
+            " Monday",
+            -16.61134147644043
+          ],
+          [
+            " Tuesday",
+            -16.94923210144043
+          ],
+          [
+            " support",
+            -17.29298210144043
+          ],
+          [
+            " Thursday",
+            -17.42970085144043
+          ],
+          [
+            " following",
+            -18.25782585144043
+          ],
+          [
+            " Friday",
+            -18.37501335144043
+          ],
+          [
+            " a",
+            -18.60938835144043
+          ],
+          [
+            " opening",
+            -18.60938835144043
+          ],
+          [
+            "-W",
+            -18.68751335144043
+          ],
+          [
+            " Mittwoch",
+            -18.90626335144043
+          ],
+          [
+            " open",
+            -19.04688835144043
+          ],
+          [
+            "<|eot|>",
+            -19.65626335144043
+          ],
+          [
+            "sdag",
+            -19.82813835144043
+          ],
+          [
+            ",",
+            -19.90626335144043
+          ]
+        ]
+      ],
+      [
+        ".",
+        -0.0048912158235907555,
+        [
+          [
+            ".",
+            -0.0048912158235907555
+          ],
+          [
+            ",",
+            -5.629891395568848
+          ],
+          [
+            " until",
+            -6.817391395568848
+          ],
+          [
+            " to",
+            -8.754891395568848
+          ],
+          [
+            " for",
+            -11.129891395568848
+          ],
+          [
+            "<|eot|>",
+            -11.567391395568848
+          ],
+          [
+            " morning",
+            -12.411141395568848
+          ],
+          [
+            " when",
+            -12.754891395568848
+          ],
+          [
+            ".\n",
+            -12.754891395568848
+          ],
+          [
+            ".\n\n",
+            -13.723641395568848
+          ],
+          [
+            " at",
+            -14.598641395568848
+          ],
+          [
+            " (",
+            -14.879891395568848
+          ],
+          [
+            " reaching",
+            -15.129891395568848
+          ],
+          [
+            " and",
+            -15.176766395568848
+          ],
+          [
+            " after",
+            -15.333016395568848
+          ],
+          [
+            " before",
+            -15.395516395568848
+          ],
+          [
+            " due",
+            -15.598641395568848
+          ],
+          [
+            ".\"",
+            -15.645516395568848
+          ],
+          [
+            " which",
+            -16.05176544189453
+          ],
+          [
+            " on",
+            -16.36426544189453
+          ]
+        ]
+      ],
+      [
+        "<|eot|>",
+        0.0,
+        [
+          [
+            "<|eot|>",
+            0.0
+          ],
+          [
+            "",
+            -19.078125
+          ],
+          [
+            " ```",
+            -19.9765625
+          ],
+          [
+            " The",
+            -20.921875
+          ],
+          [
+            " $$",
+            -21.0
+          ],
+          [
+            " Wait",
+            -21.125
+          ],
+          [
+            " \n",
+            -21.203125
+          ],
+          [
+            "```",
+            -21.203125
+          ],
+          [
+            " ",
+            -21.25
+          ],
+          [
+            "***",
+            -21.453125
+          ],
+          [
+            " This",
+            -21.46875
+          ],
+          [
+            " \n\n",
+            -21.46875
+          ],
+          [
+            "<|message|>",
+            -21.5
+          ],
+          [
+            "\u3010",
+            -21.65625
+          ],
+          [
+            " One",
+            -21.9375
+          ],
+          [
+            " Thus",
+            -22.03125
+          ],
+          [
+            " Since",
+            -22.140625
+          ],
+          [
+            " ##",
+            -22.1875
+          ],
+          [
+            " \u2713",
+            -22.28125
+          ],
+          [
+            "  \n",
+            -22.390625
+          ]
+        ]
+      ]
+    ]
+  }
+}

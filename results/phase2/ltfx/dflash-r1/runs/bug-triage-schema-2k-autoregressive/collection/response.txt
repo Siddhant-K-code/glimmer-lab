@@ -1,0 +1,1 @@
+{"component": "otlp-exporter", "severity": "s3", "reproducible": true, "labels": ["duplicate-spans", "claude", "session-import", "regression", "v0.126"]}

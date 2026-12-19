@@ -1,0 +1,323 @@
+diff --git a/src/agent_trace/decorator.py b/src/agent_trace/decorator.py
+index 58a900d..8a02cff 100644
+--- a/src/agent_trace/decorator.py
++++ b/src/agent_trace/decorator.py
+@@ -17,19 +17,35 @@ Every call to a traced function is logged to the active session.
+ 
+ from __future__ import annotations
+ 
++import contextvars
+ import functools
+ import inspect
+ import time
++from dataclasses import dataclass
+ from typing import Any, Callable
+ 
+ from .models import EventType, SessionMeta, TraceEvent
+ from .redact import redact_data
+ from .store import TraceStore
+ 
+-# module-level active session
+-_active_store: TraceStore | None = None
+-_active_session: SessionMeta | None = None
+-_active_redact: bool = False
++
++@dataclass
++class _ActiveContext:
++    store: TraceStore
++    session: SessionMeta
++    redact: bool = False
++    token: object = None
++
++
++# Per-context (thread/async-task) active session, not a process-wide
++# global, so concurrent agents in one process don't clobber each other.
++_active: contextvars.ContextVar[_ActiveContext | None] = contextvars.ContextVar(
++    "agent_trace_active", default=None
++)
++
++
++def _current() -> _ActiveContext | None:
++    return _active.get()
+ 
+ 
+ def start_session(
+@@ -37,66 +53,57 @@ def start_session(
+     trace_dir: str = ".agent-traces",
+     redact: bool = False,
+ ) -> str:
+-    """Start a new trace session. Returns the session ID."""
+-    global _active_store, _active_session, _active_redact
+-
+-    _active_store = TraceStore(trace_dir)
+-    _active_session = SessionMeta(agent_name=name)
+-    _active_redact = redact
+-    _active_store.create_session(_active_session)
+-
++    """Start a new trace session in the current context. Returns its ID."""
++    store = TraceStore(trace_dir)
++    meta = SessionMeta(agent_name=name)
++    store.create_session(meta)
+     event = TraceEvent(
+         event_type=EventType.SESSION_START,
+-        session_id=_active_session.session_id,
++        session_id=meta.session_id,
+         data={"agent_name": name},
+     )
+-    _active_store.append_event(_active_session.session_id, event)
+-
+-    return _active_session.session_id
++    store.append_event(meta.session_id, event)
++    ctx = _ActiveContext(store=store, session=meta, redact=redact)
++    ctx.token = _active.set(ctx)
++    return meta.session_id
+ 
+ 
+ def end_session() -> SessionMeta | None:
+-    """End the active trace session. Returns session metadata."""
+-    global _active_store, _active_session
+-
+-    if not _active_store or not _active_session:
++    """End the current context's session, restoring any previous one."""
++    ctx = _active.get()
++    if not ctx:
+         return None
+-
+-    _active_session.ended_at = time.time()
+-    _active_session.total_duration_ms = (
+-        _active_session.ended_at - _active_session.started_at
+-    ) * 1000
+-
+-    event = TraceEvent(
+-        event_type=EventType.SESSION_END,
+-        session_id=_active_session.session_id,
+-        data={
+-            "duration_ms": _active_session.total_duration_ms,
+-            "tool_calls": _active_session.tool_calls,
+-            "errors": _active_session.errors,
+-        },
++    meta = ctx.session
++    meta.ended_at = time.time()
++    meta.total_duration_ms = (meta.ended_at - meta.started_at) * 1000
++    ctx.store.append_event(
++        meta.session_id,
++        TraceEvent(
++            event_type=EventType.SESSION_END,
++            session_id=meta.session_id,
++            data={
++                "duration_ms": meta.total_duration_ms,
++                "tool_calls": meta.tool_calls,
++                "errors": meta.errors,
++            },
++        ),
+     )
+-    _active_store.append_event(_active_session.session_id, event)
+-    _active_store.update_meta(_active_session)
+-
+-    meta = _active_session
+-    _active_store = None
+-    _active_session = None
+-    _active_redact = False
++    ctx.store.update_meta(meta)
++    _active.reset(ctx.token)  # type: ignore[arg-type]
+     return meta
+ 
+ 
+ def _emit_event(event: TraceEvent) -> None:
+-    if _active_store and _active_session:
+-        event.session_id = _active_session.session_id
+-        if _active_redact:
++    ctx = _active.get()
++    if ctx:
++        event.session_id = ctx.session.session_id
++        if ctx.redact:
+             event.data = redact_data(event.data)
+-        _active_store.append_event(_active_session.session_id, event)
+-
++        ctx.store.append_event(ctx.session.session_id, event)
+         if event.event_type == EventType.TOOL_CALL:
+-            _active_session.tool_calls += 1
++            ctx.session.tool_calls += 1
+         elif event.event_type == EventType.ERROR:
+-            _active_session.errors += 1
++            ctx.session.errors += 1
+ 
+ 
+ def trace_tool(_func: Callable | None = None, *, name: str = ""):
+@@ -198,8 +205,8 @@ def trace_llm_call(_func: Callable | None = None, *, name: str = ""):
+             )
+             _emit_event(req_event)
+ 
+-            if _active_session:
+-                _active_session.llm_requests += 1
++            if (ctx := _active.get()):
++                ctx.session.llm_requests += 1
+ 
+             start = time.time()
+             try:
+diff --git a/src/agent_trace/hooks.py b/src/agent_trace/hooks.py
+index dac1d0c..c161cfe 100644
+--- a/src/agent_trace/hooks.py
++++ b/src/agent_trace/hooks.py
+@@ -154,7 +154,6 @@ def handle_session_start(input_data: dict) -> None:
+ 
+     store.create_session(meta)
+     _write_active_session(meta.session_id)
+-    _write_pending_calls({})
+ 
+     event_data = {
+         "mode": "claude-code-hooks",
+@@ -230,11 +229,14 @@ def handle_pre_tool(input_data: dict) -> None:
+         meta.tool_calls += 1
+         store.update_meta(meta)
+ 
+-    # Track pending call for latency measurement
++    # Key by unique call ID (provider tool_use_id, else event_id), never
++    # tool name: keying by name overwrote in-flight duplicate calls.
++    call_key = str(input_data.get("tool_use_id") or event.event_id)
+     pending = _read_pending_calls()
+-    pending[tool_name] = {
++    pending[call_key] = {
+         "event_id": event.event_id,
+         "timestamp": event.timestamp,
++        "tool_name": tool_name,
+     }
+     _write_pending_calls(pending)
+ 
+@@ -332,9 +334,16 @@ def handle_post_tool(input_data: dict, failed: bool = False) -> None:
+         data=event_data,
+     )
+ 
+-    # Link to pending call for latency
++    # Link by unique call ID; without one, oldest pending for this tool.
+     pending = _read_pending_calls()
+-    call_info = pending.pop(tool_name, None)
++    call_info = None
++    if input_data.get("tool_use_id"):
++        call_info = pending.pop(str(input_data["tool_use_id"]), None)
++    if call_info is None:
++        for k, v in list(pending.items()):
++            if v.get("tool_name", k) == tool_name:
++                call_info = pending.pop(k)
++                break
+     if call_info:
+         event.parent_id = call_info["event_id"]
+         event.duration_ms = (event.timestamp - call_info["timestamp"]) * 1000
+diff --git a/src/agent_trace/integrations/_base.py b/src/agent_trace/integrations/_base.py
+index c73f5d7..0d3918b 100644
+--- a/src/agent_trace/integrations/_base.py
++++ b/src/agent_trace/integrations/_base.py
+@@ -3,28 +3,56 @@
+ from __future__ import annotations
+ 
+ import os
+-import time
++import threading
+ from typing import Any
+ 
+ from ..models import EventType, SessionMeta, TraceEvent
+ from ..store import TraceStore, DEFAULT_TRACE_DIR
+ 
++_lock = threading.Lock()
++# In-process sessions keyed by (trace dir, agent name) so concurrent
++# agents with distinct names don't share one .active-session file.
++_sessions: dict[tuple[str, str], str] = {}
++
+ 
+ def _get_store() -> TraceStore:
+     return TraceStore(os.environ.get("AGENT_TRACE_DIR", DEFAULT_TRACE_DIR))
+ 
+ 
+ def _get_or_create_session(store: TraceStore, name: str) -> str:
+-    """Return the active session ID, creating one if needed."""
+-    active_path = store.base_dir / ".active-session"
+-    if active_path.exists():
+-        sid = active_path.read_text().strip()
+-        if sid and store.session_exists(sid):
+-            return sid
+-    meta = SessionMeta(agent_name=name)
+-    store.create_session(meta)
+-    active_path.write_text(meta.session_id)
+-    return meta.session_id
++    """Return this agent's session ID, creating one if needed.
++
++    AGENT_TRACE_SESSION_ID pins an explicit session (per-agent env).
++    Otherwise reuse an in-process session for (dir, name); only fall
++    back to the shared .active-session file for a pre-existing session
++    created by another process.
++    """
++    pinned = os.environ.get("AGENT_TRACE_SESSION_ID", "").strip()
++    if pinned:
++        if store.session_exists(pinned):
++            return pinned
++        meta = SessionMeta(agent_name=name)
++        meta.session_id = pinned
++        store.create_session(meta)
++        return pinned
++    key = (str(store.base_dir), name)
++    with _lock:
++        if key in _sessions and store.session_exists(_sessions[key]):
++            return _sessions[key]
++        active_path = store.base_dir / ".active-session"
++        if active_path.exists():
++            sid = active_path.read_text().strip()
++            if sid and store.session_exists(sid):
++                _sessions[key] = sid
++                return sid
++        meta = SessionMeta(agent_name=name)
++        store.create_session(meta)
++        _sessions[key] = meta.session_id
++        try:
++            active_path.write_text(meta.session_id)
++        except OSError:
++            pass
++        return meta.session_id
+ 
+ 
+ def emit(event_type: EventType, session_id: str, store: TraceStore, **data: Any) -> None:
+diff --git a/tests/test_hooks.py b/tests/test_hooks.py
+index 0d6a87c..f12cd1f 100644
+--- a/tests/test_hooks.py
++++ b/tests/test_hooks.py
+@@ -136,6 +136,29 @@ class TestHooksToolCapture(unittest.TestCase):
+         self.assertEqual(results[0].parent_id, calls[0].event_id)
+         self.assertGreater(results[0].duration_ms, 0)
+ 
++    def test_duplicate_tool_calls_link_by_tool_use_id(self):
++        handle_pre_tool({"tool_name": "Bash", "tool_use_id": "t1", "tool_input": {"command": "one"}})
++        handle_pre_tool({"tool_name": "Bash", "tool_use_id": "t2", "tool_input": {"command": "two"}})
++        handle_post_tool({"tool_name": "Bash", "tool_use_id": "t2", "tool_output": "two"}, failed=False)
++        handle_post_tool({"tool_name": "Bash", "tool_use_id": "t1", "tool_output": "one"}, failed=False)
++        store = TraceStore(self.tmpdir)
++        events = store.load_events(self.session_id)
++        calls = [e for e in events if e.event_type == EventType.TOOL_CALL]
++        results = [e for e in events if e.event_type == EventType.TOOL_RESULT]
++        self.assertEqual(results[0].parent_id, calls[1].event_id)
++        self.assertEqual(results[1].parent_id, calls[0].event_id)
++
++    def test_duplicate_tool_calls_link_fifo_without_id(self):
++        handle_pre_tool({"tool_name": "Bash", "tool_input": {"command": "one"}})
++        handle_pre_tool({"tool_name": "Bash", "tool_input": {"command": "two"}})
++        handle_post_tool({"tool_name": "Bash", "tool_output": "one"}, failed=False)
++        handle_post_tool({"tool_name": "Bash", "tool_output": "two"}, failed=False)
++        store = TraceStore(self.tmpdir)
++        events = store.load_events(self.session_id)
++        calls = [e for e in events if e.event_type == EventType.TOOL_CALL]
++        results = [e for e in events if e.event_type == EventType.TOOL_RESULT]
++        self.assertEqual([r.parent_id for r in results], [c.event_id for c in calls])
++
+     def test_post_tool_failure_logs_error(self):
+         handle_pre_tool({
+             "tool_name": "Bash",
+@@ -368,9 +391,9 @@ class TestPendingCalls(unittest.TestCase):
+         os.environ.pop("AGENT_TRACE_DIR", None)
+ 
+     def test_read_write_pending_calls(self):
+-        _write_pending_calls({"Bash": {"event_id": "abc", "timestamp": 1.0}})
++        _write_pending_calls({"call-1": {"event_id": "abc", "timestamp": 1.0, "tool_name": "Bash"}})
+         calls = _read_pending_calls()
+-        self.assertEqual(calls["Bash"]["event_id"], "abc")
++        self.assertEqual(calls["call-1"]["event_id"], "abc")
+ 
+     def test_read_empty_pending_calls(self):
+         calls = _read_pending_calls()

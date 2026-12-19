@@ -1,0 +1,16 @@
+      15 runs, 15 at a time
+done seed=3 glimmer-low-notes real-149-hooks-pending-call-ids
+done seed=2 glimmer-low-notes real-149-hooks-pending-call-ids
+done seed=1 glimmer-low-notes real-149-hooks-pending-call-ids
+done seed=2 glimmer-low-notes real-566-import-refuse-non-claude
+done seed=3 glimmer-low-notes real-566-import-refuse-non-claude
+done seed=2 glimmer-low-notes real-576-hook-result-json
+done seed=3 glimmer-low-notes real-578-import-tool-pairing
+done seed=1 glimmer-low-notes real-576-hook-result-json
+done seed=3 glimmer-low-notes real-576-hook-result-json
+done seed=1 glimmer-low-notes real-566-import-refuse-non-claude
+done seed=3 glimmer-low-notes real-564-import-usage-cost-otlp
+done seed=2 glimmer-low-notes real-578-import-tool-pairing
+done seed=1 glimmer-low-notes real-578-import-tool-pairing
+done seed=1 glimmer-low-notes real-564-import-usage-cost-otlp
+done seed=2 glimmer-low-notes real-564-import-usage-cost-otlp

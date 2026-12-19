@@ -1,0 +1,340 @@
+{
+  "schema_version": "1",
+  "run_id": "deploy-plan-schema-2k-autoregressive",
+  "collected_at": "2026-12-19T13:07:48.146433Z",
+  "plan": {
+    "schema_version": "1",
+    "provider": "vllm-box",
+    "method": "POST",
+    "endpoint_origin": "http://127.0.0.1:18000",
+    "endpoint_path": "/v1/chat/completions",
+    "endpoint_query_keys": [],
+    "model_id": "muse-glimmer-1.5",
+    "model_revision": null,
+    "credential_env_var": "NO_KEY",
+    "credential_header_name": "Authorization",
+    "header_names": [
+      "Accept",
+      "Authorization",
+      "Content-Type"
+    ],
+    "messages": [
+      {
+        "role": "user",
+        "characters": 8254,
+        "content_sha256": "sha256:d4b42a6598170d3ae9f7226136ffde129b83779ceb9f2410e15c45e03020d7a2"
+      }
+    ],
+    "request_parameters": {
+      "logprobs": true,
+      "max_tokens": 2048,
+      "model": "muse-glimmer-1.5",
+      "stream": true,
+      "temperature": 0.0,
+      "top_logprobs": 20
+    },
+    "provider_extensions": {
+      "reasoning_effort": "low"
+    },
+    "finish_reasons": {
+      "failure": [
+        "model_context_window_exceeded",
+        "network_error"
+      ],
+      "terminal": [
+        "content_filter",
+        "function_call",
+        "length",
+        "sensitive",
+        "stop",
+        "tool_calls"
+      ]
+    },
+    "request_timeout_seconds": 600.0,
+    "retained_event_limit": 20000,
+    "command": [
+      "llmtracefx-optimizer",
+      "workloads",
+      "run-api",
+      "--matrix",
+      "/home/riftuser/lab/ltfx/matrix-pack/manifest.json",
+      "--run-id",
+      "deploy-plan-schema-2k-autoregressive",
+      "--provider",
+      "vllm-box",
+      "--endpoint",
+      "http://127.0.0.1:18000/v1/chat/completions",
+      "--model-id",
+      "muse-glimmer-1.5",
+      "--api-key-env",
+      "NO_KEY",
+      "--request-timeout",
+      "600.0",
+      "--max-stream-events",
+      "10000",
+      "--temperature",
+      "0.0",
+      "--top-logprobs",
+      "20",
+      "--reasoning-effort",
+      "low"
+    ],
+    "config_hash": "sha256:735df6b0034a5796426f4cf6a38b1eaa5fdbb394d68e516233dbe039a9bbec29",
+    "workload_hash": "sha256:d4b42a6598170d3ae9f7226136ffde129b83779ceb9f2410e15c45e03020d7a2"
+  },
+  "success": true,
+  "response_id": "chatcmpl-be08c9bcf4bb2171",
+  "provider_request_id": null,
+  "response_model": "muse-glimmer-1.5",
+  "system_fingerprint": "vllm-0.35.0-1aa7a494",
+  "response_provider": null,
+  "finish_reason": "stop",
+  "finish_reason_classification": "terminal",
+  "finish_reason_code": "stop",
+  "usage": {
+    "reported": false,
+    "provenance": "provider_reported",
+    "prompt_tokens": null,
+    "completion_tokens": null,
+    "total_tokens": null,
+    "cached_prompt_tokens": null,
+    "reasoning_tokens": null,
+    "cache_write_tokens": null,
+    "cost_usd": null,
+    "malformed_fields": []
+  },
+  "timeline": {
+    "clock": "monotonic_client_perf_counter",
+    "provenance": "measured_wall_clock",
+    "response_headers_offset_ms": 16.863863000253332,
+    "first_body_chunk_offset_ms": 34.748230000332114,
+    "first_content_token_offset_ms": 194.3135400006213,
+    "last_event_offset_ms": 430.2698080000482,
+    "completed_offset_ms": 430.3456510006072,
+    "events": [
+      {
+        "index": 0,
+        "offset_ms": 34.748230000332114,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 1,
+        "offset_ms": 35.20494599979429,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 2,
+        "offset_ms": 52.45875699984026,
+        "kind": "reasoning",
+        "characters": 29
+      },
+      {
+        "index": 3,
+        "offset_ms": 66.82494600045175,
+        "kind": "reasoning",
+        "characters": 1
+      },
+      {
+        "index": 4,
+        "offset_ms": 83.15597900036664,
+        "kind": "reasoning",
+        "characters": 22
+      },
+      {
+        "index": 5,
+        "offset_ms": 100.20196700043016,
+        "kind": "reasoning",
+        "characters": 53
+      },
+      {
+        "index": 6,
+        "offset_ms": 116.21162000028562,
+        "kind": "reasoning",
+        "characters": 79
+      },
+      {
+        "index": 7,
+        "offset_ms": 130.86798899985297,
+        "kind": "reasoning",
+        "characters": 53
+      },
+      {
+        "index": 8,
+        "offset_ms": 145.84254100009275,
+        "kind": "reasoning",
+        "characters": 23
+      },
+      {
+        "index": 9,
+        "offset_ms": 162.58074600045802,
+        "kind": "reasoning",
+        "characters": 42
+      },
+      {
+        "index": 10,
+        "offset_ms": 177.34108200056653,
+        "kind": "reasoning",
+        "characters": 7
+      },
+      {
+        "index": 11,
+        "offset_ms": 194.3135400006213,
+        "kind": "content",
+        "characters": 33
+      },
+      {
+        "index": 12,
+        "offset_ms": 210.50294399992708,
+        "kind": "content",
+        "characters": 40
+      },
+      {
+        "index": 13,
+        "offset_ms": 224.7450380000373,
+        "kind": "content",
+        "characters": 18
+      },
+      {
+        "index": 14,
+        "offset_ms": 241.37537900060124,
+        "kind": "content",
+        "characters": 33
+      },
+      {
+        "index": 15,
+        "offset_ms": 256.8896020002285,
+        "kind": "content",
+        "characters": 40
+      },
+      {
+        "index": 16,
+        "offset_ms": 271.6817290001927,
+        "kind": "content",
+        "characters": 6
+      },
+      {
+        "index": 17,
+        "offset_ms": 288.0838060000315,
+        "kind": "content",
+        "characters": 20
+      },
+      {
+        "index": 18,
+        "offset_ms": 304.0498580003259,
+        "kind": "content",
+        "characters": 25
+      },
+      {
+        "index": 19,
+        "offset_ms": 319.5525609999095,
+        "kind": "content",
+        "characters": 16
+      },
+      {
+        "index": 20,
+        "offset_ms": 335.0494020005499,
+        "kind": "content",
+        "characters": 5
+      },
+      {
+        "index": 21,
+        "offset_ms": 350.7061469999826,
+        "kind": "content",
+        "characters": 3
+      },
+      {
+        "index": 22,
+        "offset_ms": 366.64573899997777,
+        "kind": "content",
+        "characters": 7
+      },
+      {
+        "index": 23,
+        "offset_ms": 382.9591170006097,
+        "kind": "content",
+        "characters": 28
+      },
+      {
+        "index": 24,
+        "offset_ms": 398.3023079999839,
+        "kind": "content",
+        "characters": 8
+      },
+      {
+        "index": 25,
+        "offset_ms": 413.93633900042914,
+        "kind": "content",
+        "characters": 3
+      },
+      {
+        "index": 26,
+        "offset_ms": 430.03602499993576,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 27,
+        "offset_ms": 430.2698080000482,
+        "kind": "done",
+        "characters": 6
+      }
+    ],
+    "total_event_count": 28,
+    "retained_event_count": 28,
+    "dropped_event_count": 0,
+    "events_truncated": false,
+    "retained_event_limit": 20000
+  },
+  "statistics": {
+    "content_delta_count": 15,
+    "content_characters": 285,
+    "reasoning_delta_count": 10,
+    "reasoning_characters": 315,
+    "metadata_event_count": 3,
+    "comment_count": 0,
+    "inter_content_delta": {
+      "count": 14,
+      "mean_ms": 15.687342785700562,
+      "min_ms": 14.242094000110228,
+      "median_ms": 15.645387999938976,
+      "p95_ms": 16.63034100056393,
+      "max_ms": 16.63034100056393
+    },
+    "content_window_ms": 219.62279899980786,
+    "content_window_definition": "first content delta arrival to last content delta arrival, client-observed; excludes request, headers, leading metadata and the trailing usage/finish-reason/[DONE] events",
+    "content_delta_rate_per_second": 63.74565875563879,
+    "content_delta_rate_provenance": "derived",
+    "generation_window_ms": 361.4775820005889,
+    "generation_window_definition": "first generated event arrival, reasoning or content, to the last, client-observed; equals content_window_ms when no reasoning delta was streamed",
+    "provider_completion_tokens_per_second": null,
+    "provider_completion_tokens_per_second_note": "provider-reported completion tokens divided by generation_window_ms; mixed provenance. completion_tokens includes reasoning tokens where the provider counts them, so the wider generation window is the matching denominator. The window starts at the first generated delta, so that delta's own generation time is excluded, and when the delta count is far below completion_tokens the window endpoints are delta boundaries rather than token boundaries. Treat this as a coarse estimate, not a measured per-token rate.",
+    "provider_completion_tokens_per_second_unavailable_reason": "the provider reported no completion token count, so there is no provider token count to divide by the observed generation window",
+    "provider_visible_completion_tokens_per_second": null,
+    "provider_visible_completion_tokens_per_second_note": "(completion tokens minus provider-reported reasoning tokens) divided by content_window_ms; mixed provenance. It is null whenever the provider did not report a reasoning token count, because a missing count is not zero and assuming it were would inflate the visible rate."
+  },
+  "rate_limit_headers": {},
+  "route_headers": {},
+  "stream_terminated_with_done": true,
+  "stream_had_unterminated_event": false,
+  "reasoning_content_returned": true,
+  "reasoning_text_persisted": false,
+  "failure": null,
+  "stream_conformance": {
+    "status": "pass",
+    "rules_checked": [
+      "reasoning-in-content",
+      "buffered-stream"
+    ],
+    "findings": []
+  },
+  "logprobs": {
+    "top_logprobs": 20,
+    "positions_seen": 0,
+    "positions_recorded": 0,
+    "reasoning_positions_skipped": 77,
+    "error": "a stream chunk carried reasoning and answer text together, so its logprobs cannot be kept apart from the reasoning",
+    "positions": []
+  }
+}

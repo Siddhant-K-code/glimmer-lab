@@ -1,0 +1,18 @@
+{
+  "schema_version": "1",
+  "run_id": "invoice-json-2k-autoregressive",
+  "artifacts": [
+    {
+      "name": "collection/artifacts.json",
+      "sha256": "sha256:f93e03251855090ac655729956e1239106e330f2cff346161639f3a4f919c4ad"
+    },
+    {
+      "name": "final_record.json",
+      "sha256": "sha256:17c3af5685afc60222da4696d21c2612fd7cf8231b8a48898cc7f2e2a0091c63"
+    },
+    {
+      "name": "verification.json",
+      "sha256": "sha256:f81c09fec3b63ec49f8ca455cdae2fec0269d935c84c73ba749ba6fe20fa5f08"
+    }
+  ]
+}

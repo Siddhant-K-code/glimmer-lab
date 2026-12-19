@@ -1,0 +1,1 @@
+{"date": "19 December", "attendees": ["Priya", "Tomas", "Wen"], "decisions": ["freeze the API on 5 January", "drop the legacy exporter"], "next_meeting_days": 14}

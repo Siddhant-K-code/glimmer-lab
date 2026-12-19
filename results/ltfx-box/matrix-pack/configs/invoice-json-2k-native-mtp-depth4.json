@@ -1,0 +1,27 @@
+{
+  "run_id": "invoice-json-2k-native-mtp-depth4",
+  "command": [
+    "llmtracefx-optimizer",
+    "native-mtp",
+    "collect",
+    "--run-id",
+    "invoice-json-2k-native-mtp-depth4",
+    "--target-model-path",
+    "<TARGET_MODEL_PATH>",
+    "--mtp-sidecar-path",
+    "<MTP_SIDECAR_PATH>",
+    "--model-id",
+    "muse-glimmer-1.5",
+    "--prompt-file",
+    "/home/riftuser/lab/ltfx/matrix-pack/prompts/invoice-json-2k.txt",
+    "--output-dir",
+    "/home/riftuser/lab/ltfx/matrix-pack/runs/invoice-json-2k-native-mtp-depth4",
+    "--max-tokens",
+    "2048",
+    "--configured-depth",
+    "4"
+  ],
+  "results_dir": "/home/riftuser/lab/ltfx/matrix-pack/runner/invoice-json-2k-native-mtp-depth4",
+  "warmup_repetitions": 0,
+  "measured_repetitions": 1
+}

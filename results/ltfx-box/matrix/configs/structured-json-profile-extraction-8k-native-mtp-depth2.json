@@ -1,0 +1,27 @@
+{
+  "run_id": "structured-json-profile-extraction-8k-native-mtp-depth2",
+  "command": [
+    "llmtracefx-optimizer",
+    "native-mtp",
+    "collect",
+    "--run-id",
+    "structured-json-profile-extraction-8k-native-mtp-depth2",
+    "--target-model-path",
+    "<TARGET_MODEL_PATH>",
+    "--mtp-sidecar-path",
+    "<MTP_SIDECAR_PATH>",
+    "--model-id",
+    "muse-glimmer-1.5",
+    "--prompt-file",
+    "/home/riftuser/lab/ltfx/matrix/prompts/structured-json-profile-extraction-8k.txt",
+    "--output-dir",
+    "/home/riftuser/lab/ltfx/matrix/runs/structured-json-profile-extraction-8k-native-mtp-depth2",
+    "--max-tokens",
+    "1024",
+    "--configured-depth",
+    "2"
+  ],
+  "results_dir": "/home/riftuser/lab/ltfx/matrix/runner/structured-json-profile-extraction-8k-native-mtp-depth2",
+  "warmup_repetitions": 0,
+  "measured_repetitions": 1
+}

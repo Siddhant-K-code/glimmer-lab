@@ -1,0 +1,18 @@
+{
+  "schema_version": "1",
+  "run_id": "first-failure-2k-autoregressive",
+  "artifacts": [
+    {
+      "name": "collection/artifacts.json",
+      "sha256": "sha256:c3dee00733f3541b7a74d0175b281036f6d246f83f88bd5af1eed13cdb977eca"
+    },
+    {
+      "name": "final_record.json",
+      "sha256": "sha256:0e95f8371a48e5051f7e7e8069f170eed3cac375738c7c8567b0f1d964d97b35"
+    },
+    {
+      "name": "verification.json",
+      "sha256": "sha256:3cc192518df0eaa53ec98ef9076bc9e33cdfa93204a95c299e44270eb8773836"
+    }
+  ]
+}

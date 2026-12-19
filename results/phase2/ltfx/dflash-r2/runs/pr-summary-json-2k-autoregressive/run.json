@@ -1,0 +1,18 @@
+{
+  "schema_version": "1",
+  "run_id": "pr-summary-json-2k-autoregressive",
+  "artifacts": [
+    {
+      "name": "collection/artifacts.json",
+      "sha256": "sha256:03ca8256cf74848753726c74c6b51a39dcb68f338eb6d8e4da29f77b2e8e7c2f"
+    },
+    {
+      "name": "final_record.json",
+      "sha256": "sha256:89b52daaa17a6cbae9586eece96903804660e4b1b6fa6f8168d41dd263cc58e6"
+    },
+    {
+      "name": "verification.json",
+      "sha256": "sha256:f6f88bf0c1aa04b94c05fe06ec469d1a37ac2a62cf075dd0b76df86afdd3b325"
+    }
+  ]
+}

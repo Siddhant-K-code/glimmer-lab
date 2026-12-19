@@ -1,0 +1,7 @@
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_http_proxy.py::TestRecordHTTPTracestateParent::test_save_failure_not_about_the_parent_still_fails
+FAILED tests/test_non_object_event_data.py::TestCommandsThatDoNotReadTheDataAreUnchanged::test_list_shows_every_session
+2 failed, 5687 passed, 20 skipped, 1 warning, 81735 subtests passed in 459.83s (0:07:39)
+
+[exited with code 0]

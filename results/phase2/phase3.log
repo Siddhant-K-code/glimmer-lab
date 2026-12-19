@@ -1,0 +1,54 @@
+[13:23:54] copy check
+prose_en  low    i=0 answer= 1527 reasoning=  1708 answer 8-grams in reasoning: 1.0
+prose_zh  low    i=0 answer=  236 reasoning=   590 answer 8-grams in reasoning: 0.93
+prose_hi  low    i=0 answer= 1049 reasoning=  1432 answer 8-grams in reasoning: 0.59
+code      low    i=0 answer= 2258 reasoning=   948 answer 8-grams in reasoning: 0.11
+json      low    i=0 answer=  110 reasoning=   518 answer 8-grams in reasoning: 0.0
+math      low    i=0 answer=  468 reasoning=   801 answer 8-grams in reasoning: 0.0
+prose_en  xhigh  i=0 answer= 1333 reasoning= 20746 answer 8-grams in reasoning: 1.0
+prose_zh  xhigh  i=0 answer=  293 reasoning=  9312 answer 8-grams in reasoning: 1.0
+prose_hi  xhigh  i=0 answer=  973 reasoning=  7761 answer 8-grams in reasoning: 0.98
+code      xhigh  i=0 answer= 3581 reasoning= 13003 answer 8-grams in reasoning: 0.65
+json      xhigh  i=0 answer=  110 reasoning=  3142 answer 8-grams in reasoning: 1.0
+math      xhigh  i=0 answer=  111 reasoning=  3918 answer 8-grams in reasoning: 0.71
+prose_en  low    i=1 answer= 1362 reasoning=  4108 answer 8-grams in reasoning: 0.89
+prose_zh  low    i=1 answer=  341 reasoning=   862 answer 8-grams in reasoning: 0.8
+prose_hi  low    i=1 answer= 1076 reasoning=   148 answer 8-grams in reasoning: 0.0
+code      low    i=1 answer= 1548 reasoning=   493 answer 8-grams in reasoning: 0.0
+json      low    i=1 answer=  110 reasoning=   339 answer 8-grams in reasoning: 0.0
+math      low    i=1 answer=  260 reasoning=   374 answer 8-grams in reasoning: 0.13
+prose_en  xhigh  i=1 answer= 1392 reasoning= 10648 answer 8-grams in reasoning: 1.0
+prose_zh  xhigh  i=1 answer=  291 reasoning=  5444 answer 8-grams in reasoning: 1.0
+prose_hi  xhigh  i=1 answer=  956 reasoning=  6752 answer 8-grams in reasoning: 0.95
+code      xhigh  i=1 answer= 2132 reasoning=  7855 answer 8-grams in reasoning: 0.66
+json      xhigh  i=1 answer=  110 reasoning=  3697 answer 8-grams in reasoning: 1.0
+math      xhigh  i=1 answer=  102 reasoning=  3808 answer 8-grams in reasoning: 0.77
+prose_en  low    i=2 answer= 1399 reasoning=  3569 answer 8-grams in reasoning: 0.06
+prose_zh  low    i=2 answer=  310 reasoning=   893 answer 8-grams in reasoning: 0.95
+prose_hi  low    i=2 answer= 1069 reasoning=   148 answer 8-grams in reasoning: 0.0
+code      low    i=2 answer= 2315 reasoning=   166 answer 8-grams in reasoning: 0.0
+json      low    i=2 answer=  110 reasoning=   559 answer 8-grams in reasoning: 1.0
+math      low    i=2 answer=  393 reasoning=   777 answer 8-grams in reasoning: 0.0
+prose_en  xhigh  i=2 answer= 1409 reasoning= 10855 answer 8-grams in reasoning: 1.0
+prose_zh  xhigh  i=2 answer=  301 reasoning= 10613 answer 8-grams in reasoning: 1.0
+prose_hi  xhigh  i=2 answer=  940 reasoning=  4827 answer 8-grams in reasoning: 0.97
+code      xhigh  i=2 answer= 2549 reasoning= 17827 answer 8-grams in reasoning: 0.92
+json      xhigh  i=2 answer=  110 reasoning=  3157 answer 8-grams in reasoning: 1.0
+math      xhigh  i=2 answer=  232 reasoning=  3060 answer 8-grams in reasoning: 0.67
+[13:27:26] count articles
+summary  low    i=0 count=None named=8/8 22.8s | 'The document is a compilation of historical and scientific overviews.\n\nIt traces the United Kingdom from the 1707 Union of England and Scotland, throu'
+summary  low    i=1 count=None named=8/8 5.6s | 'The document is a compilation of historical and scientific overviews.\n\nIt traces the United Kingdom from the 1707 Union of England and Scotland, throu'
+summary  low    i=2 count=None named=8/8 5.7s | 'The document is a compilation of historical and scientific overviews.\n\nIt traces the United Kingdom from the 1707 Union of England and Scotland, throu'
+summary  low    i=3 count=None named=8/8 5.6s | 'The document is a compilation of historical and scientific overviews.\n\nIt traces the United Kingdom from the 1707 Union of England and Scotland, throu'
+summary  low    i=4 count=None named=8/8 5.7s | 'The document is a compilation of historical and scientific overviews.\n\nIt traces the United Kingdom from the 1707 Union of England and Scotland, throu'
+count    low    i=0 count=8 named=8/8 1.3s | '1. History of the United Kingdom\n2. Roman Empire\n3. Moon\n4. History of India\n5. Chemistry\n6. Byzantine Empire\n7. History of China\n8. Industrial Revolu'
+count    low    i=1 count=8 named=8/8 1.5s | '1. History of the United Kingdom\n2. Roman Empire\n3. Moon\n4. History of India\n5. Chemistry\n6. Byzantine Empire\n7. History of China\n8. Industrial Revolu'
+count    low    i=2 count=8 named=8/8 2.8s | '1. History of the United Kingdom\n2. Roman Empire\n3. The Moon\n4. History of India\n5. Chemistry\n6. Byzantine Empire\n7. History of China\n8. Industrial Re'
+count    low    i=3 count=8 named=8/8 2.2s | '1. History of the United Kingdom\n2. Roman Empire\n3. Moon\n4. History of India\n5. Chemistry\n6. Byzantine Empire\n7. History of China\n8. Industrial Revolu'
+count    low    i=4 count=8 named=8/8 2.5s | '1. History of the United Kingdom\n2. Roman Empire\n3. Moon\n4. History of India\n5. Chemistry\n6. Byzantine Empire\n7. History of China\n8. Industrial Revolu'
+count    xhigh  i=0 count=8 named=8/8 34.1s | '1. History of the United Kingdom\n2. Roman Empire\n3. Moon\n4. History of India\n5. Chemistry\n6. Byzantine Empire\n7. History of China\n8. Industrial Revolu'
+count    xhigh  i=1 count=8 named=8/8 16.2s | '1. History of the United Kingdom\n2. Roman Empire\n3. Moon\n4. History of India\n5. Chemistry\n6. Byzantine Empire\n7. History of China\n8. Industrial Revolu'
+count    xhigh  i=2 count=8 named=8/8 17.7s | '1. History of the United Kingdom\n2. Roman Empire\n3. Moon\n4. History of India\n5. Chemistry\n6. Byzantine Empire\n7. History of China\n8. Industrial Revolu'
+count    xhigh  i=3 count=8 named=8/8 20.1s | '1. History of the United Kingdom\n2. Roman Empire\n3. Moon\n4. History of India\n5. Chemistry\n6. Byzantine Empire\n7. History of China\n8. Industrial Revolu'
+count    xhigh  i=4 count=8 named=8/8 21.4s | '1. History of the United Kingdom\n2. Roman Empire\n3. Moon\n4. History of India\n5. Chemistry\n6. Byzantine Empire\n7. History of China\n8. Industrial Revolu'
+[13:30:11] PHASE3-DONE

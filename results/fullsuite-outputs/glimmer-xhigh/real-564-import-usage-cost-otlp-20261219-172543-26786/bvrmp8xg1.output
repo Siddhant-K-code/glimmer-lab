@@ -1,0 +1,42 @@
+  3 session(s)
+  [2mTools = tool calls  LLM = model requests (hooks record none)  Err = failed tool calls and protocol errors[0m
+
+=============================== warnings summary ===============================
+tests/test_http_proxy.py::TestRecordHTTPTracestateParent::test_save_failure_not_about_the_parent_still_fails
+  /Users/siddhant-git-ai/.cache/ergo-agentic-venv/lib/python3.14/site-packages/_pytest/threadexception.py:54: PytestUnhandledThreadExceptionWarning: Exception in thread Thread-680 (<lambda>)
+  
+  Traceback (most recent call last):
+    File "/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/lib/python3.14/threading.py", line 1082, in _bootstrap_inner
+      self._context.run(self.run)
+      ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+    File "/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/lib/python3.14/threading.py", line 1024, in run
+      self._target(*self._args, **self._kwargs)
+      ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/private/var/folders/fd/7wzsqj2s69l1lmhwb_7j4wn00000gn/T/tmp.62R81XFsog/repo/tests/test_http_proxy.py", line 1775, in <lambda>
+      thread = threading.Thread(target=lambda: exit_codes.append(cmd_record_http(args)))
+                                                                 ~~~~~~~~~~~~~~~^^^^^^
+    File "/private/var/folders/fd/7wzsqj2s69l1lmhwb_7j4wn00000gn/T/tmp.62R81XFsog/repo/examples/../src/agent_trace/cli.py", line 316, in cmd_record_http
+      proxy.run()
+      ~~~~~~~~~^^
+    File "/private/var/folders/fd/7wzsqj2s69l1lmhwb_7j4wn00000gn/T/tmp.62R81XFsog/repo/examples/../src/agent_trace/http_proxy.py", line 965, in run
+      _save_final_meta(self.store, self.meta)
+      ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+    File "/private/var/folders/fd/7wzsqj2s69l1lmhwb_7j4wn00000gn/T/tmp.62R81XFsog/repo/examples/../src/agent_trace/http_proxy.py", line 866, in _save_final_meta
+      raise refusal from None
+    File "/private/var/folders/fd/7wzsqj2s69l1lmhwb_7j4wn00000gn/T/tmp.62R81XFsog/repo/examples/../src/agent_trace/http_proxy.py", line 852, in _save_final_meta
+      saved = store.mutate_meta(meta.session_id, _apply)
+    File "/private/var/folders/fd/7wzsqj2s69l1lmhwb_7j4wn00000gn/T/tmp.62R81XFsog/repo/tests/test_http_proxy.py", line 1859, in mutate_meta
+      raise ValueError("refusing symlinked session directory")
+  ValueError: refusing symlinked session directory
+  
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_http_proxy.py::TestRecordHTTPTracestateParent::test_save_failure_not_about_the_parent_still_fails
+FAILED tests/test_non_object_event_data.py::TestCommandsThatDoNotReadTheDataAreUnchanged::test_list_shows_every_session
+2 failed, 5626 passed, 20 skipped, 1 warning, 81684 subtests passed in 476.33s (0:07:56)
+
+[exited with code 0]

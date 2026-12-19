@@ -1,0 +1,115 @@
+..........................FF...........F.F.......... [ 33%]
+................................................. [ 64%]
+.................................................. [ 96%]
+.....                                 [100%]
+=================================== FAILURES ===================================
+________________ TestMalformedLog.test_codex_rollout_is_refused ________________
+
+self = <tests.test_jsonl_import.TestMalformedLog testMethod=test_codex_rollout_is_refused>
+
+    def test_codex_rollout_is_refused(self):
+        meta = {"timestamp": "2026-01-01T00:00:00.000Z", "type": "session_meta",
+                "payload": {"id": "rollout1", "timestamp": "2026-01-01T00:00:00.000Z",
+                            "cwd": "/w", "cli_version": "0.143.0", "source": "cli"}}
+        turn = {"timestamp": "2026-01-01T00:00:01.000Z", "type": "response_item",
+                "payload": {"type": "function_call", "name": "exec_command",
+                            "arguments": "{\"cmd\":\"ls\"}", "call_id": "c1"}}
+        # The first usable record decides, after a line that is not JSON.
+        path = self._write("rollout-2026-01-01T00-00-00-r1.jsonl", [b"not json", meta, turn, _entry("r1")])
+    
+        code, err = self._cli(path)
+    
+        self.assertEqual(code, 1)
+>       self.assertEqual(
+            err, f"Cannot import {path}: it is a Codex rollout; import reads Claude Code transcripts only. "
+                 "Capture Codex with hooks: agent-strace setup --cli codex\n")
+E       AssertionError: 'Cann[123 chars]onl: rollout-2026-01-01T00-00-00-r1.jsonl is a[108 chars]ex\n' != 'Cann[123 chars]onl: it is a Codex rollout; import reads Claud[79 chars]ex\n'
+E       - Cannot import /var/folders/fd/7wzsqj2s69l1lmhwb_7j4wn00000gn/T/tmp.bKxBB9QC6c/tmp/tmpt_iwte5e/rollout-2026-01-01T00-00-00-r1.jsonl: rollout-2026-01-01T00-00-00-r1.jsonl is a Codex rollout; import reads Claude Code transcripts. Capture Codex with hooks: agent-strace setup --cli codex
+E       + Cannot import /var/folders/fd/7wzsqj2s69l1lmhwb_7j4wn00000gn/T/tmp.bKxBB9QC6c/tmp/tmpt_iwte5e/rollout-2026-01-01T00-00-00-r1.jsonl: it is a Codex rollout; import reads Claude Code transcripts only. Capture Codex with hooks: agent-strace setup --cli codex
+
+tests/test_jsonl_import.py:1045: AssertionError
+_________ TestMalformedLog.test_copilot_events_are_refused_every_time __________
+
+self = <tests.test_jsonl_import.TestMalformedLog testMethod=test_copilot_events_are_refused_every_time>
+
+    def test_copilot_events_are_refused_every_time(self):
+        start = {"type": "session.start", "id": "e1", "parentId": None,
+                 "timestamp": "2026-01-01T00:00:00.000Z",
+                 "data": {"sessionId": "cp1", "version": 1, "producer": "copilot-agent",
+                          "copilotVersion": "1.0.112", "startTime": "2026-01-01T00:00:00.000Z",
+                          "context": {"cwd": "/w"}}}
+        prompt = {"type": "user.message", "id": "e2", "parentId": "e1",
+                  "timestamp": "2026-01-01T00:00:01.000Z", "data": {"content": "hi"}}
+        path = self._write("events.jsonl", [start, prompt])
+        expected = (f"Cannot import {path}: it is a GitHub Copilot CLI events.jsonl; import reads "
+                    "Claude Code transcripts only. Capture Copilot with hooks: "
+                    "agent-strace setup --cli copilot\n")
+    
+        for _ in range(2):
+>           self.assertEqual(self._cli(path), (1, expected))
+E           AssertionError: Tuples differ: (1, '[103 chars]onl: events.jsonl is a Copilot CLI events log;[98 chars]t\n') != (1, '[103 chars]onl: it is a GitHub Copilot CLI events.jsonl; [102 chars]t\n')
+E           
+E           First differing element 1:
+E           'Cann[99 chars]onl: events.jsonl is a Copilot CLI events log;[97 chars]ot\n'
+E           'Cann[99 chars]onl: it is a GitHub Copilot CLI events.jsonl; [101 chars]ot\n'
+E           
+E             (1,
+E              'Cannot import '
+E              '/var/folders/fd/7wzsqj2s69l1lmhwb_7j4wn00000gn/T/tmp.bKxBB9QC6c/tmp/tmp1o10r8y2/events.jsonl: '
+E           -  'events.jsonl is a Copilot CLI events log; import reads Claude Code '
+E           +  'it is a GitHub Copilot CLI events.jsonl; import reads Claude Code '
+E           -  'transcripts. Capture Copilot with hooks: agent-strace setup --cli copilot\n')
+E           ?                                                                     --------- -
+E           
+E           +  'transcripts only. Capture Copilot with hooks: agent-strace setup --cli '
+E           ?              +++++
+E           
+E           +  'copilot\n')
+
+tests/test_jsonl_import.py:1068: AssertionError
+_________ TestMalformedLog.test_log_of_only_unusable_lines_is_refused __________
+
+self = <tests.test_jsonl_import.TestMalformedLog testMethod=test_log_of_only_unusable_lines_is_refused>
+
+    def test_log_of_only_unusable_lines_is_refused(self):
+        path = self._write("empty2.jsonl", b'not json\n[1]\n'
+                           b'{"type":"user","sessionId":"x1","message":{"content":"\xff"}}\n'
+                           b'{"type":"user","sessionId":"x1","message":{"content":"caf\xc3')
+    
+        code, err = self._cli(path)
+    
+        self.assertEqual(code, 1)
+>       self.assertEqual(err, f"Cannot import {path}: {NO_CLAUDE_RECORDS}\n")
+E       AssertionError: 'Cann[99 chars]onl: empty2.jsonl has no Claude Code transcrip[50 chars]ly\n' != 'Cann[99 chars]onl: no Claude Code transcript records; import[33 chars]ly\n'
+E       - Cannot import /var/folders/fd/7wzsqj2s69l1lmhwb_7j4wn00000gn/T/tmp.bKxBB9QC6c/tmp/tmp5fr1gamp/empty2.jsonl: empty2.jsonl has no Claude Code transcript records; import reads Claude Code transcripts only
+E       ?                                                                                                             -----------------
+E       + Cannot import /var/folders/fd/7wzsqj2s69l1lmhwb_7j4wn00000gn/T/tmp.bKxBB9QC6c/tmp/tmp5fr1gamp/empty2.jsonl: no Claude Code transcript records; import reads Claude Code transcripts only
+
+tests/test_jsonl_import.py:1029: AssertionError
+__ TestMalformedLog.test_log_without_claude_records_gets_no_file_name_session __
+
+self = <tests.test_jsonl_import.TestMalformedLog testMethod=test_log_without_claude_records_gets_no_file_name_session>
+
+    def test_log_without_claude_records_gets_no_file_name_session(self):
+        # A session.start from another producer is not recognised as Copilot.
+        lines = [{"type": "session.start", "data": {"producer": "other"}},
+                 {"type": "event_msg", "sessionId": "x1"}, {"sessionId": "x1", "message": {}},
+                 {"type": "queue-operation", "sessionId": "x1"}]
+        path = self._write("events.jsonl", lines)
+    
+        code, err = self._cli(path)
+    
+        self.assertEqual(code, 1)
+>       self.assertEqual(err, f"Cannot import {path}: {NO_CLAUDE_RECORDS}\n")
+E       AssertionError: 'Cann[99 chars]onl: events.jsonl has no Claude Code transcrip[50 chars]ly\n' != 'Cann[99 chars]onl: no Claude Code transcript records; import[33 chars]ly\n'
+E       - Cannot import /var/folders/fd/7wzsqj2s69l1lmhwb_7j4wn00000gn/T/tmp.bKxBB9QC6c/tmp/tmpfy7a_zey/events.jsonl: events.jsonl has no Claude Code transcript records; import reads Claude Code transcripts only
+E       ?                                                                                                             -----------------
+E       + Cannot import /var/folders/fd/7wzsqj2s69l1lmhwb_7j4wn00000gn/T/tmp.bKxBB9QC6c/tmp/tmpfy7a_zey/events.jsonl: no Claude Code transcript records; import reads Claude Code transcripts only
+
+tests/test_jsonl_import.py:1081: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_jsonl_import.py::TestMalformedLog::test_codex_rollout_is_refused
+FAILED tests/test_jsonl_import.py::TestMalformedLog::test_copilot_events_are_refused_every_time
+FAILED tests/test_jsonl_import.py::TestMalformedLog::test_log_of_only_unusable_lines_is_refused
+FAILED tests/test_jsonl_import.py::TestMalformedLog::test_log_without_claude_records_gets_no_file_name_session
+4 failed, 152 passed, 604 subtests passed in 2.04s

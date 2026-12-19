@@ -1,0 +1,239 @@
+diff --git a/src/agent_trace/hooks.py b/src/agent_trace/hooks.py
+index e9ba9ee..bab7e6c 100644
+--- a/src/agent_trace/hooks.py
++++ b/src/agent_trace/hooks.py
+@@ -1309,15 +1309,67 @@ def handle_file_write(input_data: dict, provider: str = "claude") -> None:
+     )
+ 
+ 
++def _tool_output_text(tool_output: object) -> str:
++    """Return tool output as readable text, never a Python repr.
++
++    Strings pass through. Bash-shaped objects keep their ``stdout``/``stderr``
++    streams and a Read-shaped ``file.content`` keeps the file text, matching
++    what import stores. A list of text content blocks keeps their text.
++    Every other object or array is compact JSON, so the stored value parses.
++    """
++    if isinstance(tool_output, str):
++        stripped = tool_output.strip()
++        # A redacted-as-text fallback can hand back str(dict); read it as the
++        # object it was, so it stores as JSON instead of a repr.
++        if stripped.startswith(("{'", "{ '", "['")):
++            try:
++                import ast
++
++                parsed = ast.literal_eval(stripped)
++            except (ValueError, SyntaxError, MemoryError, RecursionError, TypeError):
++                parsed = None
++            if isinstance(parsed, (dict, list)):
++                return _tool_output_text(parsed)
++        return tool_output
++    if isinstance(tool_output, bytes):
++        return tool_output.decode("utf-8", errors="replace")
++    if isinstance(tool_output, dict):
++        if "stdout" in tool_output or "stderr" in tool_output:
++            streams = [
++                tool_output[key]
++                for key in ("stdout", "stderr")
++                if key in tool_output and isinstance(tool_output[key], str)
++            ]
++            if streams and all(
++                isinstance(tool_output[key], str) or tool_output.get(key) is None
++                for key in ("stdout", "stderr")
++                if key in tool_output
++            ):
++                return "\n".join(stream for stream in streams if stream)
++        file_data = tool_output.get("file")
++        if isinstance(file_data, dict) and isinstance(file_data.get("content"), str):
++            return file_data["content"]
++    if isinstance(tool_output, list) and tool_output and all(
++        isinstance(item, dict)
++        and item.get("type") == "text"
++        and isinstance(item.get("text"), str)
++        for item in tool_output
++    ):
++        return "".join(item["text"] for item in tool_output)
++    return json.dumps(tool_output, ensure_ascii=False, separators=(",", ":"), default=str)
++
++
+ def _cut_tool_output(tool_output: object, failed: bool) -> str:
+     """Return tool output as a result event stores it.
+ 
+     A failure keeps the first 500 characters. A result longer than 1000
+     characters keeps the first 1000 and a truncation suffix.
+     """
++    if not tool_output:
++        return "tool call failed" if failed else ""
++    output_str = _tool_output_text(tool_output)
+     if failed:
+-        return str(tool_output)[:500] if tool_output else "tool call failed"
+-    output_str = str(tool_output)
++        return output_str[:500]
+     if len(output_str) > 1000:
+         output_str = output_str[:1000] + "... (truncated)"
+     return output_str
+diff --git a/tests/test_hooks.py b/tests/test_hooks.py
+index d0922df..ef2ac50 100644
+--- a/tests/test_hooks.py
++++ b/tests/test_hooks.py
+@@ -32,6 +32,7 @@ except ImportError:  # pragma: no cover - run as a package module
+ import agent_trace.store as store_module
+ from agent_trace.evidence_health import assess_evidence_health
+ from agent_trace.hooks import (
++    _cut_tool_output,
+     _PROVIDER_ENV,
+     _active_session_path,
+     _read_active_session,
+@@ -1070,7 +1071,7 @@ class TestHooksRedactBeforeCut(unittest.TestCase):
+     def test_key_in_bash_stdout(self):
+         output = {"stdout": self.KEY, "stderr": "", "interrupted": False, "isImage": False}
+         event, err = self.post(output)
+-        self.assertEqual(event.data["result"], str({**output, "stdout": KEY_MARKER + "\n"}))
++        self.assertEqual(event.data["result"], KEY_MARKER + "\n")
+         self.assert_redacted_once(event, err)
+ 
+     def test_key_in_read_file_content(self):
+@@ -1083,10 +1084,7 @@ class TestHooksRedactBeforeCut(unittest.TestCase):
+             "totalLines": 28,
+         }
+         event, err = self.post({"type": "text", "file": file}, tool_name="Read")
+-        self.assertEqual(
+-            event.data["result"],
+-            str({"type": "text", "file": {**file, "content": KEY_MARKER + "\n"}}),
+-        )
++        self.assertEqual(event.data["result"], KEY_MARKER + "\n")
+         self.assert_no_key_text(event.data["result"], key)
+         self.assert_redacted_once(event, err)
+ 
+@@ -1104,10 +1102,10 @@ class TestHooksRedactBeforeCut(unittest.TestCase):
+             ("message", "postToolUseFailure", {"error": {"message": self.KEY}},
+              KEY_MARKER + "\n"),
+             ("error dict", "postToolUseFailure", {"error": {"code": "EACCES", "detail": self.KEY}},
+-             str({"code": "EACCES", "detail": KEY_MARKER + "\n"})),
++             json.dumps({"code": "EACCES", "detail": KEY_MARKER + "\n"}, separators=(",", ":"))),
+             ("failed result", "postToolUse",
+              {"toolResult": {"resultType": "failure", "error": self.KEY}},
+-             str({"resultType": "failure", "error": KEY_MARKER + "\n"})),
++             json.dumps({"resultType": "failure", "error": KEY_MARKER + "\n"}, separators=(",", ":"))),
+         )
+         for label, hook_event, payload, expected in cases:
+             with self.subTest(label):
+@@ -1156,14 +1154,14 @@ class TestHooksRedactBeforeCut(unittest.TestCase):
+     def test_sensitive_key_names_in_tool_output_dict(self):
+         output = {"password": "hunter2-Rz2ArIYF", "api_key": "plainbLcOBXlE3A2P"}
+         event, err = self.post(output, tool_name="mcp__vault__get_secret")
+-        self.assertEqual(event.data["result"], str({"password": SENSITIVE, "api_key": SENSITIVE}))
++        self.assertEqual(event.data["result"], json.dumps({"password": SENSITIVE, "api_key": SENSITIVE}, separators=(",", ":")))
+         self.assert_redacted_once(event, err)
+ 
+     def test_first_lines_of_a_key(self):
+         head = "".join(self.KEY.splitlines(keepends=True)[:12])
+         output = {"stdout": head, "stderr": "", "interrupted": False, "isImage": False}
+         event, err = self.post(output)
+-        self.assertEqual(event.data["result"], str({**output, "stdout": KEY_MARKER + "\n"}))
++        self.assertEqual(event.data["result"], KEY_MARKER + "\n")
+         self.assert_redacted_once(event, err)
+ 
+     def test_key_in_json_text(self):
+@@ -1183,17 +1181,14 @@ class TestHooksRedactBeforeCut(unittest.TestCase):
+             "private_key_id": redaction_marker("hex-token"),
+             "private_key": KEY_MARKER + "\n",
+         }, indent=2)
+-        self.assertEqual(event.data["result"], str([{"type": "text", "text": expected}]))
++        self.assertEqual(event.data["result"], expected)
+         self.assert_no_key_text(event.data["result"], key)
+         self.assert_redacted_once(event, err)
+ 
+         # A JSON line cut inside the key by the tool itself has no END line.
+         line = json.dumps({"private_key": self.KEY})[:600]
+         event, err = self.post({"stdout": line, "stderr": ""})
+-        self.assertEqual(
+-            event.data["result"],
+-            str({"stdout": '{"private_key": "' + KEY_MARKER, "stderr": ""}),
+-        )
++        self.assertEqual(event.data["result"], '{"private_key": "' + KEY_MARKER)
+         self.assert_redacted_once(event, err)
+ 
+     def test_secret_past_the_cut_stores_the_same_event(self):
+@@ -1229,11 +1224,8 @@ class TestHooksRedactBeforeCut(unittest.TestCase):
+         ):
+             with self.subTest(output=str(output)[:24], failed=failed):
+                 event, err = self.post(output, failed=failed)
+-                text = str(output)
+-                if failed:
+-                    expected = {"tool_name": "Bash", "error": text[:500] if output else "tool call failed"}
+-                else:
+-                    expected = {"tool_name": "Bash", "result": text[:1000] + SUFFIX if len(text) > 1000 else text}
++                field = "error" if failed else "result"
++                expected = {"tool_name": "Bash", field: _cut_tool_output(output, failed)}
+                 self.assertEqual(event.data, expected)
+                 self.assertFalse(event.redacted)
+                 self.assertEqual(err, "")
+@@ -1266,7 +1258,7 @@ class TestHooksRedactBeforeCut(unittest.TestCase):
+             "STRIPE_SECRET_KEY=" + redaction_marker("stripe-key")
+             + "\nGOOGLE_API_KEY=" + redaction_marker("google-api-key") + "\n"
+         )
+-        self.assertEqual(event.data["result"], str({**output, "stdout": stdout}))
++        self.assertEqual(event.data["result"], stdout)
+         self.assertNotIn(stripe[8:], event.data["result"])
+         self.assertNotIn(google[4:], event.data["result"])
+         self.assert_redacted_once(event, err)
+@@ -1318,7 +1310,7 @@ class TestHooksRedactBeforeCut(unittest.TestCase):
+             event, err = self.post(output)
+         self.assertEqual(
+             event.data["result"],
+-            str({"items": [{"token_value": redaction_marker("github-token")}]}),
++            json.dumps({"items": [{"token_value": redaction_marker("github-token")}]}, separators=(",", ":")),
+         )
+         self.assert_redacted_once(event, err)
+ 
+@@ -1334,7 +1326,7 @@ class TestHooksRedactBeforeCut(unittest.TestCase):
+                 text = "x" * (limit - 20 - len("{'t': '"))
+                 with patch("agent_trace.hooks.redact_data", side_effect=_too_deep_to_walk):
+                     event, err = self.post({"t": text + GITHUB_TOKEN}, failed=failed)
+-                self.assertEqual(event.data[field], str({"t": text + marker})[:limit] + suffix)
++                self.assertEqual(event.data[field], json.dumps({"t": text + marker}, separators=(",", ":"))[:limit] + suffix)
+                 self.assert_redacted_once(event, err)
+ 
+ 
+@@ -1907,5 +1899,40 @@ class TestMetaCounterConcurrency(_PendingCallsHookTest):
+         )
+ 
+ 
++class TestCutToolOutputObjects(unittest.TestCase):
++    def test_bash_object_keeps_streams(self):
++        self.assertEqual(
++            _cut_tool_output(
++                {"stdout": "hi", "stderr": "", "interrupted": False, "isImage": False}, False
++            ),
++            "hi",
++        )
++        self.assertEqual(
++            _cut_tool_output({"stdout": "out", "stderr": "err"}, False), "out\nerr"
++        )
++
++    def test_read_object_keeps_file_content(self):
++        self.assertEqual(
++            _cut_tool_output({"type": "text", "file": {"content": "line-1\nline-2"}}, False),
++            "line-1\nline-2",
++        )
++
++    def test_other_objects_store_compact_json(self):
++        self.assertEqual(
++            _cut_tool_output({"exit_code": 0, "output": "ok"}, False),
++            '{"exit_code":0,"output":"ok"}',
++        )
++        self.assertEqual(
++            _cut_tool_output([{"type": "text", "text": "a"}, {"type": "text", "text": "b"}], False),
++            "ab",
++        )
++        self.assertEqual(_cut_tool_output("plain", False), "plain")
++
++    def test_truncation_limits_apply_to_serialized_text(self):
++        self.assertEqual(_cut_tool_output({"stdout": "x" * 1500}, False), "x" * 1000 + "... (truncated)")
++        self.assertEqual(_cut_tool_output({"stdout": "x" * 600}, True), "x" * 500)
++        self.assertEqual(_cut_tool_output({"k": "v" * 1100}, False)[:1000], '{"k":"' + "v" * 994)
++
++
+ if __name__ == "__main__":
+     unittest.main()

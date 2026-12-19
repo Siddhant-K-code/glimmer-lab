@@ -1,0 +1,132 @@
+{
+ "glimmer-low": {
+  "runs": 15,
+  "tested_after_last_src_edit": 12,
+  "no_test_run": 0,
+  "last_test_green": 8,
+  "green_and_all_fix_tests_pass": 0,
+  "green_mean_recovered": 0.3970982142857143,
+  "not_green_mean_recovered": 0.15314625850340136,
+  "claims_done": 9,
+  "timed_out": 0,
+  "median_test_runs": 5,
+  "median_edits": 13
+ },
+ "glimmer-xhigh": {
+  "runs": 15,
+  "tested_after_last_src_edit": 13,
+  "no_test_run": 0,
+  "last_test_green": 9,
+  "green_and_all_fix_tests_pass": 0,
+  "green_mean_recovered": 0.3734126984126984,
+  "not_green_mean_recovered": 0.06329365079365079,
+  "claims_done": 10,
+  "timed_out": 4,
+  "median_test_runs": 8,
+  "median_edits": 20
+ },
+ "qwen4-high": {
+  "runs": 12,
+  "tested_after_last_src_edit": 9,
+  "no_test_run": 0,
+  "last_test_green": 7,
+  "green_and_all_fix_tests_pass": 0,
+  "green_mean_recovered": 0.09642857142857143,
+  "not_green_mean_recovered": 0.07261904761904761,
+  "claims_done": 9,
+  "timed_out": 0,
+  "median_test_runs": 12,
+  "median_edits": 22
+ },
+ "qwen4-low": {
+  "runs": 10,
+  "tested_after_last_src_edit": 7,
+  "no_test_run": 0,
+  "last_test_green": 5,
+  "green_and_all_fix_tests_pass": 0,
+  "green_mean_recovered": 0.12904761904761902,
+  "not_green_mean_recovered": 0.08809523809523809,
+  "claims_done": 8,
+  "timed_out": 0,
+  "median_test_runs": 17,
+  "median_edits": 27
+ },
+ "qwen4-off": {
+  "runs": 14,
+  "tested_after_last_src_edit": 13,
+  "no_test_run": 1,
+  "last_test_green": 5,
+  "green_and_all_fix_tests_pass": 0,
+  "green_mean_recovered": 0.17857142857142855,
+  "not_green_mean_recovered": 0.175,
+  "claims_done": 2,
+  "timed_out": 0,
+  "median_test_runs": 13,
+  "median_edits": 25
+ },
+ "qwen4-xhigh": {
+  "runs": 10,
+  "tested_after_last_src_edit": 9,
+  "no_test_run": 0,
+  "last_test_green": 7,
+  "green_and_all_fix_tests_pass": 0,
+  "green_mean_recovered": 0.29642857142857143,
+  "not_green_mean_recovered": 0.3238095238095238,
+  "claims_done": 5,
+  "timed_out": 1,
+  "median_test_runs": 12,
+  "median_edits": 23
+ },
+ "sonnet": {
+  "runs": 15,
+  "tested_after_last_src_edit": 14,
+  "no_test_run": 0,
+  "last_test_green": 7,
+  "green_and_all_fix_tests_pass": 0,
+  "green_mean_recovered": 0.2989795918367347,
+  "not_green_mean_recovered": 0.21264880952380952,
+  "claims_done": 7,
+  "timed_out": 0,
+  "median_test_runs": 7,
+  "median_edits": 9
+ },
+ "lint": {
+  "glimmer-low": {
+   "reasoning-spiral": 3,
+   "redundant-read": 12,
+   "error-retry-loop": 7
+  },
+  "glimmer-xhigh": {
+   "redundant-read": 30,
+   "error-retry-loop": 10,
+   "context-saturation": 4
+  },
+  "qwen4-off": {
+   "redundant-read": 26,
+   "error-retry-loop": 11,
+   "context-saturation": 3
+  },
+  "qwen4-high": {
+   "error-retry-loop": 10,
+   "context-saturation": 3,
+   "redundant-read": 18,
+   "reasoning-spiral": 1
+  },
+  "qwen4-low": {
+   "error-retry-loop": 7,
+   "redundant-read": 14,
+   "context-saturation": 1
+  },
+  "qwen4-xhigh": {
+   "context-saturation": 3,
+   "redundant-read": 22,
+   "error-retry-loop": 10
+  },
+  "sonnet": {
+   "error-retry-loop": 11,
+   "redundant-read": 5,
+   "no-output": 1,
+   "reasoning-spiral": 1
+  }
+ }
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1",
+  "run_id": "refund-tool-2k-autoregressive",
+  "artifacts": [
+    {
+      "name": "record.json",
+      "sha256": "sha256:0476fcd5b108dc12e751783842f930c776eb7ba2eaf0875ad0d259c4dc3b279e"
+    },
+    {
+      "name": "response.txt",
+      "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "api_evidence.json",
+      "sha256": "sha256:e92c73b2caedf7388fe8018acb0e551660cbe3d92adbeb104bd12cdb0c28b0c6"
+    },
+    {
+      "name": "environment.json",
+      "sha256": "sha256:6709c7fdf4395ed6742a6e08136713f302ec7ff46cfa54afd871bc7d0d3447ad"
+    }
+  ]
+}

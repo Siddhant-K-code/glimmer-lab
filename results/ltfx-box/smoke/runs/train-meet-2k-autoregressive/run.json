@@ -1,0 +1,18 @@
+{
+  "schema_version": "1",
+  "run_id": "train-meet-2k-autoregressive",
+  "artifacts": [
+    {
+      "name": "collection/artifacts.json",
+      "sha256": "sha256:09017c858bc4336ff4fe77d569ac95a76c4f715d75d4c59633bec4da8843377e"
+    },
+    {
+      "name": "final_record.json",
+      "sha256": "sha256:8c256d3208e2ed4ef992dc9e522b1eb25e0ff26114df1c1f819b7ddb376d5251"
+    },
+    {
+      "name": "verification.json",
+      "sha256": "sha256:d59116c6c7173895fe26e939642831d76b7a8cb93fbdf3ddaacc3d6e45981c33"
+    }
+  ]
+}

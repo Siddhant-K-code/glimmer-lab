@@ -1,0 +1,432 @@
+{
+  "schema": "llmtracefx.compare_ab",
+  "schema_version": "1",
+  "alpha": 0.05,
+  "alpha_per_metric": 0.00833333,
+  "min_pairs_for_significance": 8,
+  "sides": {
+    "a": {
+      "results_dirs": [
+        "nodflash-r1",
+        "nodflash-r2"
+      ],
+      "runs": 24,
+      "excluded": []
+    },
+    "b": {
+      "results_dirs": [
+        "dflash-r1",
+        "dflash-r2"
+      ],
+      "runs": 24,
+      "excluded": []
+    }
+  },
+  "declared": {
+    "vary": [
+      "engine.speculative_method",
+      "engine.num_speculative_tokens"
+    ],
+    "accept_difference": []
+  },
+  "pairs": {
+    "shared": 12,
+    "a_only": 0,
+    "b_only": 0,
+    "units": [
+      {
+        "workload_id": "bug-triage-schema",
+        "workload_version": "1+455901959aab",
+        "workload_prompt_hash": "sha256:763887fd14f7d70fb18048d6ce96743b4e4d63a201cb1b5d55ac35931ac353ec",
+        "context_tier": "2k"
+      },
+      {
+        "workload_id": "deploy-plan-schema",
+        "workload_version": "1+58be37c48c78",
+        "workload_prompt_hash": "sha256:d4b42a6598170d3ae9f7226136ffde129b83779ceb9f2410e15c45e03020d7a2",
+        "context_tier": "2k"
+      },
+      {
+        "workload_id": "first-failure",
+        "workload_version": "1+cf57560dc671",
+        "workload_prompt_hash": "sha256:cfda36bf65fd991a9b98f7c8f02507fc042e41eb2e8105fd1b02a6fd975ff92a",
+        "context_tier": "2k"
+      },
+      {
+        "workload_id": "grep-tool",
+        "workload_version": "1+96e02354f052",
+        "workload_prompt_hash": "sha256:55e31146dcd973556b712b4bbfa88bda8bc457bb3b685470d6cbeca3b8320142",
+        "context_tier": "2k"
+      },
+      {
+        "workload_id": "invoice-json",
+        "workload_version": "1+292973d865b9",
+        "workload_prompt_hash": "sha256:876daaadd540ced2bd85156f334ad90f3c95cdce4e8637b857f3348e7e3a6fb9",
+        "context_tier": "2k"
+      },
+      {
+        "workload_id": "meeting-schema",
+        "workload_version": "1+d45d7bad5cdc",
+        "workload_prompt_hash": "sha256:6996b35390e06a37bd38ebfe6ddf33d5dfae6ca5997aad6e95c892e0ff9f696c",
+        "context_tier": "2k"
+      },
+      {
+        "workload_id": "moon-facts-json",
+        "workload_version": "1+e84171914896",
+        "workload_prompt_hash": "sha256:6dc841e24e7cc86b4661071674fd93ca23b9fd6c483e18dc92042056273fdc9e",
+        "context_tier": "2k"
+      },
+      {
+        "workload_id": "pr-summary-json",
+        "workload_version": "1+bdc70e0d5a2f",
+        "workload_prompt_hash": "sha256:970c34513496445ac81a5985515079c1cd64dda9f8940a41e197852f84d8eb95",
+        "context_tier": "2k"
+      },
+      {
+        "workload_id": "refund-tool",
+        "workload_version": "1+2096ee28012a",
+        "workload_prompt_hash": "sha256:f6b43be780cdcd15a41c3d2bb370af1689890eb951128a562ac8959bd2e1192f",
+        "context_tier": "2k"
+      },
+      {
+        "workload_id": "sla-deadline",
+        "workload_version": "1+e4e40a83cbe5",
+        "workload_prompt_hash": "sha256:45e02a72bb1846c216d6edb6fc17b5cce8c700c3432f6c88aecb8e81fbc749e1",
+        "context_tier": "2k"
+      },
+      {
+        "workload_id": "train-meet",
+        "workload_version": "1+e40b421515a7",
+        "workload_prompt_hash": "sha256:488f698fc198465f1f715d8e5e00d8de99fde7424964ea4338ef772cf94d98c1",
+        "context_tier": "2k"
+      },
+      {
+        "workload_id": "write-file-tool",
+        "workload_version": "1+fbd24b7f2cdf",
+        "workload_prompt_hash": "sha256:54fd0b43cc8d3c1e26a48a9917ebe1f119a5cf06beb0e5ccddf34bdbe9f55d90",
+        "context_tier": "2k"
+      }
+    ]
+  },
+  "precheck": {
+    "status": "clean",
+    "reasons": [],
+    "fields": [
+      {
+        "name": "engine.num_speculative_tokens",
+        "role": "varied",
+        "states": {
+          "differs": 12
+        },
+        "members": [
+          {
+            "name": "engine.num_speculative_tokens",
+            "a": [
+              "0"
+            ],
+            "b": [
+              "15"
+            ],
+            "states": {
+              "differs": 12
+            }
+          }
+        ]
+      },
+      {
+        "name": "engine.speculative_method",
+        "role": "varied",
+        "states": {
+          "differs": 12
+        },
+        "members": [
+          {
+            "name": "engine.speculative_method",
+            "a": [
+              "\"none\""
+            ],
+            "b": [
+              "\"dflash\""
+            ],
+            "states": {
+              "differs": 12
+            }
+          }
+        ]
+      }
+    ],
+    "engine": {
+      "a": {
+        "captured": 24,
+        "failed": 0,
+        "not_captured": 0,
+        "probes": [
+          "vllm"
+        ]
+      },
+      "b": {
+        "captured": 24,
+        "failed": 0,
+        "not_captured": 0,
+        "probes": [
+          "vllm"
+        ]
+      },
+      "note": null
+    }
+  },
+  "metrics": [
+    {
+      "metric": "pass_rate",
+      "verdict": "no_difference_detected",
+      "pairs_used": 12,
+      "a_better_pairs": 0,
+      "b_better_pairs": 0,
+      "tied_pairs": 12,
+      "p_value": 1.0,
+      "estimate": 0.0,
+      "estimate_kind": "mean_pass_rate_difference_b_minus_a",
+      "interval": null,
+      "interval_kind": null,
+      "runs_used": {
+        "a": 24,
+        "b": 24
+      },
+      "runs_dropped_to_balance": {
+        "a": 0,
+        "b": 0
+      },
+      "runs_not_usable": {
+        "a": 0,
+        "b": 0
+      },
+      "basis": null,
+      "notes": [
+        "some units ran more than once per side, so no interval is given for the pass-rate difference; the sign test still applies"
+      ]
+    },
+    {
+      "metric": "total_latency",
+      "verdict": "b_better",
+      "pairs_used": 12,
+      "a_better_pairs": 0,
+      "b_better_pairs": 12,
+      "tied_pairs": 0,
+      "p_value": 0.000488281,
+      "estimate": 0.218674,
+      "estimate_kind": "median_ratio_b_over_a",
+      "interval": [
+        0.152938,
+        0.250413
+      ],
+      "interval_kind": "sign_test_inversion",
+      "runs_used": {
+        "a": 24,
+        "b": 24
+      },
+      "runs_dropped_to_balance": {
+        "a": 0,
+        "b": 0
+      },
+      "runs_not_usable": {
+        "a": 0,
+        "b": 0
+      },
+      "basis": null,
+      "notes": []
+    },
+    {
+      "metric": "ttft",
+      "verdict": "b_better",
+      "pairs_used": 9,
+      "a_better_pairs": 0,
+      "b_better_pairs": 9,
+      "tied_pairs": 0,
+      "p_value": 0.00390625,
+      "estimate": 0.250432,
+      "estimate_kind": "median_ratio_b_over_a",
+      "interval": [
+        0.168705,
+        0.338645
+      ],
+      "interval_kind": "sign_test_inversion",
+      "runs_used": {
+        "a": 18,
+        "b": 18
+      },
+      "runs_dropped_to_balance": {
+        "a": 0,
+        "b": 0
+      },
+      "runs_not_usable": {
+        "a": 6,
+        "b": 6
+      },
+      "basis": "client_observed_stream",
+      "notes": []
+    }
+  ],
+  "logprobs": {
+    "verdict": "unsupported",
+    "in_bonferroni_family": true,
+    "runs": {
+      "a": {
+        "reasoning": 24
+      },
+      "b": {
+        "error": 9,
+        "reasoning": 15
+      }
+    },
+    "top_logprobs": {
+      "a": [],
+      "b": []
+    },
+    "decoding": {
+      "a": null,
+      "b": null
+    },
+    "pairs_compared": 0,
+    "positions_compared": 0,
+    "positions_unscored": 0,
+    "trailing_positions_not_compared": 0,
+    "top1_agreement": null,
+    "kl_lower_bound_per_token": {
+      "pooled_mean": null,
+      "median_of_pair_means": null,
+      "max_of_pair_means": null
+    },
+    "shared_mass": null,
+    "identical_pairs": 0,
+    "first_divergence": {
+      "16": {
+        "diverged": 0,
+        "survived": 0,
+        "censored": 0
+      },
+      "64": {
+        "diverged": 0,
+        "survived": 0,
+        "censored": 0
+      },
+      "256": {
+        "diverged": 0,
+        "survived": 0,
+        "censored": 0
+      }
+    },
+    "noise_floor": {
+      "units_with_floor": 0,
+      "units_scored": 0,
+      "units_skipped": {},
+      "b_further_units": 0,
+      "a_further_units": 0,
+      "tied_units": 0,
+      "common_positions": null,
+      "p_value": null
+    },
+    "notes": [
+      "no unit has a usable logprob trace on both sides",
+      "9 B run(s) recorded no logprobs, for example: a stream chunk carried reasoning and answer text together, so its logprobs cannot be kept apart from the reasoning",
+      "runs that produced hidden reasoning are not compared: their answers condition on text that was never recorded"
+    ]
+  },
+  "speculative": {
+    "requested": true,
+    "mode": "none",
+    "min_speedup": 0.05,
+    "in_bonferroni_family": true,
+    "sides": {
+      "a": {
+        "runs": 24,
+        "speculation": {
+          "on": 0,
+          "off": 0,
+          "unknown": 24
+        },
+        "tpot_usable_runs": 0,
+        "tpot_not_usable": {
+          "no_token_count": 24
+        },
+        "counters_usable_runs": 0,
+        "counters_not_usable": {
+          "no_counters": 24
+        },
+        "pooled_acceptance_rate": null,
+        "accepted_share_of_output": null,
+        "median_tpot_ms": null
+      },
+      "b": {
+        "runs": 24,
+        "speculation": {
+          "on": 0,
+          "off": 0,
+          "unknown": 24
+        },
+        "tpot_usable_runs": 0,
+        "tpot_not_usable": {
+          "no_token_count": 24
+        },
+        "counters_usable_runs": 0,
+        "counters_not_usable": {
+          "no_counters": 24
+        },
+        "pooled_acceptance_rate": null,
+        "accepted_share_of_output": null,
+        "median_tpot_ms": null
+      }
+    },
+    "tpot": {
+      "metric": "tpot",
+      "verdict": "unsupported",
+      "pairs_used": 0,
+      "a_better_pairs": 0,
+      "b_better_pairs": 0,
+      "tied_pairs": 0,
+      "p_value": null,
+      "estimate": null,
+      "estimate_kind": "median_ratio_b_over_a",
+      "interval": null,
+      "interval_kind": null,
+      "runs_used": {
+        "a": 0,
+        "b": 0
+      },
+      "runs_dropped_to_balance": {
+        "a": 0,
+        "b": 0
+      },
+      "runs_not_usable": {
+        "a": 24,
+        "b": 24
+      },
+      "basis": null,
+      "notes": [
+        "no pair has a run with a usable decode time on both sides (see the speculative notes)"
+      ]
+    },
+    "acceptance": {
+      "verdict": "unsupported",
+      "pairs_used": 0,
+      "a_higher_pairs": 0,
+      "b_higher_pairs": 0,
+      "tied_pairs": 0,
+      "p_value": null,
+      "estimate": null,
+      "estimate_kind": "median_acceptance_rate_difference_b_minus_a",
+      "interval": null,
+      "interval_kind": null,
+      "runs_used": {
+        "a": 0,
+        "b": 0
+      }
+    },
+    "flag": "acceptance_unknown",
+    "flag_side": null,
+    "notes": [
+      "no unit has a run with a usable decode time or usable draft counters on both sides, so neither test could run"
+    ]
+  },
+  "kv_cache": null,
+  "notes": []
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1",
+  "run_id": "bug-triage-schema-2k-autoregressive",
+  "artifacts": [
+    {
+      "name": "record.json",
+      "sha256": "sha256:7401a172b99b6f98a757fc34727af8cda515e482fdcb41625e13ebcf200a8135"
+    },
+    {
+      "name": "response.txt",
+      "sha256": "sha256:0ce65ab718e3da7532024d310a17bda126811fafca6b28c4dc70939ad8cccf95"
+    },
+    {
+      "name": "api_evidence.json",
+      "sha256": "sha256:6e1cd9645183131a9f11f86850380099de3fdb1b3528d6ea2a765628bd6dc76b"
+    },
+    {
+      "name": "environment.json",
+      "sha256": "sha256:9d9dd392ec68a0d90059dd1d1c0df6f2740e264d1b5e93dce4e2d1fb6c2b33e4"
+    }
+  ]
+}

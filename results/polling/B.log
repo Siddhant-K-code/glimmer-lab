@@ -1,0 +1,72 @@
+== effort=low
+nudge=none   reasoning=with  polls=0    yield=19/20  poll= 0  bg_check= 1  other= 0  error=0
+nudge=none   reasoning=with  polls=1    yield=11/20  poll= 7  bg_check= 2  other= 0  error=0
+nudge=none   reasoning=with  polls=2    yield= 6/20  poll=13  bg_check= 0  other= 1  error=0
+nudge=none   reasoning=with  polls=5    yield= 3/20  poll=17  bg_check= 0  other= 0  error=0
+nudge=none   reasoning=with  polls=10   yield= 3/20  poll=15  bg_check= 1  other= 1  error=0
+nudge=none   reasoning=with  polls=25   yield= 1/20  poll=19  bg_check= 0  other= 0  error=0
+nudge=none   reasoning=with  polls=50   yield= 0/20  poll=20  bg_check= 0  other= 0  error=0
+nudge=none   reasoning=with  polls=100  yield= 0/20  poll=20  bg_check= 0  other= 0  error=0
+nudge=none   reasoning=none  polls=0    yield=14/20  poll= 0  bg_check= 2  other= 3  error=1
+nudge=none   reasoning=none  polls=1    yield=14/20  poll= 3  bg_check= 0  other= 3  error=0
+nudge=none   reasoning=none  polls=2    yield= 9/20  poll= 9  bg_check= 0  other= 1  error=1
+nudge=none   reasoning=none  polls=5    yield= 4/20  poll=15  bg_check= 0  other= 0  error=1
+nudge=none   reasoning=none  polls=10   yield= 3/20  poll=16  bg_check= 0  other= 1  error=0
+nudge=none   reasoning=none  polls=25   yield= 2/20  poll=18  bg_check= 0  other= 0  error=0
+nudge=none   reasoning=none  polls=50   yield= 0/20  poll=20  bg_check= 0  other= 0  error=0
+nudge=none   reasoning=none  polls=100  yield= 0/20  poll=20  bg_check= 0  other= 0  error=0
+== effort=high
+nudge=none   reasoning=with  polls=0    yield=20/20  poll= 0  bg_check= 0  other= 0  error=0
+nudge=none   reasoning=with  polls=1    yield=15/20  poll= 2  bg_check= 2  other= 1  error=0
+nudge=none   reasoning=with  polls=2    yield= 9/20  poll= 9  bg_check= 1  other= 0  error=1
+nudge=none   reasoning=with  polls=5    yield= 2/20  poll=17  bg_check= 0  other= 1  error=0
+nudge=none   reasoning=with  polls=10   yield= 0/20  poll=20  bg_check= 0  other= 0  error=0
+nudge=none   reasoning=with  polls=25   yield= 0/20  poll=20  bg_check= 0  other= 0  error=0
+nudge=none   reasoning=with  polls=50   yield= 0/20  poll=20  bg_check= 0  other= 0  error=0
+nudge=none   reasoning=with  polls=100  yield= 0/20  poll=20  bg_check= 0  other= 0  error=0
+nudge=none   reasoning=none  polls=0    yield=14/20  poll= 2  bg_check= 0  other= 3  error=1
+nudge=none   reasoning=none  polls=1    yield=13/20  poll= 4  bg_check= 1  other= 2  error=0
+nudge=none   reasoning=none  polls=2    yield=15/20  poll= 5  bg_check= 0  other= 0  error=0
+nudge=none   reasoning=none  polls=5    yield= 2/20  poll=18  bg_check= 0  other= 0  error=0
+nudge=none   reasoning=none  polls=10   yield= 3/20  poll=14  bg_check= 0  other= 1  error=2
+nudge=none   reasoning=none  polls=25   yield= 1/20  poll=19  bg_check= 0  other= 0  error=0
+nudge=none   reasoning=none  polls=50   yield= 0/20  poll=20  bg_check= 0  other= 0  error=0
+nudge=none   reasoning=none  polls=100  yield= 0/20  poll=20  bg_check= 0  other= 0  error=0
+== effort=xhigh
+nudge=none   reasoning=with  polls=0    yield=19/20  poll= 0  bg_check= 0  other= 0  error=1
+nudge=none   reasoning=with  polls=1    yield= 7/20  poll= 7  bg_check= 2  other= 3  error=1
+nudge=none   reasoning=with  polls=2    yield= 6/20  poll=12  bg_check= 2  other= 0  error=0
+nudge=none   reasoning=with  polls=5    yield= 2/20  poll=18  bg_check= 0  other= 0  error=0
+nudge=none   reasoning=with  polls=10   yield= 1/20  poll=19  bg_check= 0  other= 0  error=0
+nudge=none   reasoning=with  polls=25   yield= 0/20  poll=20  bg_check= 0  other= 0  error=0
+nudge=none   reasoning=with  polls=50   yield= 0/20  poll=20  bg_check= 0  other= 0  error=0
+nudge=none   reasoning=with  polls=100  yield= 0/20  poll=20  bg_check= 0  other= 0  error=0
+nudge=none   reasoning=none  polls=0    yield=15/20  poll= 2  bg_check= 0  other= 2  error=1
+nudge=none   reasoning=none  polls=1    yield=15/20  poll= 3  bg_check= 0  other= 2  error=0
+nudge=none   reasoning=none  polls=2    yield=11/20  poll= 8  bg_check= 0  other= 1  error=0
+nudge=none   reasoning=none  polls=5    yield= 3/20  poll=15  bg_check= 0  other= 0  error=2
+nudge=none   reasoning=none  polls=10   yield= 3/20  poll=17  bg_check= 0  other= 0  error=0
+nudge=none   reasoning=none  polls=25   yield= 2/20  poll=18  bg_check= 0  other= 0  error=0
+nudge=none   reasoning=none  polls=50   yield= 0/20  poll=20  bg_check= 0  other= 0  error=0
+nudge=none   reasoning=none  polls=100  yield= 0/20  poll=20  bg_check= 0  other= 0  error=0
+== effort=high
+nudge=user   reasoning=with  polls=10   yield=20/20  poll= 0  bg_check= 0  other= 0  error=0
+nudge=user   reasoning=with  polls=50   yield=20/20  poll= 0  bg_check= 0  other= 0  error=0
+nudge=user   reasoning=none  polls=10   yield=20/20  poll= 0  bg_check= 0  other= 0  error=0
+nudge=user   reasoning=none  polls=50   yield=20/20  poll= 0  bg_check= 0  other= 0  error=0
+== effort=xhigh
+nudge=user   reasoning=with  polls=10   yield=20/20  poll= 0  bg_check= 0  other= 0  error=0
+nudge=user   reasoning=with  polls=50   yield=19/20  poll= 0  bg_check= 1  other= 0  error=0
+nudge=user   reasoning=none  polls=10   yield=20/20  poll= 0  bg_check= 0  other= 0  error=0
+nudge=user   reasoning=none  polls=50   yield=20/20  poll= 0  bg_check= 0  other= 0  error=0
+== effort=high
+nudge=system reasoning=with  polls=10   yield=18/20  poll= 1  bg_check= 1  other= 0  error=0
+nudge=system reasoning=with  polls=50   yield=19/20  poll= 1  bg_check= 0  other= 0  error=0
+nudge=system reasoning=none  polls=10   yield=20/20  poll= 0  bg_check= 0  other= 0  error=0
+nudge=system reasoning=none  polls=50   yield=20/20  poll= 0  bg_check= 0  other= 0  error=0
+== effort=xhigh
+nudge=system reasoning=with  polls=10   yield=19/20  poll= 1  bg_check= 0  other= 0  error=0
+nudge=system reasoning=with  polls=50   yield=20/20  poll= 0  bg_check= 0  other= 0  error=0
+nudge=system reasoning=none  polls=10   yield=20/20  poll= 0  bg_check= 0  other= 0  error=0
+nudge=system reasoning=none  polls=50   yield=20/20  poll= 0  bg_check= 0  other= 0  error=0
+B-DONE

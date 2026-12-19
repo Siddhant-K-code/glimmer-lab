@@ -1,0 +1,15 @@
+{
+  "schema_version": "1",
+  "collected_at": "2026-12-19T13:10:44.634959Z",
+  "os_name": "Linux",
+  "os_release": "6.8.0-134-generic",
+  "architecture": "x86_64",
+  "python_implementation": "CPython",
+  "python_version": "3.12.3",
+  "cpu_count": 7,
+  "total_memory_gb": 70.66597366333008,
+  "package_versions": {
+    "llmtracefx": "1.66.0"
+  },
+  "generator": "llmtracefx.optimizer.manifest"
+}

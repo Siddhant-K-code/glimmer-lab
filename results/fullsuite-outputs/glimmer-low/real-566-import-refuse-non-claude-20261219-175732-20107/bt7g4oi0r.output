@@ -1,0 +1,9 @@
+..................................................     [100%]
+50 passed, 450 subtests passed in 1.37s
+=========================== short test summary info ============================
+FAILED tests/test_http_proxy.py::TestRecordHTTPTracestateParent::test_save_failure_not_about_the_parent_still_fails
+FAILED tests/test_non_object_event_data.py::TestCommandsThatDoNotReadTheDataAreUnchanged::test_list_shows_every_session
+FAILED tests/test_release_workflows.py::TestReleaseWorkflows::test_action_pins_in_docs_match_package_version
+3 failed, 5596 passed, 20 skipped, 1 warning, 81576 subtests passed in 473.02s (0:07:53)
+
+[exited with code 0]

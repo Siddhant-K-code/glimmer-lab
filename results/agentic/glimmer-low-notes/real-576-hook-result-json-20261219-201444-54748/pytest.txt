@@ -1,0 +1,365 @@
+.....................................................FF..FF.F..F.....F.F.FFF..... [ 84%]
+...............                                  [100%]
+=================================== FAILURES ===================================
+______________ TestHooksRedactBeforeCut.test_first_lines_of_a_key ______________
+
+self = <tests.test_hooks.TestHooksRedactBeforeCut testMethod=test_first_lines_of_a_key>
+
+    def test_first_lines_of_a_key(self):
+        head = "".join(self.KEY.splitlines(keepends=True)[:12])
+        output = {"stdout": head, "stderr": "", "interrupted": False, "isImage": False}
+        event, err = self.post(output)
+>       self.assertEqual(event.data["result"], _as_json({**output, "stdout": KEY_MARKER + "\n"}))
+E       AssertionError: '[REDACTED:private-key]\n' != '{"stdout":"[REDACTED:private-key]\\n","st[41 chars]lse}'
+E       + {"stdout":"[REDACTED:private-key]\n","stderr":"","interrupted":false,"isImage":false}
+E       - [REDACTED:private-key]
+E       -
+
+tests/test_hooks.py:1180: AssertionError
+_______________ TestHooksRedactBeforeCut.test_key_in_bash_stdout _______________
+
+self = <tests.test_hooks.TestHooksRedactBeforeCut testMethod=test_key_in_bash_stdout>
+
+    def test_key_in_bash_stdout(self):
+        output = {"stdout": self.KEY, "stderr": "", "interrupted": False, "isImage": False}
+        event, err = self.post(output)
+>       self.assertEqual(event.data["result"], _as_json({**output, "stdout": KEY_MARKER + "\n"}))
+E       AssertionError: '[REDACTED:private-key]\n' != '{"stdout":"[REDACTED:private-key]\\n","st[41 chars]lse}'
+E       + {"stdout":"[REDACTED:private-key]\n","stderr":"","interrupted":false,"isImage":false}
+E       - [REDACTED:private-key]
+E       -
+
+tests/test_hooks.py:1087: AssertionError
+________________ TestHooksRedactBeforeCut.test_key_in_json_text ________________
+
+self = <tests.test_hooks.TestHooksRedactBeforeCut testMethod=test_key_in_json_text>
+
+    def test_key_in_json_text(self):
+        key = _fake_key("PRIVATE KEY", seed=4, size=1218)
+        account = {
+            "type": "service_account",
+            "project_id": "demo-project",
+            "private_key_id": "5f1c" * 10,
+            "private_key": key,
+            "client_email": "deploy@demo-project.iam.gserviceaccount.com",
+            "token_uri": "https://oauth2.googleapis.com/token",
+        }
+        text = json.dumps(account, indent=2)
+        event, err = self.post([{"type": "text", "text": text}], tool_name="mcp__gcp__get_key")
+        expected = json.dumps({
+            **account,
+            "private_key_id": redaction_marker("hex-token"),
+            "private_key": KEY_MARKER + "\n",
+        }, indent=2)
+        self.assertEqual(event.data["result"], _as_json([{"type": "text", "text": expected}]))
+        self.assert_no_key_text(event.data["result"], key)
+        self.assert_redacted_once(event, err)
+    
+        # A JSON line cut inside the key by the tool itself has no END line.
+        line = json.dumps({"private_key": self.KEY})[:600]
+        event, err = self.post({"stdout": line, "stderr": ""})
+>       self.assertEqual(
+            event.data["result"],
+            _as_json({"stdout": '{"private_key": "' + KEY_MARKER, "stderr": ""}),
+        )
+E       AssertionError: '{"private_key": "[REDACTED:private-key]' != '{"stdout":"{\\"private_key\\": \\"[REDACTED:private-key]","stderr":""}'
+E       - {"private_key": "[REDACTED:private-key]
+E       + {"stdout":"{\"private_key\": \"[REDACTED:private-key]","stderr":""}
+
+tests/test_hooks.py:1207: AssertionError
+____________ TestHooksRedactBeforeCut.test_key_in_read_file_content ____________
+
+self = <tests.test_hooks.TestHooksRedactBeforeCut testMethod=test_key_in_read_file_content>
+
+    def test_key_in_read_file_content(self):
+        key = _fake_key("PRIVATE KEY", seed=3, size=1218)
+        file = {
+            "filePath": "/home/dev/.ssh/service.pem",
+            "content": key,
+            "numLines": 28,
+            "startLine": 1,
+            "totalLines": 28,
+        }
+        event, err = self.post({"type": "text", "file": file}, tool_name="Read")
+>       self.assertEqual(
+            event.data["result"],
+            _as_json({"type": "text", "file": {**file, "content": KEY_MARKER + "\n"}}),
+        )
+E       AssertionError: '[REDACTED:private-key]\n' != '{"type":"text","file":{"filePath":"/home/[101 chars]28}}'
+E       + {"type":"text","file":{"filePath":"/home/dev/.ssh/service.pem","content":"[REDACTED:private-key]\n","numLines":28,"startLine":1,"totalLines":28}}
+E       - [REDACTED:private-key]
+E       -
+
+tests/test_hooks.py:1100: AssertionError
+__ TestHooksRedactBeforeCut.test_output_too_deep_to_walk_is_redacted_as_text ___
+
+self = <tests.test_hooks.TestHooksRedactBeforeCut testMethod=test_output_too_deep_to_walk_is_redacted_as_text>
+
+    def test_output_too_deep_to_walk_is_redacted_as_text(self):
+        output = {"items": [{"token_value": GITHUB_TOKEN}]}
+        with patch("agent_trace.hooks.redact_data", side_effect=_too_deep_to_walk):
+            event, err = self.post(output)
+>       self.assertEqual(
+            event.data["result"],
+            _as_json({"items": [{"token_value": redaction_marker("github-token")}]}),
+        )
+E       AssertionError: "{'items': [{'token_value': '[REDACTED:github-token]'}]}" != '{"items":[{"token_value":"[REDACTED:github-token]"}]}'
+E       - {'items': [{'token_value': '[REDACTED:github-token]'}]}
+E       ?  ^     ^ -  ^           ^ ^^                       ^
+E       + {"items":[{"token_value":"[REDACTED:github-token]"}]}
+E       ?  ^     ^   ^           ^ ^                       ^
+
+tests/test_hooks.py:1333: AssertionError
+_ TestHooksRedactBeforeCut.test_output_too_deep_to_walk_is_redacted_before_the_cut (failed=False) _
+
+self = <tests.test_hooks.TestHooksRedactBeforeCut testMethod=test_output_too_deep_to_walk_is_redacted_before_the_cut>
+
+    def test_output_too_deep_to_walk_is_redacted_before_the_cut(self):
+        # The token crosses the cut. The 20 characters before the cut match
+        # no pattern, so only the hook's pass before the cut can hide them.
+        marker = redaction_marker("github-token")
+        for failed, limit, field, suffix in (
+            (False, 1000, "result", SUFFIX),
+            (True, 500, "error", ""),
+        ):
+            with self.subTest(failed=failed):
+                text = "x" * (limit - 20 - len('{"t":"'))
+                with patch("agent_trace.hooks.redact_data", side_effect=_too_deep_to_walk):
+                    event, err = self.post({"t": text + GITHUB_TOKEN}, failed=failed)
+>               self.assertEqual(event.data[field], _as_json({"t": text + marker})[:limit] + suffix)
+E               AssertionError: "{'t': 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx[971 chars]ted)" != '{"t":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx[971 chars]ted)'
+E               Diff is 3050 characters long. Set self.maxDiff to None to see it.
+
+tests/test_hooks.py:1351: AssertionError
+_ TestHooksRedactBeforeCut.test_output_too_deep_to_walk_is_redacted_before_the_cut (failed=True) _
+
+self = <tests.test_hooks.TestHooksRedactBeforeCut testMethod=test_output_too_deep_to_walk_is_redacted_before_the_cut>
+
+    def test_output_too_deep_to_walk_is_redacted_before_the_cut(self):
+        # The token crosses the cut. The 20 characters before the cut match
+        # no pattern, so only the hook's pass before the cut can hide them.
+        marker = redaction_marker("github-token")
+        for failed, limit, field, suffix in (
+            (False, 1000, "result", SUFFIX),
+            (True, 500, "error", ""),
+        ):
+            with self.subTest(failed=failed):
+                text = "x" * (limit - 20 - len('{"t":"'))
+                with patch("agent_trace.hooks.redact_data", side_effect=_too_deep_to_walk):
+                    event, err = self.post({"t": text + GITHUB_TOKEN}, failed=failed)
+>               self.assertEqual(event.data[field], _as_json({"t": text + marker})[:limit] + suffix)
+E               AssertionError: "{'t': 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx[456 chars]b-to" != '{"t":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx[456 chars]-tok'
+E               Diff is 1520 characters long. Set self.maxDiff to None to see it.
+
+tests/test_hooks.py:1351: AssertionError
+_ TestHooksRedactBeforeCut.test_output_without_a_secret_stores_the_same_event (output="{'stdout': 'built 3 targ", failed=False) _
+
+self = <tests.test_hooks.TestHooksRedactBeforeCut testMethod=test_output_without_a_secret_stores_the_same_event>
+
+    def test_output_without_a_secret_stores_the_same_event(self):
+        for output, failed in (
+            ("ok", False),
+            ("plain build output line\n" * 250, False),
+            ({"stdout": "built 3 targets", "stderr": "", "exit_code": 0}, False),
+            (["README.md", "setup.py"], False),
+            ("compile error on line 4\n" * 40, True),
+            ("", True),
+        ):
+            with self.subTest(output=str(output)[:24], failed=failed):
+                event, err = self.post(output, failed=failed)
+                text = output if isinstance(output, str) else _as_json(output)
+                if failed:
+                    expected = {"tool_name": "Bash", "error": text[:500] if output else "tool call failed"}
+                else:
+                    expected = {"tool_name": "Bash", "result": text[:1000] + SUFFIX if len(text) > 1000 else text}
+>               self.assertEqual(event.data, expected)
+E               AssertionError: {'too[21 chars]ult': 'built 3 targets'} != {'too[21 chars]ult': '{"stdout":"built 3 targets","stderr":"","exit_code":0}'}
+E               - {'result': 'built 3 targets', 'tool_name': 'Bash'}
+E               + {'result': '{"stdout":"built 3 targets","stderr":"","exit_code":0}',
+E               +  'tool_name': 'Bash'}
+
+tests/test_hooks.py:1251: AssertionError
+______ TestHooksRedactBeforeCut.test_provider_keys_in_claude_hook_output _______
+
+self = <tests.test_hooks.TestHooksRedactBeforeCut testMethod=test_provider_keys_in_claude_hook_output>
+
+    def test_provider_keys_in_claude_hook_output(self):
+        stripe = "sk_" + "live_" + "A1b2" * 6
+        google = "AI" + "za" + "Sy" + "B-_c" * 8 + "Q"
+        output = {
+            "stdout": "STRIPE_SECRET_KEY=" + stripe + "\nGOOGLE_API_KEY=" + google + "\n",
+            "stderr": "",
+            "interrupted": False,
+            "isImage": False,
+        }
+        err = self.hook(["post-tool"], {
+            "session_id": self.session_id,
+            "hook_event_name": "PostToolUse",
+            "tool_name": "Bash",
+            "tool_input": {"command": "cat .env"},
+            "tool_response": output,
+        })
+        event = self.last_result(self.session_id)
+        stdout = (
+            "STRIPE_SECRET_KEY=" + redaction_marker("stripe-key")
+            + "\nGOOGLE_API_KEY=" + redaction_marker("google-api-key") + "\n"
+        )
+>       self.assertEqual(event.data["result"], _as_json({**output, "stdout": stdout}))
+E       AssertionError: 'STRIPE_SECRET_KEY=[REDACTED:stripe-key]\n[38 chars]y]\n' != '{"stdout":"STRIPE_SECRET_KEY=[REDACTED:st[101 chars]lse}'
+E       + {"stdout":"STRIPE_SECRET_KEY=[REDACTED:stripe-key]\nGOOGLE_API_KEY=[REDACTED:google-api-key]\n","stderr":"","interrupted":false,"isImage":false}
+E       - STRIPE_SECRET_KEY=[REDACTED:stripe-key]
+E       - GOOGLE_API_KEY=[REDACTED:google-api-key]
+E       -
+
+tests/test_hooks.py:1283: AssertionError
+_______ TestHooksObjectOutput.test_claude_bash_object_is_stored_as_json ________
+
+self = <tests.test_hooks.TestHooksObjectOutput testMethod=test_claude_bash_object_is_stored_as_json>
+
+    def test_claude_bash_object_is_stored_as_json(self):
+        event, err = self.record("post-tool", {
+            "hook_event_name": "PostToolUse",
+            "tool_name": "Bash",
+            "tool_input": {"command": "echo hi"},
+            "tool_response": self.BASH,
+        })
+        stored = event.data["result"]
+>       self.assertEqual(stored, '{"stdout":"hi","stderr":"","interrupted":false,"isImage":false}')
+E       AssertionError: 'hi' != '{"stdout":"hi","stderr":"","interrupted":false,"isImage":false}'
+E       - hi
+E       + {"stdout":"hi","stderr":"","interrupted":false,"isImage":false}
+
+tests/test_hooks.py:1400: AssertionError
+_______ TestHooksObjectOutput.test_claude_read_object_is_stored_as_json ________
+
+self = <tests.test_hooks.TestHooksObjectOutput testMethod=test_claude_read_object_is_stored_as_json>
+
+    def test_claude_read_object_is_stored_as_json(self):
+        response = {"type": "text", "file": {
+            "filePath": "/workspace/project/notes.txt",
+            "content": "line-1\nline-2 café\n",
+            "numLines": 3,
+            "startLine": 1,
+            "totalLines": 3,
+        }}
+        event, _ = self.record("post-tool", {
+            "hook_event_name": "PostToolUse",
+            "tool_name": "Read",
+            "tool_input": {"file_path": "/workspace/project/notes.txt"},
+            "tool_response": response,
+        })
+        stored = event.data["result"]
+>       self.assertEqual(stored, _as_json(response))
+E       AssertionError: 'line-1\nline-2 café\n' != '{"type":"text","file":{"filePath":"/works[99 chars]:3}}'
+E       + {"type":"text","file":{"filePath":"/workspace/project/notes.txt","content":"line-1\nline-2 café\n","numLines":3,"startLine":1,"totalLines":3}}
+E       - line-1
+E       - line-2 café
+E       -
+
+tests/test_hooks.py:1421: AssertionError
+__ TestHooksObjectOutput.test_codex_object_keeps_its_exit_code (exit_code=0) ___
+
+self = <tests.test_hooks.TestHooksObjectOutput testMethod=test_codex_object_keeps_its_exit_code>
+
+    def test_codex_object_keeps_its_exit_code(self):
+        for exit_code, output, event_type, field in (
+            (0, "3 passed", EventType.TOOL_RESULT, "result"),
+            (1, "1 failed", EventType.ERROR, "error"),
+        ):
+            with self.subTest(exit_code=exit_code):
+                response = {"exit_code": exit_code, "output": output}
+                event, _ = self.record("post-tool", {
+                    "tool_name": "Bash",
+                    "tool_use_id": f"call_{exit_code}",
+                    "tool_response": response,
+                }, provider="codex", sid=f"codexobject0000{exit_code}")
+                self.assertEqual(event.event_type, event_type)
+>               self.assertEqual(event.data[field], _as_json(response))
+E               AssertionError: '3 passed' != '{"exit_code":0,"output":"3 passed"}'
+E               - 3 passed
+E               + {"exit_code":0,"output":"3 passed"}
+
+tests/test_hooks.py:1439: AssertionError
+__ TestHooksObjectOutput.test_codex_object_keeps_its_exit_code (exit_code=1) ___
+
+self = <tests.test_hooks.TestHooksObjectOutput testMethod=test_codex_object_keeps_its_exit_code>
+
+    def test_codex_object_keeps_its_exit_code(self):
+        for exit_code, output, event_type, field in (
+            (0, "3 passed", EventType.TOOL_RESULT, "result"),
+            (1, "1 failed", EventType.ERROR, "error"),
+        ):
+            with self.subTest(exit_code=exit_code):
+                response = {"exit_code": exit_code, "output": output}
+                event, _ = self.record("post-tool", {
+                    "tool_name": "Bash",
+                    "tool_use_id": f"call_{exit_code}",
+                    "tool_response": response,
+                }, provider="codex", sid=f"codexobject0000{exit_code}")
+                self.assertEqual(event.event_type, event_type)
+>               self.assertEqual(event.data[field], _as_json(response))
+E               AssertionError: '1 failed' != '{"exit_code":1,"output":"1 failed"}'
+E               - 1 failed
+E               + {"exit_code":1,"output":"1 failed"}
+
+tests/test_hooks.py:1439: AssertionError
+_____ TestHooksObjectOutput.test_long_object_is_cut_after_1000_characters ______
+
+self = <tests.test_hooks.TestHooksObjectOutput testMethod=test_long_object_is_cut_after_1000_characters>
+
+    def test_long_object_is_cut_after_1000_characters(self):
+        response = {**self.BASH, "stdout": "build line\n" * 150}
+        event, _ = self.record("post-tool", {"tool_name": "Bash", "tool_response": response})
+        stored = event.data["result"]
+>       self.assertEqual(stored, _as_json(response)[:1000] + SUFFIX)
+E       AssertionError: 'build line\nbuild line\nbuild line\nbuild[1060 chars]ted)' != '{"stdout":"build line\\nbuild line\\nbuil[1052 chars]ted)'
+E       Diff is 2217 characters long. Set self.maxDiff to None to see it.
+
+tests/test_hooks.py:1447: AssertionError
+________ TestHooksObjectOutput.test_non_json_values_are_stored_as_text _________
+
+self = <tests.test_hooks.TestHooksObjectOutput testMethod=test_non_json_values_are_stored_as_text>
+
+    def test_non_json_values_are_stored_as_text(self):
+        when = datetime(2026, 1, 2, tzinfo=timezone.utc)
+>       self.assertEqual(_cut_tool_output({"at": when, "n": None}, False), '{"at":"2026-01-02 00:00:00+00:00","n":null}')
+E       AssertionError: "{'at': datetime.datetime(2026, 1, 2, 0, [40 chars]one}" != '{"at":"2026-01-02 00:00:00+00:00","n":null}'
+E       - {'at': datetime.datetime(2026, 1, 2, 0, 0, tzinfo=datetime.timezone.utc), 'n': None}
+E       + {"at":"2026-01-02 00:00:00+00:00","n":null}
+
+tests/test_hooks.py:1481: AssertionError
+_________ TestHooksObjectOutput.test_object_is_redacted_before_the_cut _________
+
+self = <tests.test_hooks.TestHooksObjectOutput testMethod=test_object_is_redacted_before_the_cut>
+
+    def test_object_is_redacted_before_the_cut(self):
+        # The token crosses the cut at 1000 characters, so a pass after the cut
+        # would see only its first characters.
+        marker = redaction_marker("github-token")
+        stdout = "x" * (990 - len('{"stdout":"'))
+        response = {"stdout": stdout + GITHUB_TOKEN + "\ndone\n", "stderr": ""}
+        event, err = self.record("post-tool", {"tool_name": "Bash", "tool_response": response})
+        expected = _as_json({"stdout": stdout + marker + "\ndone\n", "stderr": ""})
+>       self.assertEqual(event.data["result"], expected[:1000] + SUFFIX)
+E       AssertionError: 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx[970 chars]ted)' != '{"stdout":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx[970 chars]ted)'
+E       Diff is 3054 characters long. Set self.maxDiff to None to see it.
+
+tests/test_hooks.py:1459: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_hooks.py::TestHooksRedactBeforeCut::test_first_lines_of_a_key
+FAILED tests/test_hooks.py::TestHooksRedactBeforeCut::test_key_in_bash_stdout
+FAILED tests/test_hooks.py::TestHooksRedactBeforeCut::test_key_in_json_text
+FAILED tests/test_hooks.py::TestHooksRedactBeforeCut::test_key_in_read_file_content
+FAILED tests/test_hooks.py::TestHooksRedactBeforeCut::test_output_too_deep_to_walk_is_redacted_as_text
+SUBFAILED(failed=False) tests/test_hooks.py::TestHooksRedactBeforeCut::test_output_too_deep_to_walk_is_redacted_before_the_cut
+SUBFAILED(failed=True) tests/test_hooks.py::TestHooksRedactBeforeCut::test_output_too_deep_to_walk_is_redacted_before_the_cut
+SUBFAILED(output="{'stdout': 'built 3 targ", failed=False) tests/test_hooks.py::TestHooksRedactBeforeCut::test_output_without_a_secret_stores_the_same_event
+FAILED tests/test_hooks.py::TestHooksRedactBeforeCut::test_provider_keys_in_claude_hook_output
+FAILED tests/test_hooks.py::TestHooksObjectOutput::test_claude_bash_object_is_stored_as_json
+FAILED tests/test_hooks.py::TestHooksObjectOutput::test_claude_read_object_is_stored_as_json
+SUBFAILED(exit_code=0) tests/test_hooks.py::TestHooksObjectOutput::test_codex_object_keeps_its_exit_code
+SUBFAILED(exit_code=1) tests/test_hooks.py::TestHooksObjectOutput::test_codex_object_keeps_its_exit_code
+FAILED tests/test_hooks.py::TestHooksObjectOutput::test_long_object_is_cut_after_1000_characters
+FAILED tests/test_hooks.py::TestHooksObjectOutput::test_non_json_values_are_stored_as_text
+FAILED tests/test_hooks.py::TestHooksObjectOutput::test_object_is_redacted_before_the_cut
+16 failed, 85 passed, 82 subtests passed in 10.72s

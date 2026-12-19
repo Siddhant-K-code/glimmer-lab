@@ -1,0 +1,656 @@
+diff --git a/docs/commands.md b/docs/commands.md
+index df38cdc..bce710d 100644
+--- a/docs/commands.md
++++ b/docs/commands.md
+@@ -241,6 +241,19 @@ on the response's last line, so token totals, request counts and
+ count the usage once per line; delete the session's directory and import the
+ log again to correct their totals.
+ 
++Each imported `assistant_response` also keeps the transcript's `message.id`
++as `response_id` and its `stop_reason` when recorded. That is the only
++source of exact token usage for Claude Code: hooks see no model calls.
++[`cost`](#cost) prices the recorded usage instead of estimating it from
++event sizes, and `export --format otlp` and `export --format otlp-genai`
++turn each usage-bearing response into a `chat {model}` CLIENT span beside
++its root-span event, with `gen_ai.request.model`, `gen_ai.response.model`,
++`gen_ai.response.id`, `gen_ai.usage.*` and `gen_ai.response.finish_reasons`.
++The span starts at the response's timestamp, marked
++`agent.strace.span.start_time_source` `response_time`, because the
++transcript records no request time. Responses with no recorded usage, as
++hook-written ones have, stay root-span events only.
++
+ ---
+ 
+ ## Replay and inspection
+@@ -584,8 +597,11 @@ Token and dollar cost by phase. Flags wasted spend on failed phases.
+ Tokens are estimated from the size of each event. A session that records each
+ model request as an `llm_response` with no `llm_request` and its own token
+ counts, as OpenAI Codex does, is priced from those recorded counts instead,
+-and no event is also estimated from size. `tree`, `timeline`, `replay`,
+-`watch` and the EU AI Act compliance export count tokens the same way. See
++and no event is also estimated from size. A session imported from a Claude
++Code transcript likewise records each model response as an
++`assistant_response` with its `usage`, and is priced from those counts
++instead, once per message id. `tree`, `timeline`, `replay`, `watch` and the
++EU AI Act compliance export count tokens the same way. See
+ [Responses recorded without a request](production.md#responses-recorded-without-a-request).
+ 
+ `--breakdown provider` aggregates all stored sessions in the selected window by
+diff --git a/docs/production.md b/docs/production.md
+index fc3f659..addaf96 100644
+--- a/docs/production.md
++++ b/docs/production.md
+@@ -322,9 +322,11 @@ input.
+   computes it from its model prices.
+ - Langfuse's OTLP endpoint reads the same `gen_ai.usage.*` attributes and
+   subtracts the cache reads and writes from the input itself.
+-- Usage that a Claude Code import records on `assistant_response` events is
+-  not exported, because those events do not become model request spans or
+-  generations. `cost` still counts it.
++- Usage that a Claude Code import records on `assistant_response` events
++  becomes a `chat {model}` CLIENT span in both `otlp` and `otlp-genai`,
++  beside the root-span event. Langfuse has no such span for these events,
++  so Langfuse does not export their usage. `cost` prices the recorded
++  usage instead of estimating it from event sizes.
+ 
+ ---
+ 
+@@ -682,7 +684,7 @@ metrics are still exported.
+ | error | span with error status + exception event |
+ | failed or cancelled model request | error status and `error.type`; see [Failed and cancelled model requests](#failed-and-cancelled-model-requests) |
+ | user_prompt | event on root span, and in `gen_ai.input.messages` (`otlp-genai`) |
+-| assistant_response | event on root span, and in `gen_ai.input.messages` or `gen_ai.output.messages` (`otlp-genai`) |
++| assistant_response | event on root span, and in `gen_ai.input.messages` or `gen_ai.output.messages` (`otlp-genai`); with recorded usage (an imported transcript), also a `chat {model}` CLIENT span beside the event, with its recorded model, usage and stop reason, starting at the response time marked `agent.strace.span.start_time_source` `response_time` |
+ | session_id | trace ID |
+ | event_id | span ID |
+ | parent_id | parent span ID |
+@@ -860,6 +862,19 @@ A response that pairs with no request is treated as the whole model request:
+   its tokens, under the model `(not recorded)` (empty in CSV) and the provider
+   `Unknown`, with no estimated price.
+ 
++Imported Claude Code transcripts use the same recorded-usage rule for
++`assistant_response` events, which carry a `usage` object, the recorded
++model, the transcript `message.id` as `response_id` and the `stop_reason`.
++`--format otlp` and `--format otlp-genai` turn each such response into a
++`chat {model}` CLIENT span beside its root event, with
++`gen_ai.request.model` and `gen_ai.response.model`, `gen_ai.response.id`,
++`gen_ai.usage.*` (cache reads and writes included) and
++`gen_ai.response.finish_reasons` from the stop reason. The span starts at
++the response's timestamp, marked `agent.strace.span.start_time_source`
++`response_time`: the transcript records one timestamp per line, so the
++start is not a measured model-call duration. One span is emitted per
++response id, so a message split over several lines counts once.
++
+ Cost estimates price each response's `cached_input_tokens` at the model's
+ cached input rate and its `cache_write_input_tokens` at the cache write rate,
+ and the rest of `input_tokens` at the input rate. A model without a published
+diff --git a/src/agent_trace/cost.py b/src/agent_trace/cost.py
+index 6d595c0..57aa997 100644
+--- a/src/agent_trace/cost.py
++++ b/src/agent_trace/cost.py
+@@ -443,28 +443,52 @@ def _recorded_usage(data: Any) -> tuple[int, int] | None:
+     return usage.input_tokens, usage.output_tokens
+ 
+ 
++def _response_id(data: Any) -> str:
++    """Return the model response an event names, or ``""``.
++
++    ``jsonl_import`` stores a transcript's ``message.id`` as
++    ``response_id``; other recorders use ``message_id`` or ``id``. A value
++    that is not a non-empty string names no response.
++    """
++    if not isinstance(data, Mapping):
++        return ""
++    for key in ("response_id", "message_id", "id"):
++        value = data.get(key)
++        if isinstance(value, str) and value:
++            return value
++    return ""
++
++
+ class TokenCounter:
+     """Count (input, output) tokens per event of one session, in trace order.
+ 
+     Each event is estimated from its JSON size by default. Some providers
+     record each model request only as an ``llm_response`` with no
+     ``llm_request`` (Codex ``PostModelRequest``), and that response carries
+-    the request's exact usage. Once such a response with token counts is
+-    seen, the counter switches to recorded usage: every ``llm_response``
+-    counts its own recorded tokens, or none when it recorded none (a failed
+-    or cancelled request), and every other event counts nothing, because its
+-    content is already part of some request's input.
++    the request's exact usage. Claude Code transcripts imported by
++    ``jsonl_import`` record each model response as an
++    ``assistant_response`` with its ``usage`` instead: hooks see no model
++    calls for Claude Code, so the import is the only source of exact usage.
++    Once a response with token counts that pairs with no ``llm_request`` is
++    seen, either kind, the counter switches to recorded usage: every
++    ``llm_response`` and ``assistant_response`` counts its own recorded
++    tokens, or none when it recorded none, and every other event counts
++    nothing, because its content is already part of some response's input.
++    An ``assistant_response`` that names the same response id as one already
++    counted counts nothing, so one API message split over several lines
++    with repeated usage counts once, as ``jsonl_import`` stores it.
+     """
+ 
+     def __init__(self, recorded_usage: bool = False) -> None:
+         self.recorded_usage = recorded_usage
+         self._requests: Pairer[bool] = llm_pairer()
++        self._counted_responses: set[str] = set()
+ 
+     def observe(self, event: TraceEvent) -> None:
+         """Update the request pairing and switch to recorded usage if due."""
+         if event.event_type == EventType.LLM_REQUEST:
+             self._requests.add(event, True)
+-        elif event.event_type == EventType.LLM_RESPONSE:
++        elif event.event_type in (EventType.LLM_RESPONSE, EventType.ASSISTANT_RESPONSE):
+             paired = self._requests.match(event) is not None
+             if not paired and _recorded_usage(event.data) is not None:
+                 self.recorded_usage = True
+@@ -479,8 +503,18 @@ class TokenCounter:
+             self.observe(event)
+         if not self.recorded_usage:
+             return TokenUsage(*_event_tokens(event))
+-        if event.event_type != EventType.LLM_RESPONSE:
++        if event.event_type not in (EventType.LLM_RESPONSE, EventType.ASSISTANT_RESPONSE):
+             return TokenUsage()
++        if event.event_type == EventType.ASSISTANT_RESPONSE:
++            recorded = _recorded_token_usage(event.data)
++            if recorded is None:
++                return TokenUsage()
++            response_id = _response_id(event.data)
++            if response_id:
++                if response_id in self._counted_responses:
++                    return TokenUsage()
++                self._counted_responses.add(response_id)
++            return recorded
+         return _recorded_token_usage(event.data) or TokenUsage()
+ 
+     def count(self, event: TraceEvent) -> tuple[int, int]:
+@@ -503,7 +537,11 @@ def cost_inputs_captured(events: list[TraceEvent]) -> bool:
+ 
+ 
+ def session_records_usage(events: list[TraceEvent]) -> bool:
+-    """True when *events* hold an unpaired ``llm_response`` with token counts."""
++    """True when *events* hold an unpaired response with token counts.
++
++    The response is an ``llm_response`` (Codex ``PostModelRequest``) or an
++    ``assistant_response`` carrying the usage of an imported transcript.
++    """
+     counter = TokenCounter()
+     for event in events:
+         counter.observe(event)
+@@ -1047,6 +1085,7 @@ def _session_model_token_usage(events: list[TraceEvent]) -> dict[str, TokenUsage
+     """
+     samples: list[_UsageSample] = []
+     requests: Pairer[int] = llm_pairer()
++    counted_responses: set[str] = set()
+ 
+     for event in events:
+         if event.event_type not in MODEL_USAGE_EVENT_TYPES:
+@@ -1067,6 +1106,16 @@ def _session_model_token_usage(events: list[TraceEvent]) -> dict[str, TokenUsage
+ 
+         index = requests.match(event)
+         if index is None or index == _NO_SAMPLE:
++            # One API message split over several lines shares a response id
++            # and repeats its usage; count the first usage-bearing such
++            # response only. A text-only line of the same message carries
++            # no usage and does not take the count from the usage line.
++            if event.event_type == EventType.ASSISTANT_RESPONSE and (has_inp or has_out):
++                response_id = _response_id(event.data)
++                if response_id:
++                    if response_id in counted_responses:
++                        continue
++                    counted_responses.add(response_id)
+             unrequested_usage = (
+                 index is None
+                 and event.event_type == EventType.LLM_RESPONSE
+diff --git a/src/agent_trace/jsonl_import.py b/src/agent_trace/jsonl_import.py
+index fc8f56a..d9a569c 100755
+--- a/src/agent_trace/jsonl_import.py
++++ b/src/agent_trace/jsonl_import.py
+@@ -655,6 +655,16 @@ def _import_jsonl(
+                     response_data["text"] = response_text[:2000]
+                 if isinstance(usage, dict) and usage:
+                     response_data["usage"] = dict(usage)
++                # The transcript's message id and stop reason belong to the
++                # response, not to the line: cost and the OTLP exporters read
++                # them from the event that carries the usage, and a message
++                # split over several lines shares both. A value of the wrong
++                # type reads as absent, as with every other imported field.
++                if isinstance(message_id, str) and message_id:
++                    response_data["response_id"] = message_id
++                stop_reason = msg.get("stop_reason")
++                if isinstance(stop_reason, str) and stop_reason:
++                    response_data["stop_reason"] = stop_reason
+                 # A post-compaction summary belongs with the response's usage.
+                 summary = (
+                     "" if usage_deferred else pending_context.pop(context_stream, "")
+diff --git a/src/agent_trace/otlp.py b/src/agent_trace/otlp.py
+index 7473699..d3fc918 100644
+--- a/src/agent_trace/otlp.py
++++ b/src/agent_trace/otlp.py
+@@ -126,6 +126,8 @@ _SEMCONV_TOOL_CALL_RESULT = "gen_ai.tool.call.result"
+ _SEMCONV_INPUT_MESSAGES = "gen_ai.input.messages"
+ _SEMCONV_OUTPUT_MESSAGES = "gen_ai.output.messages"
+ _SEMCONV_FINISH_REASON = "gen_ai.response.finish_reasons"
++_SEMCONV_RESPONSE_MODEL = "gen_ai.response.model"
++_SEMCONV_RESPONSE_ID = "gen_ai.response.id"
+ _SEMCONV_CONVERSATION_ID = "gen_ai.conversation.id"
+ _SEMCONV_ERROR_TYPE = "error.type"
+ 
+@@ -478,6 +480,33 @@ def _tool_span_name(tool_name: object) -> str:
+     return f"{_OP_EXECUTE_TOOL} {tool_name}"
+ 
+ 
++def _response_id(data: Any) -> str:
++    """Return the model response an event names, or ``""``.
++
++    ``jsonl_import`` stores a transcript's ``message.id`` as ``response_id``;
++    other recorders use ``message_id`` or ``id``. A value that is not a
++    non-empty string names no response.
++    """
++    if not isinstance(data, Mapping):
++        return ""
++    for key in ("response_id", "message_id", "id"):
++        value = data.get(key)
++        if isinstance(value, str) and value:
++            return value
++    return ""
++
++
++def _assistant_response_has_usage(event: TraceEvent) -> bool:
++    """True when an ``assistant_response`` records token counts.
++
++    Hook-written responses carry no usage, so they keep today's root-event
++    only export. Only a response with a recorded input or output count
++    becomes a model-call span.
++    """
++    _usage, has_input, has_output = usage_detail(event.data)
++    return bool(has_input or has_output)
++
++
+ def _float_value(data: Mapping[str, Any], keys: tuple[str, ...]) -> float | None:
+     for key in keys:
+         if key not in data or isinstance(data[key], bool):
+@@ -954,6 +983,11 @@ def session_to_otlp(
+ 
+     Returns the full ExportTraceServiceRequest body ready to POST.
+ 
++    An ``assistant_response`` that records token usage (an imported
++    transcript) also becomes a ``chat {model}`` CLIENT child span beside
++    its root-span event; a response with no recorded usage stays an event
++    only, as before.
++
+     Args:
+         parent_span_id: When set, the root span is linked as a child of this
+             span (used for subagent hierarchy).
+@@ -1016,6 +1050,9 @@ def session_to_otlp(
+     # requests with their responses (see pairing.py)
+     calls: Pairer[TraceEvent] = tool_pairer()
+     requests: Pairer[TraceEvent] = llm_pairer()
++    # Response ids whose model-call span was already emitted, so a message
++    # split over several lines with repeated usage gets one span.
++    counted_responses: set[str] = set()
+ 
+     for event in events:
+         if event.event_type == EventType.USER_PROMPT:
+@@ -1034,6 +1071,18 @@ def session_to_otlp(
+                 event.timestamp,
+                 {"text": text},
+             ))
++            if _assistant_response_has_usage(event):
++                response_id = _response_id(event.data)
++                if response_id and response_id in counted_responses:
++                    continue
++                if response_id:
++                    counted_responses.add(response_id)
++                req_event = requests.match(event)
++                child_spans.append(retry_links.add(_genai_llm_span(
++                    meta, trace_id, root_span_id, req_event, event,
++                    span_id_of(req_event if req_event else event),
++                    unrecorded_start=req_event is None,
++                ), req_event, event))
+ 
+         elif event.event_type == EventType.DECISION:
+             root_events.append(_make_event(
+@@ -1345,13 +1394,23 @@ def _genai_llm_span(
+     req_event: TraceEvent | None,
+     event: TraceEvent,
+     span_id: str,
++    *,
++    unrecorded_start: bool = False,
+ ) -> dict:
+     """Build the ``chat`` model request span for one model request.
+ 
+-    ``event`` ends the request: an ``llm_response``, or an ``error`` linked
+-    to ``req_event``. A failed or cancelled request (see :func:`llm_failure`)
+-    gets ERROR status and ``error.type``; a completed one keeps OK status.
+-    ``span_id`` is the span ID of ``req_event``, or of ``event`` without one.
++    ``event`` ends the request: an ``llm_response``, an ``error`` linked to
++    ``req_event``, or an ``assistant_response`` carrying recorded usage (an
++    imported transcript, which records no ``llm_request``). A failed or
++    cancelled request (see :func:`llm_failure`) gets ERROR status and
++    ``error.type``; a completed one keeps OK status. ``span_id`` is the span
++    ID of ``req_event``, or of ``event`` without one.
++
++    With ``unrecorded_start`` the transcript recorded only the response's
++    timestamp, so the span starts at that response time, marked with
++    ``agent.strace.span.start_time_source`` set to ``response_time``. The
++    span does not claim a measured model-call duration; as with unmatched
++    requests it is exported 1ms long.
+     """
+     span_start = req_event.timestamp if req_event else event.timestamp
+     span_end = event.timestamp
+@@ -1380,6 +1439,19 @@ def _genai_llm_span(
+     if model:
+         llm_attrs[_SEMCONV_MODEL] = model
+         llm_attrs[_OI_LLM_MODEL] = model
++    # An imported assistant_response is the only event of its model
++    # request, so its model and id are both the request's and the
++    # response's. llm_response spans keep gen_ai.request.model only,
++    # as before; response id and model for them are a separate change.
++    if event.event_type == EventType.ASSISTANT_RESPONSE:
++        response_model = event_model(event.data)
++        if response_model:
++            llm_attrs[_SEMCONV_RESPONSE_MODEL] = response_model
++        response_id = _response_id(event.data)
++        if response_id:
++            llm_attrs[_SEMCONV_RESPONSE_ID] = response_id
++    if unrecorded_start:
++        llm_attrs["agent.strace.span.start_time_source"] = "response_time"
+     if req_event:
+         max_tok = req_event.data.get("max_tokens")
+         if max_tok:
+@@ -1465,6 +1537,13 @@ def session_to_otlp_genai(
+       (not just events on the root span). A failed or cancelled model
+       request, or an error linked to an llm_request, gets ERROR status and
+       error.type
++    - An ``assistant_response`` that records token usage, as an imported
++      transcript does, also becomes a ``chat {model}`` CLIENT child span
++      with its recorded model, usage and stop reason, beside its root-span
++      event. Its start is the response's own timestamp, marked
++      ``agent.strace.span.start_time_source`` ``response_time``, because
++      the transcript records no request time. A response with no recorded
++      usage stays an event only.
+     - Tool calls become ``execute_tool {tool}`` INTERNAL spans with
+       gen_ai.tool.name and gen_ai.tool.call.id; a failed one gets error.type
+     - The root is an ``invoke_agent`` INTERNAL span with gen_ai.agent.name
+@@ -1542,6 +1621,9 @@ def session_to_otlp_genai(
+     # Pair LLM requests and tool calls with their responses (see pairing.py)
+     requests: Pairer[TraceEvent] = llm_pairer()
+     calls: Pairer[TraceEvent] = tool_pairer()
++    # Response ids whose model-call span was already emitted, so a message
++    # split over several lines with repeated usage gets one span.
++    counted_responses: set[str] = set()
+ 
+     for event in events:
+         if event.event_type == EventType.USER_PROMPT:
+@@ -1568,6 +1650,18 @@ def session_to_otlp_genai(
+                 event.timestamp,
+                 event_attrs,
+             ))
++            if _assistant_response_has_usage(event):
++                response_id = _response_id(event.data)
++                if response_id and response_id in counted_responses:
++                    continue
++                if response_id:
++                    counted_responses.add(response_id)
++                req_event = requests.match(event)
++                child_spans.append(retry_links.add(_genai_llm_span(
++                    meta, trace_id, root_span_id, req_event, event,
++                    span_id_of(req_event if req_event else event),
++                    unrecorded_start=req_event is None,
++                ), req_event, event))
+ 
+         elif event.event_type == EventType.LLM_REQUEST:
+             requests.add(event)
+diff --git a/tests/test_cost.py b/tests/test_cost.py
+index 5b29471..7adab7e 100644
+--- a/tests/test_cost.py
++++ b/tests/test_cost.py
+@@ -359,6 +359,54 @@ class TestRecordedUsage(unittest.TestCase):
+         self.assertEqual(counts[0], _event_tokens(events[0]))
+         self.assertEqual(counts[1:], session_event_tokens(events)[1:])
+ 
++    def test_imported_assistant_response_uses_recorded_usage(self):
++        # Claude Code transcripts record each model response as an
++        # assistant_response with usage and no llm_request. Anthropic
++        # input_tokens excludes cache tokens, so the whole input is
++        # 20 + 10 cache read + 5 cache write.
++        events = [
++            _make_event(EventType.USER_PROMPT, 0.0, prompt="Say hello."),
++            _make_event(EventType.ASSISTANT_RESPONSE, 1.0,
++                        model="claude-sonnet-4-5", text="Hello.",
++                        response_id="msg_1", stop_reason="end_turn",
++                        usage={"input_tokens": 20, "output_tokens": 6,
++                               "cache_read_input_tokens": 10,
++                               "cache_creation_input_tokens": 5}),
++            _make_event(EventType.TOOL_CALL, 2.0, tool_name="Bash",
++                        arguments={"command": "ls"}),
++            _make_event(EventType.TOOL_RESULT, 3.0, result="ok"),
++        ]
++        self.assertTrue(session_records_usage(events))
++        self.assertEqual(session_event_tokens(events),
++                         [(0, 0), (35, 6), (0, 0), (0, 0)])
++        self.assertEqual(session_event_usage(events)[1],
++                         TokenUsage(35, 6, cache_read_tokens=10,
++                                    cache_write_tokens=5))
++
++    def test_imported_assistant_response_without_usage_keeps_estimates(self):
++        events = [
++            _make_event(EventType.USER_PROMPT, 0.0, prompt="hi"),
++            _make_event(EventType.ASSISTANT_RESPONSE, 1.0,
++                        model="claude-sonnet-4-5", text="Hello."),
++        ]
++        self.assertFalse(session_records_usage(events))
++        self.assertEqual(session_event_tokens(events),
++                         [_event_tokens(e) for e in events])
++
++    def test_split_message_with_repeated_usage_counts_once(self):
++        usage = {"input_tokens": 25, "output_tokens": 6,
++                 "cache_read_input_tokens": 0, "cache_creation_input_tokens": 0}
++        events = [
++            _make_event(EventType.USER_PROMPT, 0.0, prompt="Say hello."),
++            _make_event(EventType.ASSISTANT_RESPONSE, 1.0,
++                        model="claude-sonnet-4-5", text="Hello.",
++                        response_id="msg_1", usage=dict(usage)),
++            _make_event(EventType.ASSISTANT_RESPONSE, 2.0,
++                        model="claude-sonnet-4-5", text="Hello.",
++                        response_id="msg_1", usage=dict(usage)),
++        ]
++        self.assertEqual(session_event_tokens(events), [(0, 0), (25, 6), (0, 0)])
++
+     def test_estimate_cost_prices_recorded_usage_once(self):
+         store, tmp = _make_store(_codex_events())
+         self.addCleanup(tmp.cleanup)
+diff --git a/tests/test_jsonl_import.py b/tests/test_jsonl_import.py
+index 273dcdf..62e2f5a 100644
+--- a/tests/test_jsonl_import.py
++++ b/tests/test_jsonl_import.py
+@@ -184,6 +184,53 @@ class TestJSONLImport(unittest.TestCase):
+             record.cost_usd, (10 * 3 + 5000 * 0.30 + 1000 * 3.75 + 200 * 15) / 1e6, places=12,
+         )
+ 
++    def test_import_stores_response_id_and_stop_reason(self):
++        path = self._write_jsonl([
++            {
++                "type": "user", "sessionId": "resp1",
++                "timestamp": "2026-11-20T10:00:00.000Z",
++                "message": {"role": "user", "content": "Say hello."},
++                "uuid": "u1",
++            },
++            {
++                "type": "assistant", "sessionId": "resp1",
++                "timestamp": "2026-11-20T10:00:02.000Z",
++                "requestId": "req_1",
++                "message": {
++                    "id": "msg_1", "role": "assistant", "model": "claude-sonnet-4-5",
++                    "stop_reason": "end_turn",
++                    "usage": {"input_tokens": 25, "output_tokens": 6,
++                              "cache_read_input_tokens": 0,
++                              "cache_creation_input_tokens": 0},
++                    "content": [{"type": "text", "text": "Hello."}],
++                },
++                "uuid": "a1", "parentUuid": "u1",
++            },
++        ])
++
++        session_id = import_jsonl(path, store=self.store)
++        response = next(
++            event for event in self.store.load_events(session_id)
++            if event.event_type == EventType.ASSISTANT_RESPONSE
++        )
++        self.assertEqual(response.data["response_id"], "msg_1")
++        self.assertEqual(response.data["stop_reason"], "end_turn")
++
++        from agent_trace.cost import session_event_tokens
++        from agent_trace.otlp import session_to_otlp_genai
++
++        self.assertEqual(
++            session_event_tokens(self.store.load_events(session_id)),
++            [(0, 0), (0, 0), (25, 6), (0, 0)],
++        )
++        spans = session_to_otlp_genai(
++            self.store.load_meta(session_id), self.store.load_events(session_id)
++        )["resourceSpans"][0]["scopeSpans"][0]["spans"]
++        chat = next(span for span in spans if span["name"] == "chat claude-sonnet-4-5")
++        attrs = {a["key"]: a["value"] for a in chat["attributes"]}
++        self.assertEqual(attrs["gen_ai.response.id"], {"stringValue": "msg_1"})
++        self.assertEqual(attrs["gen_ai.usage.input_tokens"], {"intValue": "25"})
++
+     def test_import_tool_calls(self):
+         path = self._write_jsonl([
+             {
+@@ -831,14 +878,15 @@ class TestMalformedLog(unittest.TestCase):
+     def test_field_of_the_wrong_type_reads_as_absent(self):
+         cases = [(1, "message.usage", [v for v in VALUES if not isinstance(v, dict)])]
+         cases += [(line, field, VALUES) for line, field in (
+-            (1, "message.content.1.caller"), (1, "message.id"), (0, "message"), (1, "message"),
++            (1, "message.content.1.caller"), (0, "message"), (1, "message"),
+             (3, "toolUseResult"), (4, "subtype"), (5, "subtype"), (5, "content"), (0, "type"),
+         )]
+         cases += [(line, field, NOT_STRINGS) for line, field in (
+             (1, "message.content.0.text"), (0, "message.content"), (1, "message.content"),
+             (2, "message.content.0.content"), (2, "message.content.0.content.0.text"),
+             (3, "toolUseResult.stdout"), (3, "toolUseResult.stderr"), (0, "cwd"), (0, "uuid"),
+-            (0, "parentUuid"), (6, "agentId"),
++            (0, "parentUuid"), (6, "agentId"), (1, "message.id"),
++            (1, "message.stop_reason"),
+         )]
+         cases.append((4, "durationMs", ("x", "7", -5, NAN, INF, True, None, [1], {"a": 1}, 10**400)))
+         cases += [(line, field, NOT_TRUE) for line, field in (
+diff --git a/tests/test_otlp.py b/tests/test_otlp.py
+index 48ee7e1..38bd2f2 100644
+--- a/tests/test_otlp.py
++++ b/tests/test_otlp.py
+@@ -269,6 +269,30 @@ class TestSessionToOTLP(unittest.TestCase):
+         resp_events = [e for e in root.get("events", []) if e["name"] == "assistant_response"]
+         self.assertEqual(len(resp_events), 1)
+ 
++    def test_imported_assistant_response_also_becomes_chat_span(self):
++        # Classic OTLP gains the same model-call span as otlp-genai, beside
++        # the root event, when the response records usage.
++        meta = SessionMeta(agent_name="claude-code", started_at=1000.0, ended_at=1100.0)
++        ev = TraceEvent(
++            event_type=EventType.ASSISTANT_RESPONSE, timestamp=1002.0,
++            data={"model": "claude-sonnet-4-5", "text": "Hello.",
++                  "response_id": "msg_1", "stop_reason": "end_turn",
++                  "usage": {"input_tokens": 25, "output_tokens": 6}},
++        )
++        spans = session_to_otlp(meta, [ev])["resourceSpans"][0]["scopeSpans"][0]["spans"]
++        root, chat = spans
++        self.assertEqual([e["name"] for e in root.get("events", [])],
++                         ["assistant_response"])
++        self.assertEqual((chat["name"], chat["kind"]), ("chat claude-sonnet-4-5", 3))
++        attrs = {a["key"]: a["value"] for a in chat["attributes"]}
++        self.assertEqual(attrs["gen_ai.request.model"], {"stringValue": "claude-sonnet-4-5"})
++        self.assertEqual(attrs["gen_ai.response.model"], {"stringValue": "claude-sonnet-4-5"})
++        self.assertEqual(attrs["gen_ai.response.id"], {"stringValue": "msg_1"})
++        self.assertEqual(attrs["gen_ai.usage.input_tokens"], {"intValue": "25"})
++        self.assertEqual(attrs["gen_ai.usage.output_tokens"], {"intValue": "6"})
++        self.assertEqual(attrs["gen_ai.response.finish_reasons"],
++                         {"arrayValue": {"values": [{"stringValue": "end_turn"}]}})
++
+     def test_trace_id_consistent(self):
+         meta, events = self._make_session()
+         payload = session_to_otlp(meta, events)
+diff --git a/tests/test_otlp_genai.py b/tests/test_otlp_genai.py
+index 6f53e1c..2a94667 100644
+--- a/tests/test_otlp_genai.py
++++ b/tests/test_otlp_genai.py
+@@ -701,6 +701,74 @@ class TestGenAIMessageEvents(unittest.TestCase):
+         event_names = [e["name"] for e in root.get("events", [])]
+         self.assertIn("gen_ai.assistant.message", event_names)
+ 
++    def test_imported_assistant_response_becomes_chat_span(self):
++        # An imported transcript records the model response as an
++        # assistant_response with usage, model and stop reason, and no
++        # llm_request. It gets a chat span beside its root event.
++        meta = _make_meta()
++        meta.started_at = 1000.0
++        meta.ended_at = 1100.0
++        ev = TraceEvent(
++            event_type=EventType.ASSISTANT_RESPONSE, timestamp=1002.0,
++            data={"model": "claude-sonnet-4-5", "text": "Hello.",
++                  "response_id": "msg_1", "stop_reason": "end_turn",
++                  "usage": {"input_tokens": 20, "output_tokens": 6,
++                            "cache_read_input_tokens": 10,
++                            "cache_creation_input_tokens": 5}},
++        )
++        spans = _get_spans(session_to_otlp_genai(meta, [ev]))
++        root, chat = spans
++        self.assertIn("gen_ai.assistant.message",
++                      [e["name"] for e in root.get("events", [])])
++        self.assertEqual((chat["name"], chat["kind"]), ("chat claude-sonnet-4-5", 3))
++        self.assertEqual(chat["parentSpanId"], root["spanId"])
++        self.assertEqual(_get_attr(chat, "gen_ai.request.model"), "claude-sonnet-4-5")
++        self.assertEqual(_get_attr(chat, "gen_ai.response.model"), "claude-sonnet-4-5")
++        self.assertEqual(_get_attr(chat, "gen_ai.response.id"), "msg_1")
++        self.assertEqual(_get_attr(chat, "gen_ai.usage.input_tokens"), "35")
++        self.assertEqual(_get_attr(chat, "gen_ai.usage.output_tokens"), "6")
++        self.assertEqual(_get_attr(chat, "gen_ai.usage.cache_read.input_tokens"), "10")
++        self.assertEqual(_get_attr(chat, "gen_ai.usage.cache_write.input_tokens"), "5")
++        self.assertEqual(_get_attr(chat, "gen_ai.response.finish_reasons"), ["end_turn"])
++        # The transcript records only the response time, so the span
++        # starts there, marked, and is not a measured duration.
++        self.assertEqual(chat["startTimeUnixNano"], "1002000000000")
++        self.assertLess(int(chat["startTimeUnixNano"]),
++                        int(chat["endTimeUnixNano"]))
++        self.assertLessEqual(int(chat["endTimeUnixNano"]) - 1002000000000,
++                             1_000_000)
++        self.assertEqual(_get_attr(chat, "agent.strace.span.start_time_source"),
++                         "response_time")
++
++    def test_assistant_response_without_usage_stays_a_root_event(self):
++        ev = TraceEvent(
++            event_type=EventType.ASSISTANT_RESPONSE, timestamp=1002.0,
++            data={"model": "claude-sonnet-4-5", "text": "Hello.",
++                  "hook_event": "stop", "provider": "claude"},
++        )
++        spans = _get_spans(session_to_otlp_genai(_make_meta(), [ev]))
++        self.assertEqual(len(spans), 1)
++        self.assertIn("gen_ai.assistant.message",
++                      [e["name"] for e in spans[0].get("events", [])])
++
++    def test_split_message_with_repeated_usage_gets_one_chat_span(self):
++        usage = {"input_tokens": 25, "output_tokens": 6,
++                 "cache_read_input_tokens": 0, "cache_creation_input_tokens": 0}
++        events = [
++            TraceEvent(event_type=EventType.ASSISTANT_RESPONSE, timestamp=1002.0,
++                       data={"model": "claude-sonnet-4-5", "text": "Hello.",
++                             "response_id": "msg_1", "stop_reason": "end_turn",
++                             "usage": dict(usage)}),
++            TraceEvent(event_type=EventType.ASSISTANT_RESPONSE, timestamp=1003.0,
++                       data={"model": "claude-sonnet-4-5", "text": "Hello.",
++                             "response_id": "msg_1", "stop_reason": "end_turn",
++                             "usage": dict(usage)}),
++        ]
++        spans = _get_spans(session_to_otlp_genai(_make_meta(), events))
++        chats = [span for span in spans if span["name"].startswith("chat")]
++        self.assertEqual(len(chats), 1)
++        self.assertEqual(len(spans[0].get("events", [])), 2)
++
+ 
+ # ---------------------------------------------------------------------------
+ # Backwards compatibility: --format otlp unchanged

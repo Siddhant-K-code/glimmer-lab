@@ -1,0 +1,18 @@
+{
+  "schema_version": "1",
+  "run_id": "deploy-plan-schema-2k-autoregressive",
+  "artifacts": [
+    {
+      "name": "collection/artifacts.json",
+      "sha256": "sha256:7527c9595d24875ade8ed32c27fb5e9f882c4fb79b16cb8eb9d8a0131a990caa"
+    },
+    {
+      "name": "final_record.json",
+      "sha256": "sha256:f2fb2664ba0869e1f7584eb5b58b196a14c025b33cfdff02e3089865c8547a49"
+    },
+    {
+      "name": "verification.json",
+      "sha256": "sha256:de0ccc7204f7ef5911ec29851682980131943d6a10ea878d3a113bf4a337e146"
+    }
+  ]
+}

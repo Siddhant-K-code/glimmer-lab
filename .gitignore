@@ -1,0 +1,18 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+build/
+.DS_Store
+._*
+
+# Source Sans 3: download it (README, "Run it").
+fonts/
+
+# Wikipedia text (CC BY-SA); determinism/hay.py fetches it at run time and caches it here.
+determinism/wiki_corpus.txt
+
+# Meta's 28 MB tokenizer, identical in both checkpoints and pinned by revision in results/environment/models.txt.
+results/environment/model-config/*/tokenizer.json
+
+# The write-up, until it is published.
+drafts/

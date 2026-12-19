@@ -1,0 +1,18 @@
+{
+  "schema_version": "1",
+  "run_id": "sla-deadline-2k-autoregressive",
+  "artifacts": [
+    {
+      "name": "collection/artifacts.json",
+      "sha256": "sha256:1461b3ffd67a6b9d82337d377170afebd78f846f82636dd5c1319190e2305510"
+    },
+    {
+      "name": "final_record.json",
+      "sha256": "sha256:910a4cd22831879f267091317d661f7c368e5b98948799defeddc9b6796ae641"
+    },
+    {
+      "name": "verification.json",
+      "sha256": "sha256:87dd9e5873607f4aa4e9d78a74fc6a2df0fda8df8cd45e80a91be679f163a04a"
+    }
+  ]
+}

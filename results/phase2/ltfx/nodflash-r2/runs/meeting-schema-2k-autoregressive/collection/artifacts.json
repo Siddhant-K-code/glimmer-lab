@@ -1,0 +1,22 @@
+{
+  "schema_version": "1",
+  "run_id": "meeting-schema-2k-autoregressive",
+  "artifacts": [
+    {
+      "name": "record.json",
+      "sha256": "sha256:826d87a1a863d999cce56fb9a676878baecf189e9cc6a7ae8ad1baecc4419e09"
+    },
+    {
+      "name": "response.txt",
+      "sha256": "sha256:7c414a4390e0dd377466241bb52b91d2eff32b4f815db094e2a7e3b859a46fbf"
+    },
+    {
+      "name": "api_evidence.json",
+      "sha256": "sha256:0b7683752633f4e03b24c27faf857c1f2ae9778efec5dcf54d416a10760a3851"
+    },
+    {
+      "name": "environment.json",
+      "sha256": "sha256:3e83815a794e985c476e34c23899f0783187033b7eb3dc698b8a808313f603b9"
+    }
+  ]
+}

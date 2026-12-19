@@ -1,0 +1,66 @@
+[14:05:04] serve: CKPT=NVFP4 KV=fp8 DFLASH=0 PREFIX=0 SEQS=32
+started NVFP4-kvfp8-dflash0-prefix0; log /home/riftuser/lab/logs/serve-NVFP4-kvfp8-dflash0-prefix0-140505.log
+READY NVFP4-kvfp8-dflash0-prefix0
+nvfp4-kvfp8    english-2k     2048 tokens  ppl=7.845  0.7s
+nvfp4-kvfp8    python-2k      2048 tokens  ppl=2.168  0.4s
+nvfp4-kvfp8    chinese-2k     2048 tokens  ppl=10.489  0.4s
+nvfp4-kvfp8    hindi-2k       2048 tokens  ppl=4.529  0.4s
+nvfp4-kvfp8    maths-2k       2048 tokens  ppl=1.859  0.4s
+nvfp4-kvfp8    toolcalls-2k   2048 tokens  ppl=1.203  0.4s
+nvfp4-kvfp8    english-32k   32768 tokens  ppl=10.670  6.9s
+nvfp4-kvfp8    python-32k    32768 tokens  ppl=1.727  7.0s
+wrote /home/riftuser/lab/phase2/logprobs/nvfp4-kvfp8.npz
+nvfp4-kvfp8    len=2048   run1 vs run2: identical 2047/2047 first_diff=None top1_changes=0 max|d|=0.0
+nvfp4-kvfp8    len=2048   run1 vs run3: identical 2047/2047 first_diff=None top1_changes=0 max|d|=0.0
+nvfp4-kvfp8    len=4096   run1 vs run2: identical 4095/4095 first_diff=None top1_changes=0 max|d|=0.0
+nvfp4-kvfp8    len=4096   run1 vs run3: identical 4095/4095 first_diff=None top1_changes=0 max|d|=0.0
+nvfp4-kvfp8    len=32768  run1 vs run2: identical 32767/32767 first_diff=None top1_changes=0 max|d|=0.0
+nvfp4-kvfp8    len=32768  run1 vs run3: identical 32767/32767 first_diff=None top1_changes=0 max|d|=0.0
+[14:06:41] serve: CKPT=NVFP4 KV=nvfp4 DFLASH=0 PREFIX=0 SEQS=32
+started NVFP4-kvnvfp4-dflash0-prefix0; log /home/riftuser/lab/logs/serve-NVFP4-kvnvfp4-dflash0-prefix0-140642.log
+READY NVFP4-kvnvfp4-dflash0-prefix0
+nvfp4-kvnvfp4  english-2k     2048 tokens  ppl=8.116  0.7s
+nvfp4-kvnvfp4  python-2k      2048 tokens  ppl=2.172  0.4s
+nvfp4-kvnvfp4  chinese-2k     2048 tokens  ppl=10.464  0.4s
+nvfp4-kvnvfp4  hindi-2k       2048 tokens  ppl=4.578  0.4s
+nvfp4-kvnvfp4  maths-2k       2048 tokens  ppl=1.867  0.4s
+nvfp4-kvnvfp4  toolcalls-2k   2048 tokens  ppl=1.197  0.4s
+nvfp4-kvnvfp4  english-32k   32768 tokens  ppl=11.600  6.9s
+nvfp4-kvnvfp4  python-32k    32768 tokens  ppl=1.754  7.0s
+wrote /home/riftuser/lab/phase2/logprobs/nvfp4-kvnvfp4.npz
+nvfp4-kvnvfp4  len=2048   run1 vs run2: identical 2047/2047 first_diff=None top1_changes=0 max|d|=0.0
+nvfp4-kvnvfp4  len=2048   run1 vs run3: identical 2047/2047 first_diff=None top1_changes=0 max|d|=0.0
+nvfp4-kvnvfp4  len=4096   run1 vs run2: identical 4095/4095 first_diff=None top1_changes=0 max|d|=0.0
+nvfp4-kvnvfp4  len=4096   run1 vs run3: identical 4095/4095 first_diff=None top1_changes=0 max|d|=0.0
+nvfp4-kvnvfp4  len=32768  run1 vs run2: identical 32767/32767 first_diff=None top1_changes=0 max|d|=0.0
+nvfp4-kvnvfp4  len=32768  run1 vs run3: identical 32767/32767 first_diff=None top1_changes=0 max|d|=0.0
+[14:09:01] serve: CKPT=NVFP4 DFLASH=1 PREFIX=0 SEQS=32
+started NVFP4-kvauto-dflash1-prefix0; log /home/riftuser/lab/logs/serve-NVFP4-kvauto-dflash1-prefix0-140902.log
+READY NVFP4-kvauto-dflash1-prefix0
+[14:09:38] determinism dflash-noprefix
+dflash-noprefix ctx=1024    sequential distinct=1/5 first_split=None prompt=1189
+dflash-noprefix ctx=1024    batched    distinct=5/5 first_split=13 prompt=1189
+dflash-noprefix ctx=4096    sequential distinct=1/5 first_split=None prompt=4261
+dflash-noprefix ctx=4096    batched    distinct=5/5 first_split=20 prompt=4261
+dflash-noprefix ctx=32768   sequential distinct=1/5 first_split=None prompt=32932
+dflash-noprefix ctx=32768   batched    distinct=5/5 first_split=16 prompt=32932
+[14:10:39] serve: CKPT=NVFP4 DFLASH=0 PREFIX=0 SEQS=32
+started NVFP4-kvauto-dflash0-prefix0; log /home/riftuser/lab/logs/serve-NVFP4-kvauto-dflash0-prefix0-141040.log
+READY NVFP4-kvauto-dflash0-prefix0
+offset-nvfp4-kvauto english-at16k-alone   2048 tokens  ppl=8.572  0.7s
+offset-nvfp4-kvauto english-at30k-alone   2048 tokens  ppl=15.182  0.4s
+offset-nvfp4-kvauto python-at16k-alone   2048 tokens  ppl=1.956  0.4s
+offset-nvfp4-kvauto python-at30k-alone   2048 tokens  ppl=2.131  0.4s
+wrote /home/riftuser/lab/phase2/logprobs/offset-nvfp4-kvauto.npz
+[14:11:13] serve: CKPT=BF16 DFLASH=0 PREFIX=0 SEQS=16 MAXLEN=65536
+started BF16-kvauto-dflash0-prefix0; log /home/riftuser/lab/logs/serve-BF16-kvauto-dflash0-prefix0-141114.log
+READY BF16-kvauto-dflash0-prefix0
+offset-bf16-kvauto english-at16k-alone   2048 tokens  ppl=8.260  0.8s
+offset-bf16-kvauto english-at30k-alone   2048 tokens  ppl=14.001  0.5s
+offset-bf16-kvauto python-at16k-alone   2048 tokens  ppl=1.761  0.5s
+offset-bf16-kvauto python-at30k-alone   2048 tokens  ppl=1.768  0.5s
+wrote /home/riftuser/lab/phase2/logprobs/offset-bf16-kvauto.npz
+[14:12:11] serve: CKPT=NVFP4 DFLASH=1 PREFIX=1 SEQS=32
+started NVFP4-kvauto-dflash1-prefix1; log /home/riftuser/lab/logs/serve-NVFP4-kvauto-dflash1-prefix1-141212.log
+READY NVFP4-kvauto-dflash1-prefix1
+[14:12:50] PHASE5-DONE

@@ -1,0 +1,17 @@
+      raise ValueError("refusing symlinked session directory")
+  ValueError: refusing symlinked session directory
+  
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_http_proxy.py::TestRecordHTTPTracestateParent::test_save_failure_not_about_the_parent_still_fails
+SUBFAILED(line=1, field='message.id', value='x') tests/test_jsonl_import.py::TestMalformedLog::test_field_of_the_wrong_type_reads_as_absent
+SUBFAILED(line=1, field='message.id', value='7') tests/test_jsonl_import.py::TestMalformedLog::test_field_of_the_wrong_type_reads_as_absent
+FAILED tests/test_non_object_event_data.py::TestCommandsThatDoNotReadTheDataAreUnchanged::test_list_shows_every_session
+FAILED tests/test_otlp_conformance.py::TestOTLPGenAIConformanceFixture::test_payload_matches_checked_in_http_json_fixture
+5 failed, 5615 passed, 20 skipped, 1 warning, 81674 subtests passed in 478.95s (0:07:58)
+
+[exited with code 0]

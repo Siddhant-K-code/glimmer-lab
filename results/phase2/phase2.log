@@ -1,0 +1,248 @@
+[12:58:41] serve: CKPT=NVFP4 DFLASH=1 PREFIX=1 SEQS=32 EXTRA=--per-request-spec-decode-metrics detailed
+started NVFP4-kvauto-dflash1-prefix1; log /home/riftuser/lab/logs/serve-NVFP4-kvauto-dflash1-prefix1-125842.log
+READY NVFP4-kvauto-dflash1-prefix1
+[12:59:18] determinism dflash-prefix
+dflash-prefix ctx=1024    sequential distinct=2/5 first_split=13 prompt=1189
+dflash-prefix ctx=1024    batched    distinct=5/5 first_split=13 prompt=1189
+dflash-prefix ctx=4096    sequential distinct=2/5 first_split=20 prompt=4261
+dflash-prefix ctx=4096    batched    distinct=5/5 first_split=20 prompt=4261
+dflash-prefix ctx=32768   sequential distinct=2/5 first_split=18 prompt=32932
+dflash-prefix ctx=32768   batched    distinct=5/5 first_split=16 prompt=32932
+dflash-prefix ctx=131072  sequential distinct=1/5 first_split=None prompt=131236
+dflash-prefix ctx=131072  batched    distinct=5/5 first_split=18 prompt=131236
+[13:00:35] accept by channel
+tool_write_code  low       158 tok    0.3s  532.2 tok/s  tokens/step 0.00  
+tool_bash        low       117 tok    0.3s  407.4 tok/s  tokens/step 0.00  
+code             low       826 tok    2.2s  376.2 tok/s  tokens/step 0.00  
+json             low       249 tok    0.6s  409.6 tok/s  tokens/step 0.00  
+prose_en         low      3458 tok    9.0s  385.8 tok/s  tokens/step 0.00  
+prose_zh         low       652 tok    3.8s  169.6 tok/s  tokens/step 0.00  
+prose_hi         low       810 tok    4.1s  197.6 tok/s  tokens/step 0.00  
+math             low       528 tok    1.1s  484.7 tok/s  tokens/step 0.00  
+copy             low       140 tok    0.2s  649.0 tok/s  tokens/step 0.00  
+tool_write_code  xhigh     420 tok    1.3s  318.8 tok/s  tokens/step 0.00  
+tool_bash        xhigh     115 tok    0.2s  501.7 tok/s  tokens/step 0.00  
+code             xhigh    3460 tok   10.6s  325.0 tok/s  tokens/step 0.00  
+json             xhigh    1047 tok    3.5s  297.5 tok/s  tokens/step 0.00  
+prose_en         xhigh    6000 tok   14.8s  405.8 tok/s  tokens/step 0.00  
+prose_zh         xhigh    2300 tok    8.1s  282.3 tok/s  tokens/step 0.00  
+prose_hi         xhigh    3670 tok   11.0s  333.2 tok/s  tokens/step 0.00  
+math             xhigh    1460 tok    3.9s  372.2 tok/s  tokens/step 0.00  
+copy             xhigh     545 tok    1.3s  427.6 tok/s  tokens/step 0.00  
+tool_write_code  low       166 tok    0.3s  548.7 tok/s  tokens/step 0.00  
+tool_bash        low       138 tok    0.3s  503.7 tok/s  tokens/step 0.00  
+code             low       715 tok    1.7s  422.0 tok/s  tokens/step 0.00  
+json             low       241 tok    0.5s  463.9 tok/s  tokens/step 0.00  
+prose_en         low       852 tok    3.8s  223.6 tok/s  tokens/step 0.00  
+prose_zh         low       611 tok    3.1s  196.0 tok/s  tokens/step 0.00  
+prose_hi         low       501 tok    3.9s  129.3 tok/s  tokens/step 0.00  
+math             low       337 tok    0.8s  446.3 tok/s  tokens/step 0.00  
+copy             low       140 tok    0.2s  695.9 tok/s  tokens/step 0.00  
+tool_write_code  xhigh     229 tok    0.5s  475.2 tok/s  tokens/step 0.00  
+tool_bash        xhigh     134 tok    0.3s  517.7 tok/s  tokens/step 0.00  
+code             xhigh    4123 tok   14.3s  289.1 tok/s  tokens/step 0.00  
+json             xhigh    1198 tok    4.5s  264.8 tok/s  tokens/step 0.00  
+prose_en         xhigh    2027 tok    5.5s  370.4 tok/s  tokens/step 0.00  
+prose_zh         xhigh    5247 tok   15.7s  334.6 tok/s  tokens/step 0.00  
+prose_hi         xhigh    4229 tok   14.2s  298.3 tok/s  tokens/step 0.00  
+math             xhigh    1785 tok    4.6s  385.5 tok/s  tokens/step 0.00  
+copy             xhigh     499 tok    1.1s  463.0 tok/s  tokens/step 0.00  
+tool_write_code  low       154 tok    0.2s  630.4 tok/s  tokens/step 0.00  
+tool_bash        low       119 tok    0.2s  593.3 tok/s  tokens/step 0.00  
+code             low       675 tok    1.6s  428.5 tok/s  tokens/step 0.00  
+json             low       240 tok    0.6s  395.6 tok/s  tokens/step 0.00  
+prose_en         low      1955 tok    5.7s  341.5 tok/s  tokens/step 0.00  
+prose_zh         low       623 tok    3.6s  175.4 tok/s  tokens/step 0.00  
+prose_hi         low       917 tok    4.4s  207.1 tok/s  tokens/step 0.00  
+math             low       529 tok    1.2s  460.0 tok/s  tokens/step 0.00  
+copy             low       248 tok    0.3s  906.9 tok/s  tokens/step 0.00  
+tool_write_code  xhigh     272 tok    0.7s  402.4 tok/s  tokens/step 0.00  
+tool_bash        xhigh     142 tok    0.3s  491.9 tok/s  tokens/step 0.00  
+code             xhigh    3064 tok   10.8s  282.5 tok/s  tokens/step 0.00  
+--- relaunch via phase2b.sh
+[13:04:05] accept by channel (fixed parser)
+tool_write_code  low       175 tok    0.4s  425.1 tok/s  tokens/step 7.00  control:10.00  reasoning:3.67  commentary:8.00  tool:14.33
+tool_bash        low       142 tok    0.2s  621.1 tok/s  tokens/step 11.15  control:12.00  reasoning:16.00  commentary:5.00  tool:12.75
+code             low       609 tok    1.5s  405.9 tok/s  tokens/step 6.03  control:4.00  reasoning:3.65  answer:7.13
+json             low       302 tok    0.9s  331.6 tok/s  tokens/step 4.95  reasoning:4.35  answer:13.50
+prose_en         low       831 tok    3.5s  236.1 tok/s  tokens/step 3.46  control:4.00  reasoning:2.13  answer:15.42
+prose_zh         low       586 tok    3.3s  178.2 tok/s  tokens/step 2.60  reasoning:1.71  answer:14.25
+prose_hi         low       297 tok    2.5s  116.7 tok/s  tokens/step 1.70  control:3.67  reasoning:2.77  answer:1.58
+math             low       424 tok    0.9s  456.2 tok/s  tokens/step 6.84  control:9.00  reasoning:5.76  answer:10.00
+copy             low       251 tok    0.3s  830.4 tok/s  tokens/step 13.16  reasoning:11.50  answer:16.00
+tool_write_code  xhigh     433 tok    0.9s  480.3 tok/s  tokens/step 7.47  control:7.50  reasoning:6.42  commentary:10.50  tool:14.83
+tool_bash        xhigh     112 tok    0.2s  605.7 tok/s  tokens/step 11.10  control:11.00  reasoning:10.00  commentary:7.00  tool:13.20
+code             xhigh    3896 tok   13.1s  298.3 tok/s  tokens/step 4.65  reasoning:3.97  answer:14.98
+json             xhigh     746 tok    2.0s  381.7 tok/s  tokens/step 5.69  reasoning:5.44  answer:13.75
+prose_en         xhigh    3633 tok    9.7s  375.7 tok/s  tokens/step 5.81  reasoning:5.47  answer:16.00
+prose_zh         xhigh    3867 tok   14.4s  269.3 tok/s  tokens/step 4.21  control:6.00  reasoning:4.00  answer:15.69
+prose_hi         xhigh    3514 tok   10.3s  342.7 tok/s  tokens/step 5.32  control:3.00  reasoning:4.96  answer:15.48
+math             xhigh    1323 tok    3.2s  410.8 tok/s  tokens/step 6.18  control:7.00  reasoning:6.02  answer:12.40
+copy             xhigh     589 tok    1.1s  524.7 tok/s  tokens/step 7.85  reasoning:7.03  answer:14.75
+tool_write_code  low       179 tok    0.4s  494.8 tok/s  tokens/step 8.14  control:9.50  reasoning:4.45  commentary:7.33  tool:14.83
+tool_bash        low       158 tok    0.3s  495.3 tok/s  tokens/step 8.32  control:16.00  reasoning:9.00  commentary:4.50  tool:8.21
+code             low       711 tok    1.6s  431.5 tok/s  tokens/step 6.41  reasoning:2.86  answer:9.21
+json             low       215 tok    0.4s  497.2 tok/s  tokens/step 7.68  reasoning:6.80  answer:15.00
+prose_en         low      1515 tok    4.8s  315.6 tok/s  tokens/step 4.69  reasoning:3.93  answer:15.14
+prose_zh         low       619 tok    3.4s  182.4 tok/s  tokens/step 2.66  control:13.00  reasoning:1.69  answer:11.90
+prose_hi         low       395 tok    3.3s  119.4 tok/s  tokens/step 1.75  control:4.00  reasoning:2.86  answer:1.68
+math             low       395 tok    0.8s  494.2 tok/s  tokens/step 7.45  control:9.00  reasoning:6.33  answer:11.08
+copy             low       128 tok    0.2s  594.0 tok/s  tokens/step 9.85  control:3.00  reasoning:2.25  answer:14.50
+tool_write_code  xhigh     211 tok    0.5s  401.2 tok/s  tokens/step 6.42  control:9.67  reasoning:3.96  commentary:6.00  tool:16.00
+tool_bash        xhigh     143 tok    0.2s  584.4 tok/s  tokens/step 10.21  control:10.00  reasoning:16.00  commentary:4.00  tool:11.00
+code             xhigh    3013 tok   10.8s  278.0 tok/s  tokens/step 4.29  control:13.00  reasoning:3.58  answer:12.67
+json             xhigh     902 tok    2.7s  331.1 tok/s  tokens/step 4.96  control:3.00  reasoning:4.76  answer:14.25
+prose_en         xhigh    4539 tok   12.8s  355.6 tok/s  tokens/step 5.61  reasoning:5.34  answer:15.81
+prose_zh         xhigh    4334 tok   13.8s  312.9 tok/s  tokens/step 4.92  reasoning:4.73  answer:15.31
+prose_hi         xhigh    3888 tok   10.2s  380.4 tok/s  tokens/step 5.87  reasoning:5.49  answer:15.72
+math             xhigh    1527 tok    3.6s  420.2 tok/s  tokens/step 6.36  control:7.00  reasoning:6.15  answer:12.12
+copy             xhigh     552 tok    1.3s  439.7 tok/s  tokens/step 6.57  control:3.00  reasoning:5.73  answer:14.88
+tool_write_code  low       138 tok    0.2s  567.9 tok/s  tokens/step 9.93  control:8.00  reasoning:5.75  commentary:6.00  tool:16.00
+tool_bash        low       116 tok    0.2s  474.1 tok/s  tokens/step 8.29  control:10.00  reasoning:8.50  commentary:5.00  tool:9.25
+code             low       948 tok    2.6s  367.8 tok/s  tokens/step 5.44  control:1.00  reasoning:3.28  answer:8.19
+json             low       195 tok    0.4s  450.8 tok/s  tokens/step 6.96  control:12.00  reasoning:5.88  answer:14.00
+prose_en         low      1448 tok    4.1s  356.8 tok/s  tokens/step 5.34  reasoning:4.52  answer:15.14
+prose_zh         low       686 tok    3.7s  185.3 tok/s  tokens/step 2.71  reasoning:1.69  answer:14.60
+prose_hi         low       499 tok    3.8s  129.7 tok/s  tokens/step 1.90  control:3.00  reasoning:2.04  answer:1.85
+math             low       396 tok    0.7s  543.9 tok/s  tokens/step 8.25  reasoning:7.60  answer:9.33
+copy             low       250 tok    0.3s  824.6 tok/s  tokens/step 13.16  reasoning:11.91  answer:14.88
+tool_write_code  xhigh     348 tok    0.7s  525.4 tok/s  tokens/step 8.29  control:10.00  reasoning:6.91  commentary:10.50  tool:14.83
+tool_bash        xhigh     144 tok    0.2s  627.1 tok/s  tokens/step 11.08  control:10.00  reasoning:15.00  commentary:5.00  tool:12.71
+code             xhigh    4045 tok   14.9s  271.4 tok/s  tokens/step 4.26  control:9.00  reasoning:3.55  answer:10.75
+json             xhigh     526 tok    1.2s  440.0 tok/s  tokens/step 6.58  reasoning:6.22  answer:13.25
+prose_en         xhigh    5009 tok   13.1s  381.7 tok/s  tokens/step 6.03  reasoning:5.80  answer:15.95
+prose_zh         xhigh    4110 tok   12.1s  338.9 tok/s  tokens/step 5.28  control:5.00  reasoning:5.05  answer:15.35
+prose_hi         xhigh    3456 tok    9.8s  351.9 tok/s  tokens/step 5.43  control:3.00  reasoning:5.09  answer:15.67
+math             xhigh    1269 tok    3.0s  422.1 tok/s  tokens/step 6.34  control:5.00  reasoning:5.94  answer:13.36
+copy             xhigh     502 tok    1.1s  471.8 tok/s  tokens/step 7.08  reasoning:6.11  answer:16.00
+[13:07:39] llmtracefx dflash rep 1
+[COMPLETED] sla-deadline-2k-autoregressive (task pass: exact_answer_pattern_match=1.00)
+[COMPLETED] first-failure-2k-autoregressive (task pass: exact_answer_pattern_match=1.00)
+[COMPLETED] train-meet-2k-autoregressive (task pass: exact_answer_pattern_match=1.00)
+Artifacts written to /home/riftuser/lab/phase2/ltfx/dflash-r1
+[13:07:46] llmtracefx dflash rep 2
+[COMPLETED] sla-deadline-2k-autoregressive (task pass: exact_answer_pattern_match=1.00)
+[COMPLETED] first-failure-2k-autoregressive (task pass: exact_answer_pattern_match=1.00)
+[COMPLETED] train-meet-2k-autoregressive (task pass: exact_answer_pattern_match=1.00)
+Artifacts written to /home/riftuser/lab/phase2/ltfx/dflash-r2
+[13:07:52] serve: CKPT=NVFP4 DFLASH=0 PREFIX=1 SEQS=32
+started NVFP4-kvauto-dflash0-prefix1; log /home/riftuser/lab/logs/serve-NVFP4-kvauto-dflash0-prefix1-130753.log
+READY NVFP4-kvauto-dflash0-prefix1
+[13:08:51] determinism nodflash-prefix
+nodflash-prefix ctx=1024    sequential distinct=1/5 first_split=None prompt=1189
+nodflash-prefix ctx=1024    batched    distinct=5/5 first_split=15 prompt=1189
+nodflash-prefix ctx=4096    sequential distinct=1/5 first_split=None prompt=4261
+nodflash-prefix ctx=4096    batched    distinct=5/5 first_split=20 prompt=4261
+nodflash-prefix ctx=32768   sequential distinct=1/5 first_split=None prompt=32932
+nodflash-prefix ctx=32768   batched    distinct=5/5 first_split=18 prompt=32932
+nodflash-prefix ctx=131072  sequential distinct=1/5 first_split=None prompt=131236
+nodflash-prefix ctx=131072  batched    distinct=5/5 first_split=17 prompt=131236
+[13:10:35] llmtracefx nodflash rep 1
+[COMPLETED] sla-deadline-2k-autoregressive (task pass: exact_answer_pattern_match=1.00)
+[COMPLETED] first-failure-2k-autoregressive (task pass: exact_answer_pattern_match=1.00)
+[COMPLETED] train-meet-2k-autoregressive (task pass: exact_answer_pattern_match=1.00)
+Artifacts written to /home/riftuser/lab/phase2/ltfx/nodflash-r1
+[13:11:02] llmtracefx nodflash rep 2
+[COMPLETED] sla-deadline-2k-autoregressive (task pass: exact_answer_pattern_match=1.00)
+[COMPLETED] first-failure-2k-autoregressive (task pass: exact_answer_pattern_match=1.00)
+[COMPLETED] train-meet-2k-autoregressive (task pass: exact_answer_pattern_match=1.00)
+Artifacts written to /home/riftuser/lab/phase2/ltfx/nodflash-r2
+[13:11:28] serve: CKPT=NVFP4 DFLASH=0 PREFIX=0 SEQS=32
+started NVFP4-kvauto-dflash0-prefix0; log /home/riftuser/lab/logs/serve-NVFP4-kvauto-dflash0-prefix0-131129.log
+READY NVFP4-kvauto-dflash0-prefix0
+[13:11:59] determinism nodflash-noprefix
+nodflash-noprefix ctx=1024    sequential distinct=1/5 first_split=None prompt=1189
+nodflash-noprefix ctx=1024    batched    distinct=5/5 first_split=13 prompt=1189
+nodflash-noprefix ctx=4096    sequential distinct=1/5 first_split=None prompt=4261
+nodflash-noprefix ctx=4096    batched    distinct=5/5 first_split=13 prompt=4261
+nodflash-noprefix ctx=32768   sequential distinct=1/5 first_split=None prompt=32932
+nodflash-noprefix ctx=32768   batched    distinct=5/5 first_split=16 prompt=32932
+nodflash-noprefix ctx=131072  sequential distinct=1/5 first_split=None prompt=131236
+nodflash-noprefix ctx=131072  batched    distinct=5/5 first_split=17 prompt=131236
+[13:16:53] logprob repeat nvfp4
+nvfp4-kvauto   len=2048   run1 vs run2: identical 2047/2047 first_diff=None top1_changes=0 max|d|=0.0
+nvfp4-kvauto   len=2048   run1 vs run3: identical 2047/2047 first_diff=None top1_changes=0 max|d|=0.0
+nvfp4-kvauto   len=2049   run1 vs run2: identical 2048/2048 first_diff=None top1_changes=0 max|d|=0.0
+nvfp4-kvauto   len=2049   run1 vs run3: identical 2048/2048 first_diff=None top1_changes=0 max|d|=0.0
+nvfp4-kvauto   len=4096   run1 vs run2: identical 4095/4095 first_diff=None top1_changes=0 max|d|=0.0
+nvfp4-kvauto   len=4096   run1 vs run3: identical 4095/4095 first_diff=None top1_changes=0 max|d|=0.0
+nvfp4-kvauto   len=32768  run1 vs run2: identical 32767/32767 first_diff=None top1_changes=0 max|d|=0.0
+nvfp4-kvauto   len=32768  run1 vs run3: identical 32767/32767 first_diff=None top1_changes=0 max|d|=0.0
+[13:17:07] kld windows + nvfp4
+wrote /home/riftuser/lab/phase2/windows.json
+nvfp4-kvauto   english-2k     2048 tokens  ppl=7.805  0.4s
+nvfp4-kvauto   python-2k      2048 tokens  ppl=2.144  0.4s
+nvfp4-kvauto   chinese-2k     2048 tokens  ppl=10.209  0.4s
+nvfp4-kvauto   hindi-2k       2048 tokens  ppl=4.541  0.4s
+nvfp4-kvauto   maths-2k       2048 tokens  ppl=1.862  0.4s
+nvfp4-kvauto   toolcalls-2k   2048 tokens  ppl=1.196  0.4s
+nvfp4-kvauto   english-32k   32768 tokens  ppl=10.468  7.2s
+nvfp4-kvauto   python-32k    32768 tokens  ppl=1.716  7.1s
+wrote /home/riftuser/lab/phase2/logprobs/nvfp4-kvauto.npz
+[13:17:28] serve: CKPT=NVFP4 KV=nvfp4_swa_fp8 DFLASH=0 PREFIX=0 SEQS=32
+started NVFP4-kvnvfp4_swa_fp8-dflash0-prefix0; log /home/riftuser/lab/logs/serve-NVFP4-kvnvfp4_swa_fp8-dflash0-prefix0-131729.log
+DIED
+    args.dispatch_function(args)
+  File "/home/riftuser/vllm-env/lib/python3.12/site-packages/vllm/entrypoints/cli/serve.py", line 157, in cmd
+    uvloop.run(run_server(args))
+  File "/home/riftuser/vllm-env/lib/python3.12/site-packages/uvloop/__init__.py", line 93, in run
+    return __asyncio.run(
+           ^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 194, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "uvloop/loop.pyx", line 1514, in uvloop.loop.Loop.run_until_complete
+  File "/home/riftuser/vllm-env/lib/python3.12/site-packages/uvloop/__init__.py", line 48, in wrapper
+    return await main
+           ^^^^^^^^^^
+  File "/home/riftuser/vllm-env/lib/python3.12/site-packages/vllm/entrypoints/launchers/api_server/entry.py", line 176, in run_server
+    await run_server_worker(listen_address, sock, args, **uvicorn_kwargs)
+  File "/home/riftuser/vllm-env/lib/python3.12/site-packages/vllm/entrypoints/launchers/api_server/entry.py", line 190, in run_server_worker
+    async with build_async_engine_client(
+  File "/usr/lib/python3.12/contextlib.py", line 210, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/riftuser/vllm-env/lib/python3.12/site-packages/vllm/entrypoints/launchers/api_server/entry.py", line 60, in build_async_engine_client
+    async with build_async_engine_client_from_engine_args(
+  File "/usr/lib/python3.12/contextlib.py", line 210, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/riftuser/vllm-env/lib/python3.12/site-packages/vllm/entrypoints/launchers/api_server/entry.py", line 82, in build_async_engine_client_from_engine_args
+    vllm_config = engine_args.create_engine_config(usage_context=usage_context)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/riftuser/vllm-env/lib/python3.12/site-packages/vllm/engine/arg_utils.py", line 2343, in create_engine_config
+    cache_config = CacheConfig(
+                   ^^^^^^^^^^^^
+  File "/home/riftuser/vllm-env/lib/python3.12/site-packages/pydantic/_internal/_dataclasses.py", line 121, in __init__
+    s.__pydantic_validator__.validate_python(ArgsKwargs(args, kwargs), self_instance=s)
+pydantic_core._pydantic_core.ValidationError: 1 validation error for CacheConfig
+cache_dtype
+  Value error, Invalid kv_cache_dtype: 'nvfp4_swa_fp8'. Valid values are: ['auto', 'float16', 'bfloat16', 'fp8', 'fp8_e4m3', 'fp8_e5m2', 'fp8_inc', 'fp8_ds_mla', 'nvfp4_ds_mla', 'turboquant_k8v4', 'turboquant_4bit_nc', 'turboquant_k3v4_nc', 'turboquant_3bit_nc', 'octave_k3v4', 'octave_k3v3', 'octave_k3v3_compact', 'ultraquant_4bit', 'int4_per_token_head', 'int8_per_token_head', 'fp8_per_token_head', 'nvfp4', 'nvfp4_4over6', 'mxfp4_mla'] [type=value_error, input_value='nvfp4_swa_fp8', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/value_error
+[13:17:43] SERVE FAILED: CKPT=NVFP4 KV=nvfp4_swa_fp8 DFLASH=0 PREFIX=0 SEQS=32
+[13:17:43] serve: CKPT=BF16 DFLASH=0 PREFIX=0 SEQS=16 MAXLEN=65536
+started BF16-kvauto-dflash0-prefix0; log /home/riftuser/lab/logs/serve-BF16-kvauto-dflash0-prefix0-131743.log
+READY BF16-kvauto-dflash0-prefix0
+bf16-kvauto    english-2k     2048 tokens  ppl=7.554  0.8s
+bf16-kvauto    python-2k      2048 tokens  ppl=1.961  0.5s
+bf16-kvauto    chinese-2k     2048 tokens  ppl=9.800  0.6s
+bf16-kvauto    hindi-2k       2048 tokens  ppl=4.425  0.5s
+bf16-kvauto    maths-2k       2048 tokens  ppl=1.841  0.5s
+bf16-kvauto    toolcalls-2k   2048 tokens  ppl=1.177  0.5s
+bf16-kvauto    english-32k   32768 tokens  ppl=9.349  9.4s
+bf16-kvauto    python-32k    32768 tokens  ppl=1.559  9.5s
+wrote /home/riftuser/lab/phase2/logprobs/bf16-kvauto.npz
+[13:19:19] determinism bf16-noprefix
+bf16-noprefix ctx=1024    sequential distinct=1/5 first_split=None prompt=1189
+bf16-noprefix ctx=1024    batched    distinct=2/5 first_split=182 prompt=1189
+bf16-noprefix ctx=4096    sequential distinct=1/5 first_split=None prompt=4261
+bf16-noprefix ctx=4096    batched    distinct=4/5 first_split=115 prompt=4261
+bf16-noprefix ctx=32768   sequential distinct=1/5 first_split=None prompt=32932
+bf16-noprefix ctx=32768   batched    distinct=5/5 first_split=41 prompt=32932
+[13:23:12] serve: CKPT=NVFP4 DFLASH=1 PREFIX=1 SEQS=32
+started NVFP4-kvauto-dflash1-prefix1; log /home/riftuser/lab/logs/serve-NVFP4-kvauto-dflash1-prefix1-132313.log
+READY NVFP4-kvauto-dflash1-prefix1
+[13:23:50] PHASE2-DONE

@@ -1,0 +1,12 @@
+# Runs started before the proxy moved onto the compressed tunnel (11:49:50 UTC = 17:19:50 IST, logs/events.jsonl).
+# Until then each request waited 8-60 s on a congested multiplexed SSH channel, so these runs' wall times and
+# timeouts measure the network, not the model. They are excluded from every summary and rerun (logs/rerun-jobs.txt).
+real-149-hooks-pending-call-ids-20261219-165535-85678
+real-149-hooks-pending-call-ids-20261219-165535-85676
+real-149-hooks-pending-call-ids-20261219-165535-85680
+real-564-import-usage-cost-otlp-20261219-165535-85673
+real-566-import-refuse-non-claude-20261219-165535-85675
+real-578-import-tool-pairing-20261219-165535-85672
+real-576-hook-result-json-20261219-165535-85677
+real-578-import-tool-pairing-20261219-165535-85674
+real-576-hook-result-json-20261219-170613-90169

@@ -1,0 +1,448 @@
+diff --git a/.claude-plugin/marketplace.json b/.claude-plugin/marketplace.json
+index 38b0ac9..64c6970 100644
+--- a/.claude-plugin/marketplace.json
++++ b/.claude-plugin/marketplace.json
+@@ -10,7 +10,7 @@
+       "name": "agent-strace",
+       "source": "./",
+       "description": "Capture and investigate Claude Code agent sessions with local AgentTrace hooks.",
+-      "version": "0.122.0"
++      "version": "0.122.1"
+     }
+   ]
+ }
+diff --git a/.claude-plugin/plugin.json b/.claude-plugin/plugin.json
+index a547f71..087fe04 100644
+--- a/.claude-plugin/plugin.json
++++ b/.claude-plugin/plugin.json
+@@ -1,7 +1,7 @@
+ {
+   "name": "agent-strace",
+   "displayName": "AgentTrace",
+-  "version": "0.122.0",
++  "version": "0.122.1",
+   "description": "Capture and investigate Claude Code agent sessions with local AgentTrace hooks, a trace analyst, and reusable skills.",
+   "author": {
+     "name": "Siddhant Khare",
+diff --git a/.github/plugin/marketplace.json b/.github/plugin/marketplace.json
+index e315334..7522fed 100644
+--- a/.github/plugin/marketplace.json
++++ b/.github/plugin/marketplace.json
+@@ -6,13 +6,13 @@
+   },
+   "metadata": {
+     "description": "GitHub Copilot CLI plugins for agent observability.",
+-    "version": "0.122.0"
++    "version": "0.122.1"
+   },
+   "plugins": [
+     {
+       "name": "agent-strace",
+       "description": "Capture, replay, and analyze GitHub Copilot CLI agent sessions.",
+-      "version": "0.122.0",
++      "version": "0.122.1",
+       "source": ".",
+       "author": {
+         "name": "Siddhant Khare",
+diff --git a/README.md b/README.md
+index a95c15b..542fa40 100644
+--- a/README.md
++++ b/README.md
+@@ -263,7 +263,7 @@ Supported: OpenAI Agents SDK, LangChain, LangGraph, CrewAI, LiteLLM, Anthropic S
+ **GitHub Actions**: run evals in CI, post results to the step summary, fail on regression:
+ 
+ ```yaml
+-- uses: Siddhant-K-code/agent-trace@v0.122.0
++- uses: Siddhant-K-code/agent-trace@v0.122.1
+   with:
+     config: .agent-evals.yaml
+     baseline: .agent-evals-baseline.json
+diff --git a/docs/commands.md b/docs/commands.md
+index 317c9d3..b4d9f27 100644
+--- a/docs/commands.md
++++ b/docs/commands.md
+@@ -224,7 +224,10 @@ directory already holds a session with that ID, `import` writes nothing,
+ prints `Session <id> is already imported; nothing written.` with the
+ session's directory, and exits 0, so importing the same file twice does not
+ duplicate its events. To import a log again, for example after the Claude
+-session continued, delete that directory first. Nothing is written until the
++session continued, delete that directory first. Sessions imported before
++v0.122.1, when tool results were not linked to their tool calls, need a
++re-import (delete the session directory, then import again) to get paired
++tool spans. Nothing is written until the
+ whole log has been converted, so a log that fails to import leaves no partial
+ session behind.
+ 
+@@ -3217,7 +3220,7 @@ permissions:
+   pull-requests: write
+ 
+ steps:
+-  - uses: Siddhant-K-code/agent-trace@v0.122.0
++  - uses: Siddhant-K-code/agent-trace@v0.122.1
+     with:
+       config: .agent-evals.yaml
+       baseline: .agent-evals-baseline.json
+diff --git a/docs/review.md b/docs/review.md
+index bf14513..8533e11 100644
+--- a/docs/review.md
++++ b/docs/review.md
+@@ -220,7 +220,7 @@ jobs:
+       - uses: actions/checkout@v4
+         with:
+           ref: ${{ github.event.pull_request.head.sha }}
+-      - uses: Siddhant-K-code/agent-trace@v0.122.0
++      - uses: Siddhant-K-code/agent-trace@v0.122.1
+         with:
+           run-eval: "false"
+           review: "true"
+diff --git a/examples/ci/agent-eval.yml b/examples/ci/agent-eval.yml
+index 4fe16c9..6c9db2d 100644
+--- a/examples/ci/agent-eval.yml
++++ b/examples/ci/agent-eval.yml
+@@ -34,7 +34,7 @@ jobs:
+       # Uses the reusable action bundled with agent-trace.
+       # Results appear in the GitHub Actions step summary automatically.
+       - name: Run agent-trace eval
+-        uses: Siddhant-K-code/agent-trace@v0.122.0
++        uses: Siddhant-K-code/agent-trace@v0.122.1
+         with:
+           baseline: .agent-traces/baselines/main.json
+           tolerance: "0.05"
+diff --git a/plugin.json b/plugin.json
+index 918c7c0..26b6ac8 100644
+--- a/plugin.json
++++ b/plugin.json
+@@ -1,7 +1,7 @@
+ {
+   "name": "agent-strace",
+   "description": "Capture, replay, and analyze GitHub Copilot CLI agent sessions.",
+-  "version": "0.122.0",
++  "version": "0.122.1",
+   "author": {
+     "name": "Siddhant Khare",
+     "email": "<redacted>"
+diff --git a/plugins/agent-strace-codex/.codex-plugin/plugin.json b/plugins/agent-strace-codex/.codex-plugin/plugin.json
+index ccb3144..7f9bf3e 100644
+--- a/plugins/agent-strace-codex/.codex-plugin/plugin.json
++++ b/plugins/agent-strace-codex/.codex-plugin/plugin.json
+@@ -1,6 +1,6 @@
+ {
+   "name": "agent-strace",
+-  "version": "0.122.0",
++  "version": "0.122.1",
+   "description": "Capture and investigate OpenAI Codex agent sessions with local AgentTrace hooks and a reusable skill.",
+   "author": {
+     "name": "Siddhant Khare",
+diff --git a/plugins/agent-strace/plugin.json b/plugins/agent-strace/plugin.json
+index dbf52c8..2d04081 100644
+--- a/plugins/agent-strace/plugin.json
++++ b/plugins/agent-strace/plugin.json
+@@ -2,7 +2,7 @@
+   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+   "name": "agent-strace",
+   "description": "Capture, replay, and analyze GitHub Copilot CLI agent sessions.",
+-  "version": "0.122.0",
++  "version": "0.122.1",
+   "author": {
+     "name": "Siddhant Khare",
+     "email": "<redacted>"
+diff --git a/server.json b/server.json
+index cf731aa..81753f4 100644
+--- a/server.json
++++ b/server.json
+@@ -8,13 +8,13 @@
+     "source": "github"
+   },
+   "websiteUrl": "https://github.com/Siddhant-K-code/agent-trace/blob/main/docs/mcp.md",
+-  "version": "0.122.0",
++  "version": "0.122.1",
+   "packages": [
+     {
+       "registryType": "pypi",
+       "registryBaseUrl": "https://pypi.org",
+       "identifier": "agent-strace",
+-      "version": "0.122.0",
++      "version": "0.122.1",
+       "runtimeHint": "uvx",
+       "transport": {
+         "type": "stdio"
+diff --git a/src/agent_trace/__init__.py b/src/agent_trace/__init__.py
+index 95e8f21..50df597 100644
+--- a/src/agent_trace/__init__.py
++++ b/src/agent_trace/__init__.py
+@@ -2,7 +2,7 @@
+ 
+ from __future__ import annotations
+ 
+-__version__ = "0.122.0"
++__version__ = "0.122.1"
+ 
+ # The decorator API is exported lazily (PEP 562) so ``import agent_trace``
+ # stays cheap and does not load the store until a name is first used.
+diff --git a/src/agent_trace/jsonl_import.py b/src/agent_trace/jsonl_import.py
+index af8124a..a668696 100755
+--- a/src/agent_trace/jsonl_import.py
++++ b/src/agent_trace/jsonl_import.py
+@@ -24,6 +24,7 @@ from typing import Any, Iterator
+ from .models import EventType, SessionMeta, TraceEvent, usable_number, usable_time
+ from .redact import redact_data
+ from .store import TraceStore, resolve_trace_dir, validate_session_id
++from .pairing import link_response
+ from .transcript_import import transcript_format
+ 
+ # Record types that only a Claude Code transcript writes. A log without one
+@@ -495,6 +496,8 @@ def _import_jsonl(
+     redacted_events: list[TraceEvent] = []
+     pending_compaction: set[str] = set()
+     pending_context: dict[str, str] = {}
++    # tool_use_id -> tool_call event, for linking results to their call.
++    pending_calls: dict[str, TraceEvent] = {}
+ 
+     # Claude Code writes one line per content block of a response, and each
+     # line repeats the response's usage. Count it once, on the last line.
+@@ -573,17 +576,27 @@ def _import_jsonl(
+                 for tr in tool_results:
+                     _c, hit = _redact_text(tr["content"], store.redact)
+                     preview = (_c[:2000] + "..." if len(_c) > 2000 else _c) if _c else ""
++                    result_data: dict[str, Any] = {
++                        "tool_use_id": tr["tool_use_id"],
++                        "result": preview,
++                        "content_preview": preview,
++                        **({"is_error": True} if tr["is_error"] else {}),
++                        **provenance,
++                    }
++                    call_event = (
++                        pending_calls.pop(tr["tool_use_id"], None)
++                        if isinstance(tr["tool_use_id"], str) and tr["tool_use_id"] else None
++                    )
++                    if call_event is not None:
++                        result_data["tool_name"] = call_event.data.get("tool_name", "")
+                     event = TraceEvent(
+                         event_type=EventType.TOOL_RESULT,
+                         timestamp=ts,
+                         session_id=meta.session_id,
+-                        data={
+-                            "tool_use_id": tr["tool_use_id"],
+-                            "content_preview": preview,
+-                            **({"is_error": True} if tr["is_error"] else {}),
+-                            **provenance,
+-                        },
++                        data=result_data,
+                     )
++                    if call_event is not None:
++                        link_response(event, call_event.event_id, call_event.timestamp)
+                     if hit:
+                         redacted_events.append(event)
+                     events.append(event)
+@@ -656,6 +669,7 @@ def _import_jsonl(
+                         "tool_name": tc["name"],
+                         "arguments": tc["input"],
+                         "request_id": tc["id"],
++                        **({"tool_use_id": tc["id"]} if tc["id"] else {}),
+                         **provenance,
+                     }
+                     caller = tc.get("caller", {})
+@@ -674,6 +688,8 @@ def _import_jsonl(
+                         data=tool_data,
+                     )
+                     events.append(event)
++                    if isinstance(tc["id"], str) and tc["id"]:
++                        pending_calls[tc["id"]] = event
+                     meta.tool_calls += 1
+ 
+             # Log assistant text whenever present, including messages that also
+diff --git a/src/agent_trace/otlp.py b/src/agent_trace/otlp.py
+index 0d8c26e..440d19a 100644
+--- a/src/agent_trace/otlp.py
++++ b/src/agent_trace/otlp.py
+@@ -515,6 +515,27 @@ def _tool_span_name(tool_name: object) -> str:
+     return f"{_OP_EXECUTE_TOOL} {tool_name}"
+ 
+ 
++def _tool_call_id(call_event: TraceEvent | None, event: TraceEvent) -> str:
++    """The tool-call ID the model/transcript uses, falling back to an event ID."""
++    for source in (call_event, event):
++        if source is not None and isinstance(source.data, Mapping):
++            for key in ("tool_use_id", "request_id"):
++                value = source.data.get(key)
++                if isinstance(value, str) and value:
++                    return value
++    return event_id_of(call_event if call_event else event)
++
++
++def _tool_result_text(event: TraceEvent) -> str:
++    """The result text a tool response carries, hooks' ``result`` first."""
++    if isinstance(event.data, Mapping):
++        for key in ("result", "content_preview"):
++            value = event.data.get(key)
++            if value:
++                return value
++    return ""
++
++
+ def _float_value(data: Mapping[str, Any], keys: tuple[str, ...]) -> float | None:
+     for key in keys:
+         if key not in data or isinstance(data[key], bool):
+@@ -1321,7 +1342,7 @@ def session_to_otlp(
+             span_attrs = {
+                 _SEMCONV_TOOL_NAME: tool_name,
+                 _SEMCONV_OP: "tool.call",
+-                _SEMCONV_TOOL_CALL_ID: event_id_of(call_event if call_event else event),
++                _SEMCONV_TOOL_CALL_ID: _tool_call_id(call_event, event),
+             }
+             if call_event:
+                 args = object_field(call_event.data, "arguments", {})
+@@ -1329,7 +1350,7 @@ def session_to_otlp(
+                     for k, v in args.items():
+                         span_attrs[f"tool.input.{k}"] = str(v)[:200]
+ 
+-            result = event.data.get("result", "")
++            result = _tool_result_text(event)
+             if result:
+                 span_attrs["tool.output"] = str(result)[:500]
+ 
+@@ -1374,7 +1395,7 @@ def session_to_otlp(
+                 span_attrs = {
+                     _SEMCONV_TOOL_NAME: tool_name,
+                     _SEMCONV_OP: "tool.call",
+-                    _SEMCONV_TOOL_CALL_ID: event_id_of(call_event if call_event else event),
++                    _SEMCONV_TOOL_CALL_ID: _tool_call_id(call_event, event),
+                     "tool.name": tool_name,
+                 }
+             if error_msg:
+@@ -1460,7 +1481,7 @@ def session_to_otlp(
+             "attributes": _make_attributes({
+                 _SEMCONV_TOOL_NAME: tool_name,
+                 _SEMCONV_OP: "tool.call",
+-                _SEMCONV_TOOL_CALL_ID: event_id_of(call_event),
++                _SEMCONV_TOOL_CALL_ID: _tool_call_id(call_event, call_event),
+                 "tool.name": tool_name,
+                 **{f"tool.input.{k}": str(v)[:200] for k, v in object_field(call_event.data, "arguments", {}).items()},
+             }),
+@@ -1892,7 +1913,7 @@ def session_to_otlp_genai(
+             tool_attrs: dict = {
+                 _SEMCONV_TOOL_NAME: tool_name,
+                 _SEMCONV_OP: _OP_EXECUTE_TOOL,
+-                _SEMCONV_TOOL_CALL_ID: event_id_of(call_event if call_event else event),
++                _SEMCONV_TOOL_CALL_ID: _tool_call_id(call_event, event),
+                 _OI_SPAN_KIND: "TOOL",
+                 _OI_SESSION_ID: meta.session_id,
+                 **_conversation_attributes(meta),
+@@ -1901,7 +1922,7 @@ def session_to_otlp_genai(
+             if call_event:
+                 tool_attrs.update(_tool_input_attributes(call_event.data.get("arguments", {})))
+                 tool_attrs.update(_event_trace_attributes(call_event, "request"))
+-            result = event.data.get("result", "")
++            result = _tool_result_text(event)
+             if result:
+                 tool_attrs["gen_ai.tool.output"] = str(result)[:500]
+                 output_value, output_mime = _io_value(result, _TOOL_RESULT_LIMIT)
+@@ -1910,10 +1931,17 @@ def session_to_otlp_genai(
+                 tool_attrs[_SEMCONV_TOOL_CALL_RESULT] = _json_content(
+                     result, _TOOL_RESULT_LIMIT,
+                 )
++            is_error = isinstance(event.data, Mapping) and event.data.get("is_error") is True
++            if is_error:
++                tool_attrs[_SEMCONV_ERROR_TYPE] = (
++                    str_field(event.data, "error_type").strip() or "tool_error"
++                )
++                if result:
++                    tool_attrs["error.message"] = str(result)[:500]
+             tool_attrs.update(_event_trace_attributes(event, "response"))
+             tool_attrs["metadata"] = _openinference_metadata(tool_attrs)
+ 
+-            child_spans.append(retry_links.add({
++            span: dict[str, Any] = {
+                 "traceId": trace_id,
+                 "spanId": span_id_of(call_event if call_event else event),
+                 "parentSpanId": root_span_id,
+@@ -1924,8 +1952,19 @@ def session_to_otlp_genai(
+                     span_start + duration_ns / 1_000_000_000
+                 ),
+                 "attributes": _make_attributes(tool_attrs),
+-                "status": {"code": 0},  # STATUS_CODE_UNSET
+-            }, call_event, event))
++                "status": (
++                    {"code": 2, "message": str(result)[:200]} if is_error
++                    else {"code": 0}  # STATUS_CODE_UNSET
++                ),
++            }
++            if is_error:
++                span["events"] = [_make_event("exception", event.timestamp, {
++                    "exception.type": tool_attrs[_SEMCONV_ERROR_TYPE],
++                    "exception.message": str(result)[:500],
++                    "exception.escaped": False,
++                    **_event_trace_attributes(event, "response"),
++                })]
++            child_spans.append(retry_links.add(span, call_event, event))
+ 
+         elif event.event_type == EventType.ERROR:
+             req_event = requests.match_parent(event)
+@@ -1956,7 +1995,7 @@ def session_to_otlp_genai(
+             error_attrs: dict[str, Any] = {
+                 _SEMCONV_TOOL_NAME: tool_name,
+                 _SEMCONV_OP: _OP_EXECUTE_TOOL,
+-                _SEMCONV_TOOL_CALL_ID: event_id_of(call_event if call_event else event),
++                _SEMCONV_TOOL_CALL_ID: _tool_call_id(call_event, event),
+                 _SEMCONV_ERROR_TYPE: error_type,
+                 _OI_SPAN_KIND: "TOOL",
+                 _OI_SESSION_ID: meta.session_id,
+@@ -2030,7 +2069,7 @@ def session_to_otlp_genai(
+         tool_attrs: dict[str, Any] = {
+             _SEMCONV_TOOL_NAME: tool_name,
+             _SEMCONV_OP: _OP_EXECUTE_TOOL,
+-            _SEMCONV_TOOL_CALL_ID: event_id_of(call_event),
++            _SEMCONV_TOOL_CALL_ID: _tool_call_id(call_event, call_event),
+             _OI_SPAN_KIND: "TOOL",
+             _OI_SESSION_ID: meta.session_id,
+             **_conversation_attributes(meta),
+diff --git a/tests/test_jsonl_import.py b/tests/test_jsonl_import.py
+index c2f7b75..da776b7 100644
+--- a/tests/test_jsonl_import.py
++++ b/tests/test_jsonl_import.py
+@@ -68,6 +68,45 @@ class TestJSONLImport(unittest.TestCase):
+         self.assertIs(results["t1"]["is_error"], True)
+         self.assertNotIn("is_error", results["t2"])
+ 
++    def test_tool_result_pairs_with_tool_call(self):
++        path = self._write_jsonl([
++            {"type": "assistant", "sessionId": "pair1",
++             "timestamp": "2025-01-01T00:00:01Z",
++             "message": {"role": "assistant", "model": "m",
++                         "content": [{"type": "tool_use", "id": "toolu_1",
++                                      "name": "Glob", "input": {"pattern": "*.py"}}]},
++             "uuid": "u1"},
++            {"type": "user", "sessionId": "pair1",
++             "timestamp": "2025-01-01T00:00:04Z",
++             "message": {"role": "user", "content": [
++                 {"type": "tool_result", "tool_use_id": "toolu_1", "content": "a.py"},
++                 {"type": "tool_result", "tool_use_id": "orphan", "content": "lost"},
++             ]}, "uuid": "u2"},
++        ])
++        sid = import_jsonl(path, store=self.store)
++        events = self.store.load_events(sid)
++        call = next(e for e in events if e.event_type == EventType.TOOL_CALL)
++        paired = next(e for e in events
++                      if e.event_type == EventType.TOOL_RESULT and e.data["tool_use_id"] == "toolu_1")
++        orphan = next(e for e in events if e.data.get("tool_use_id") == "orphan")
++        self.assertEqual(call.data["tool_use_id"], "toolu_1")
++        self.assertEqual(call.data["request_id"], "toolu_1")
++        self.assertEqual(paired.parent_id, call.event_id)
++        self.assertEqual(paired.duration_ms, 3000.0)
++        self.assertEqual(paired.data["tool_name"], "Glob")
++        self.assertEqual(paired.data["result"], "a.py")
++        self.assertEqual(orphan.parent_id, "")
++        self.assertNotIn("tool_name", orphan.data)
++
++        meta = self.store.load_meta(sid)
++        spans = session_to_otlp_genai(meta, events)["resourceSpans"][0]["scopeSpans"][0]["spans"]
++        tools = [s for s in spans if s["name"].startswith("execute_tool")]
++        self.assertEqual(len(tools), 2)  # paired Glob + unpaired orphan, no duplicate Glob
++        glob = next(s for s in tools if s["name"] == "execute_tool Glob")
++        attrs = {a["key"]: a["value"] for a in glob["attributes"]}
++        self.assertEqual(attrs["gen_ai.tool.call.id"]["stringValue"], "toolu_1")
++        self.assertIn("a.py", attrs["gen_ai.tool.call.result"]["stringValue"])
++
+     def test_import_basic_session(self):
+         path = self._write_jsonl([
+             {

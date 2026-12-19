@@ -1,0 +1,365 @@
+diff --git a/docs/commands.md b/docs/commands.md
+index df38cdc..abcf51f 100644
+--- a/docs/commands.md
++++ b/docs/commands.md
+@@ -185,6 +185,8 @@ agent-strace import <path.jsonl> [--discover]
+ ```
+ Import a Claude Code JSONL session log. `import` reads Claude Code transcripts only; capture Codex, GitHub Copilot CLI and other agents with hooks (see [`setup`](#setup)). `--discover` lists available sessions in `~/.claude/projects/`. It lists only regular files, or symlinks to them, and skips entries it cannot read, such as a broken symlink. The imported session starts with a `session_start` event, which holds the `cwd` when the log records a working directory.
+ 
++Each assistant message is stored as an `assistant_response` event. The last line of a message split over several lines sharing `message.id` carries the recorded `model`, `usage`, `response_id` and `stop_reason`, counted once. `cost` prices that recorded usage (instead of a payload-size estimate) and `export --format otlp` / `otlp-genai` emit it as a `chat {model}` span; see [production.md](production.md). Hook-only sessions record no usage and keep the estimate.
++
+ The first JSON-object line that is not skipped (see below) decides whether
+ the log is another agent's: a Codex rollout starts with a `session_meta`
+ record, and a Copilot CLI `events.jsonl` with a `session.start` record whose
+diff --git a/docs/production.md b/docs/production.md
+index fc3f659..12261fd 100644
+--- a/docs/production.md
++++ b/docs/production.md
+@@ -323,8 +323,16 @@ input.
+ - Langfuse's OTLP endpoint reads the same `gen_ai.usage.*` attributes and
+   subtracts the cache reads and writes from the input itself.
+ - Usage that a Claude Code import records on `assistant_response` events is
+-  not exported, because those events do not become model request spans or
+-  generations. `cost` still counts it.
++  exported as a `chat {model}` CLIENT span in both `otlp` and `otlp-genai`
++  (the root `assistant_response` event stays), with `gen_ai.request.model`,
++  `gen_ai.response.model`, `gen_ai.response.id`, `gen_ai.usage.*` (including
++  cache reads/writes) and `gen_ai.response.finish_reasons` from the recorded
++  stop reason. A transcript line has one timestamp, so the span starts at the
++  preceding event in the same context stream (or at the response time) and
++  carries `agent.strace.duration_measured: false` — its duration is not
++  measured. A message split over several lines sharing `message.id` is
++  counted once, on the usage-bearing line. Hook-only sessions record no
++  usage and export no such span.
+ 
+ ---
+ 
+diff --git a/examples/otlp/genai-conformance.json b/examples/otlp/genai-conformance.json
+index 529b255..22f4f82 100644
+--- a/examples/otlp/genai-conformance.json
++++ b/examples/otlp/genai-conformance.json
+@@ -12,7 +12,7 @@
+           {
+             "key": "service.version",
+             "value": {
+-              "stringValue": "0.114.2"
++              "stringValue": "0.121.1"
+             }
+           },
+           {
+@@ -27,7 +27,7 @@
+         {
+           "scope": {
+             "name": "agent-trace",
+-            "version": "0.114.2"
++            "version": "0.121.1"
+           },
+           "spans": [
+             {
+@@ -360,6 +360,12 @@
+                     "stringValue": "claude-3-5-sonnet"
+                   }
+                 },
++                {
++                  "key": "gen_ai.response.model",
++                  "value": {
++                    "stringValue": "claude-3-5-sonnet"
++                  }
++                },
+                 {
+                   "key": "llm.model_name",
+                   "value": {
+diff --git a/src/agent_trace/cost.py b/src/agent_trace/cost.py
+index 6d595c0..1a15e3a 100644
+--- a/src/agent_trace/cost.py
++++ b/src/agent_trace/cost.py
+@@ -459,6 +459,7 @@ class TokenCounter:
+     def __init__(self, recorded_usage: bool = False) -> None:
+         self.recorded_usage = recorded_usage
+         self._requests: Pairer[bool] = llm_pairer()
++        self._seen_response_ids: set[str] = set()
+ 
+     def observe(self, event: TraceEvent) -> None:
+         """Update the request pairing and switch to recorded usage if due."""
+@@ -468,6 +469,13 @@ class TokenCounter:
+             paired = self._requests.match(event) is not None
+             if not paired and _recorded_usage(event.data) is not None:
+                 self.recorded_usage = True
++        elif (
++            event.event_type == EventType.ASSISTANT_RESPONSE
++            and _recorded_usage(event.data) is not None
++        ):
++            # Imported transcripts record usage only on assistant_response;
++            # hook capture records none, so this never fires there.
++            self.recorded_usage = True
+ 
+     def usage(self, event: TraceEvent) -> TokenUsage:
+         """Observe *event* and return its token usage.
+@@ -475,12 +483,17 @@ class TokenCounter:
+         Size estimates have no cache split; recorded usage keeps the cache
+         reads and writes the provider reported.
+         """
+-        if not self.recorded_usage:
+-            self.observe(event)
++        self.observe(event)
+         if not self.recorded_usage:
+             return TokenUsage(*_event_tokens(event))
+-        if event.event_type != EventType.LLM_RESPONSE:
++        if event.event_type not in (EventType.LLM_RESPONSE, EventType.ASSISTANT_RESPONSE):
+             return TokenUsage()
++        if event.event_type == EventType.ASSISTANT_RESPONSE and isinstance(event.data, Mapping):
++            response_id = event.data.get("response_id")
++            if isinstance(response_id, str) and response_id:
++                if response_id in self._seen_response_ids:
++                    return TokenUsage()
++                self._seen_response_ids.add(response_id)
+         return _recorded_token_usage(event.data) or TokenUsage()
+ 
+     def count(self, event: TraceEvent) -> tuple[int, int]:
+diff --git a/src/agent_trace/jsonl_import.py b/src/agent_trace/jsonl_import.py
+index fc8f56a..2115a17 100755
+--- a/src/agent_trace/jsonl_import.py
++++ b/src/agent_trace/jsonl_import.py
+@@ -655,6 +655,13 @@ def _import_jsonl(
+                     response_data["text"] = response_text[:2000]
+                 if isinstance(usage, dict) and usage:
+                     response_data["usage"] = dict(usage)
++                    # Only the usage-bearing (last) line of a split message
++                    # carries the response identity, so consumers count it once.
++                    if isinstance(message_id, str) and message_id:
++                        response_data["response_id"] = message_id
++                    stop_reason = msg.get("stop_reason")
++                    if isinstance(stop_reason, str) and stop_reason:
++                        response_data["stop_reason"] = stop_reason
+                 # A post-compaction summary belongs with the response's usage.
+                 summary = (
+                     "" if usage_deferred else pending_context.pop(context_stream, "")
+diff --git a/src/agent_trace/otlp.py b/src/agent_trace/otlp.py
+index 7473699..0161b1f 100644
+--- a/src/agent_trace/otlp.py
++++ b/src/agent_trace/otlp.py
+@@ -90,6 +90,8 @@ _SEMCONV_SYSTEM = "gen_ai.system"
+ _SEMCONV_PROVIDER = "gen_ai.provider.name"
+ _SEMCONV_OP = "gen_ai.operation.name"
+ _SEMCONV_MODEL = "gen_ai.request.model"
++_SEMCONV_RESPONSE_MODEL = "gen_ai.response.model"
++_SEMCONV_RESPONSE_ID = "gen_ai.response.id"
+ _SEMCONV_INPUT_TOKENS = "gen_ai.usage.input_tokens"
+ _SEMCONV_OUTPUT_TOKENS = "gen_ai.usage.output_tokens"
+ _SEMCONV_REASONING_TOKENS = "gen_ai.usage.reasoning.output_tokens"
+@@ -1016,8 +1018,13 @@ def session_to_otlp(
+     # requests with their responses (see pairing.py)
+     calls: Pairer[TraceEvent] = tool_pairer()
+     requests: Pairer[TraceEvent] = llm_pairer()
++    prev_by_stream: dict[str, TraceEvent] = {}
+ 
+     for event in events:
++        _stream = event.data.get("context_stream") if isinstance(event.data, Mapping) else None
++        _stream = _stream if isinstance(_stream, str) and _stream else "main"
++        prev_event = prev_by_stream.get(_stream)
++        prev_by_stream[_stream] = event
+         if event.event_type == EventType.USER_PROMPT:
+             root_events.append(_make_event(
+                 "user_prompt",
+@@ -1034,6 +1041,43 @@ def session_to_otlp(
+                 event.timestamp,
+                 {"text": text},
+             ))
++            # Imported transcripts record usage only on assistant_response;
++            # export it as a model-call span (root event kept for compat).
++            # No request start was recorded: start at the preceding event in
++            # this stream, or at the response time, marked unmeasured.
++            usage, has_in, has_out = usage_detail(event.data)
++            if has_in or has_out:
++                span_attrs: dict = {_SEMCONV_OP: "chat"}
++                model = event_model(event.data)
++                if model:
++                    span_attrs[_SEMCONV_MODEL] = model
++                    span_attrs[_SEMCONV_RESPONSE_MODEL] = model
++                if isinstance(event.data, Mapping) and isinstance(event.data.get("response_id"), str) and event.data["response_id"]:
++                    span_attrs[_SEMCONV_RESPONSE_ID] = event.data["response_id"]
++                if has_in:
++                    span_attrs[_SEMCONV_INPUT_TOKENS] = usage.input_tokens
++                    span_attrs.update(_cache_attributes(usage))
++                if has_out:
++                    span_attrs[_SEMCONV_OUTPUT_TOKENS] = usage.output_tokens
++                finish = event.data.get("stop_reason", event.data.get("finish_reason", "")) if isinstance(event.data, Mapping) else ""
++                if finish:
++                    span_attrs[_SEMCONV_FINISH_REASON] = _finish_reasons(finish)
++                _start = prev_event.timestamp if prev_event else event.timestamp
++                span_attrs["agent.strace.duration_measured"] = False
++                span_attrs["agent.strace.span_start_basis"] = (
++                    "preceding_event" if _start < event.timestamp else "response_time"
++                )
++                child_spans.append(retry_links.add({
++                    "traceId": trace_id,
++                    "spanId": span_id_of(event),
++                    "parentSpanId": root_span_id,
++                    "name": _model_span_name(model),
++                    "kind": 3,
++                    "startTimeUnixNano": _ts_to_nanos(_start),
++                    "endTimeUnixNano": _ts_to_nanos(event.timestamp),
++                    "attributes": _make_attributes(span_attrs),
++                    "status": {"code": 0},
++                }, event))
+ 
+         elif event.event_type == EventType.DECISION:
+             root_events.append(_make_event(
+@@ -1345,6 +1389,8 @@ def _genai_llm_span(
+     req_event: TraceEvent | None,
+     event: TraceEvent,
+     span_id: str,
++    *,
++    span_start_override: float | None = None,
+ ) -> dict:
+     """Build the ``chat`` model request span for one model request.
+ 
+@@ -1352,9 +1398,19 @@ def _genai_llm_span(
+     to ``req_event``. A failed or cancelled request (see :func:`llm_failure`)
+     gets ERROR status and ``error.type``; a completed one keeps OK status.
+     ``span_id`` is the span ID of ``req_event``, or of ``event`` without one.
++
++    ``span_start_override`` is for a response whose request start was not
++    recorded (an imported transcript line carries one timestamp). The span
++    then starts at the preceding event in the same context stream, or at
++    the response time itself, and ``agent.strace.duration_measured`` is
++    False so the span does not claim a measured duration.
+     """
+-    span_start = req_event.timestamp if req_event else event.timestamp
+-    span_end = event.timestamp
++    if span_start_override is not None:
++        span_start = span_start_override
++        span_end = event.timestamp
++    else:
++        span_start = req_event.timestamp if req_event else event.timestamp
++        span_end = event.timestamp
+ 
+     model = event.data.get("model", "") or (
+         req_event.data.get("model", "") if req_event else ""
+@@ -1379,7 +1435,17 @@ def _genai_llm_span(
+     }
+     if model:
+         llm_attrs[_SEMCONV_MODEL] = model
++        llm_attrs[_SEMCONV_RESPONSE_MODEL] = model
+         llm_attrs[_OI_LLM_MODEL] = model
++    if isinstance(event.data, Mapping):
++        response_id = event.data.get("response_id")
++        if isinstance(response_id, str) and response_id:
++            llm_attrs[_SEMCONV_RESPONSE_ID] = response_id
++    if span_start_override is not None:
++        llm_attrs["agent.strace.duration_measured"] = False
++        llm_attrs["agent.strace.span_start_basis"] = (
++            "preceding_event" if span_start_override < event.timestamp else "response_time"
++        )
+     if req_event:
+         max_tok = req_event.data.get("max_tokens")
+         if max_tok:
+@@ -1424,7 +1490,10 @@ def _genai_llm_span(
+         "name": _model_span_name(model),
+         "kind": 3,  # SPAN_KIND_CLIENT
+         "startTimeUnixNano": _ts_to_nanos(span_start),
+-        "endTimeUnixNano": _ts_to_nanos(max(span_end, span_start + 0.001)),
++        "endTimeUnixNano": _ts_to_nanos(
++            span_end if span_start_override is not None
++            else max(span_end, span_start + 0.001)
++        ),
+         "attributes": _make_attributes(llm_attrs),
+     }
+     if event.event_type == EventType.ERROR:
+@@ -1542,8 +1611,13 @@ def session_to_otlp_genai(
+     # Pair LLM requests and tool calls with their responses (see pairing.py)
+     requests: Pairer[TraceEvent] = llm_pairer()
+     calls: Pairer[TraceEvent] = tool_pairer()
++    prev_by_stream: dict[str, TraceEvent] = {}
+ 
+     for event in events:
++        _stream = event.data.get("context_stream") if isinstance(event.data, Mapping) else None
++        _stream = _stream if isinstance(_stream, str) and _stream else "main"
++        prev_event = prev_by_stream.get(_stream)
++        prev_by_stream[_stream] = event
+         if event.event_type == EventType.USER_PROMPT:
+             event_attrs = {
+                 "gen_ai.prompt": str_field(event.data, "prompt", "")[:1000],
+@@ -1568,6 +1642,17 @@ def session_to_otlp_genai(
+                 event.timestamp,
+                 event_attrs,
+             ))
++            # Imported transcripts record usage only on assistant_response.
++            # Export it as a model-call span too; the request start was not
++            # recorded, so start at the preceding event in this stream.
++            if usage_detail(event.data)[1] or usage_detail(event.data)[2]:
++                child_spans.append(retry_links.add(_genai_llm_span(
++                    meta, trace_id, root_span_id, None, event,
++                    span_id_of(event),
++                    span_start_override=(
++                        prev_event.timestamp if prev_event else event.timestamp
++                    ),
++                ), event))
+ 
+         elif event.event_type == EventType.LLM_REQUEST:
+             requests.add(event)
+diff --git a/tests/test_jsonl_import.py b/tests/test_jsonl_import.py
+index 273dcdf..bd1fe13 100644
+--- a/tests/test_jsonl_import.py
++++ b/tests/test_jsonl_import.py
+@@ -184,6 +184,45 @@ class TestJSONLImport(unittest.TestCase):
+             record.cost_usd, (10 * 3 + 5000 * 0.30 + 1000 * 3.75 + 200 * 15) / 1e6, places=12,
+         )
+ 
++    def test_imported_usage_reaches_cost_and_otlp(self):
++        path = self._write_jsonl([
++            {"type": "user", "uuid": "u1", "parentUuid": None, "sessionId": "s1",
++             "timestamp": "2026-11-20T10:00:00.000Z", "cwd": "/work",
++             "message": {"role": "user", "content": "Say hello."}},
++            {"type": "assistant", "uuid": "a1", "parentUuid": "u1", "sessionId": "s1",
++             "timestamp": "2026-11-20T10:00:02.000Z", "cwd": "/work", "requestId": "req_1",
++             "message": {"id": "msg_1", "role": "assistant", "model": "claude-sonnet-4-5",
++                         "stop_reason": "end_turn",
++                         "usage": {"input_tokens": 25, "output_tokens": 6,
++                                   "cache_read_input_tokens": 0,
++                                   "cache_creation_input_tokens": 0},
++                         "content": [{"type": "text", "text": "Hello."}]}},
++        ])
++        session_id = import_jsonl(path, store=self.store)
++        from agent_trace.cost import estimate_cost
++        from agent_trace.otlp import session_to_otlp, session_to_otlp_genai
++
++        result = estimate_cost(self.store, session_id)
++        self.assertEqual((result.input_tokens, result.output_tokens), (25, 6))
++
++        meta = self.store.load_meta(session_id)
++        events = self.store.load_events(session_id)
++        for convert in (session_to_otlp, session_to_otlp_genai):
++            spans = convert(meta, events)["resourceSpans"][0]["scopeSpans"][0]["spans"]
++            chat = [s for s in spans if s["name"] == "chat claude-sonnet-4-5"]
++            self.assertEqual(len(chat), 1, convert)
++            self.assertEqual(chat[0]["kind"], 3)
++            attrs = {a["key"]: next(iter(a["value"].values())) for a in chat[0]["attributes"]}
++            self.assertEqual(attrs["gen_ai.request.model"], "claude-sonnet-4-5")
++            self.assertEqual(attrs["gen_ai.response.model"], "claude-sonnet-4-5")
++            self.assertEqual(attrs["gen_ai.response.id"], "msg_1")
++            self.assertEqual(int(attrs["gen_ai.usage.input_tokens"]), 25)
++            self.assertEqual(int(attrs["gen_ai.usage.output_tokens"]), 6)
++            self.assertEqual(attrs["agent.strace.duration_measured"], False)
++            self.assertTrue(any(e.get("name") == "assistant_response" or
++                                e.get("name") == "gen_ai.assistant.message"
++                                for s in spans for e in s.get("events", [])))
++
+     def test_import_tool_calls(self):
+         path = self._write_jsonl([
+             {
+@@ -831,12 +870,12 @@ class TestMalformedLog(unittest.TestCase):
+     def test_field_of_the_wrong_type_reads_as_absent(self):
+         cases = [(1, "message.usage", [v for v in VALUES if not isinstance(v, dict)])]
+         cases += [(line, field, VALUES) for line, field in (
+-            (1, "message.content.1.caller"), (1, "message.id"), (0, "message"), (1, "message"),
++            (1, "message.content.1.caller"), (0, "message"), (1, "message"),
+             (3, "toolUseResult"), (4, "subtype"), (5, "subtype"), (5, "content"), (0, "type"),
+         )]
+         cases += [(line, field, NOT_STRINGS) for line, field in (
+             (1, "message.content.0.text"), (0, "message.content"), (1, "message.content"),
+-            (2, "message.content.0.content"), (2, "message.content.0.content.0.text"),
++            (1, "message.id"), (2, "message.content.0.content"), (2, "message.content.0.content.0.text"),
+             (3, "toolUseResult.stdout"), (3, "toolUseResult.stderr"), (0, "cwd"), (0, "uuid"),
+             (0, "parentUuid"), (6, "agentId"),
+         )]

@@ -1,0 +1,2005 @@
+{
+  "schema_version": "1",
+  "model_id": "muse-glimmer-1.5",
+  "model_family": "muse_glimmer",
+  "output_dir": "/home/riftuser/lab/ltfx/matrix-pack",
+  "entries": [
+    {
+      "run_id": "moon-facts-json-2k-autoregressive",
+      "workload_id": "moon-facts-json",
+      "workload_version": "1+e84171914896",
+      "category": "structured_json",
+      "context_tier": "2k",
+      "decode_mode": "autoregressive",
+      "configured_depth": null,
+      "prompt": {
+        "workload_id": "moon-facts-json",
+        "workload_version": "1+e84171914896",
+        "context_tier": "2k",
+        "target_context_tokens": 2048,
+        "approx_chars_per_token": 4,
+        "filler_segments_used": 44,
+        "prompt_hash": "sha256:6dc841e24e7cc86b4661071674fd93ca23b9fd6c483e18dc92042056273fdc9e",
+        "prompt_char_count": 8246
+      },
+      "prompt_path": "/home/riftuser/lab/ltfx/matrix-pack/prompts/moon-facts-json-2k.txt",
+      "runner_results_dir": "/home/riftuser/lab/ltfx/matrix-pack/runner/moon-facts-json-2k-autoregressive",
+      "collector_output_dir": "/home/riftuser/lab/ltfx/matrix-pack/runs/moon-facts-json-2k-autoregressive",
+      "runnable": true,
+      "unsupported_reason": null,
+      "command_argv": [
+        "llmtracefx-optimizer",
+        "collect-mlx",
+        "--run-id",
+        "moon-facts-json-2k-autoregressive",
+        "--model-path",
+        "<TARGET_MODEL_PATH>",
+        "--model-id",
+        "muse-glimmer-1.5",
+        "--prompt-file",
+        "/home/riftuser/lab/ltfx/matrix-pack/prompts/moon-facts-json-2k.txt",
+        "--output-dir",
+        "/home/riftuser/lab/ltfx/matrix-pack/runs/moon-facts-json-2k-autoregressive",
+        "--max-tokens",
+        "2048"
+      ],
+      "max_tokens": 2048
+    },
+    {
+      "run_id": "moon-facts-json-2k-native-mtp-depth2",
+      "workload_id": "moon-facts-json",
+      "workload_version": "1+e84171914896",
+      "category": "structured_json",
+      "context_tier": "2k",
+      "decode_mode": "native-mtp",
+      "configured_depth": 2,
+      "prompt": {
+        "workload_id": "moon-facts-json",
+        "workload_version": "1+e84171914896",
+        "context_tier": "2k",
+        "target_context_tokens": 2048,
+        "approx_chars_per_token": 4,
+        "filler_segments_used": 44,
+        "prompt_hash": "sha256:6dc841e24e7cc86b4661071674fd93ca23b9fd6c483e18dc92042056273fdc9e",
+        "prompt_char_count": 8246
+      },
+      "prompt_path": "/home/riftuser/lab/ltfx/matrix-pack/prompts/moon-facts-json-2k.txt",
+      "runner_results_dir": "/home/riftuser/lab/ltfx/matrix-pack/runner/moon-facts-json-2k-native-mtp-depth2",
+      "collector_output_dir": "/home/riftuser/lab/ltfx/matrix-pack/runs/moon-facts-json-2k-native-mtp-depth2",
+      "runnable": false,
+      "unsupported_reason": "model family 'muse_glimmer' is not in this module's verified list of families with either MTP-weight-stripping behavior (mlx-lm) or experimental MTP dispatch (mlx-vlm). No known stable, metrics-differentiated native-MTP API was found for it; treat as unsupported until verified against current upstream source and added to this module's tables.",
+      "command_argv": [
+        "llmtracefx-optimizer",
+        "native-mtp",
+        "collect",
+        "--run-id",
+        "moon-facts-json-2k-native-mtp-depth2",
+        "--target-model-path",
+        "<TARGET_MODEL_PATH>",
+        "--mtp-sidecar-path",
+        "<MTP_SIDECAR_PATH>",
+        "--model-id",
+        "muse-glimmer-1.5",
+        "--prompt-file",
+        "/home/riftuser/lab/ltfx/matrix-pack/prompts/moon-facts-json-2k.txt",
+        "--output-dir",
+        "/home/riftuser/lab/ltfx/matrix-pack/runs/moon-facts-json-2k-native-mtp-depth2",
+        "--max-tokens",
+        "2048",
+        "--configured-depth",
+        "2"
+      ],
+      "max_tokens": 2048
+    },
+    {
+      "run_id": "moon-facts-json-2k-native-mtp-depth4",
+      "workload_id": "moon-facts-json",
+      "workload_version": "1+e84171914896",
+      "category": "structured_json",
+      "context_tier": "2k",
+      "decode_mode": "native-mtp",
+      "configured_depth": 4,
+      "prompt": {
+        "workload_id": "moon-facts-json",
+        "workload_version": "1+e84171914896",
+        "context_tier": "2k",
+        "target_context_tokens": 2048,
+        "approx_chars_per_token": 4,
+        "filler_segments_used": 44,
+        "prompt_hash": "sha256:6dc841e24e7cc86b4661071674fd93ca23b9fd6c483e18dc92042056273fdc9e",
+        "prompt_char_count": 8246
+      },
+      "prompt_path": "/home/riftuser/lab/ltfx/matrix-pack/prompts/moon-facts-json-2k.txt",
+      "runner_results_dir": "/home/riftuser/lab/ltfx/matrix-pack/runner/moon-facts-json-2k-native-mtp-depth4",
+      "collector_output_dir": "/home/riftuser/lab/ltfx/matrix-pack/runs/moon-facts-json-2k-native-mtp-depth4",
+      "runnable": false,
+      "unsupported_reason": "model family 'muse_glimmer' is not in this module's verified list of families with either MTP-weight-stripping behavior (mlx-lm) or experimental MTP dispatch (mlx-vlm). No known stable, metrics-differentiated native-MTP API was found for it; treat as unsupported until verified against current upstream source and added to this module's tables.",
+      "command_argv": [
+        "llmtracefx-optimizer",
+        "native-mtp",
+        "collect",
+        "--run-id",
+        "moon-facts-json-2k-native-mtp-depth4",
+        "--target-model-path",
+        "<TARGET_MODEL_PATH>",
+        "--mtp-sidecar-path",
+        "<MTP_SIDECAR_PATH>",
+        "--model-id",
+        "muse-glimmer-1.5",
+        "--prompt-file",
+        "/home/riftuser/lab/ltfx/matrix-pack/prompts/moon-facts-json-2k.txt",
+        "--output-dir",
+        "/home/riftuser/lab/ltfx/matrix-pack/runs/moon-facts-json-2k-native-mtp-depth4",
+        "--max-tokens",
+        "2048",
+        "--configured-depth",
+        "4"
+      ],
+      "max_tokens": 2048
+    },
+    {
+      "run_id": "invoice-json-2k-autoregressive",
+      "workload_id": "invoice-json",
+      "workload_version": "1+292973d865b9",
+      "category": "structured_json",
+      "context_tier": "2k",
+      "decode_mode": "autoregressive",
+      "configured_depth": null,
+      "prompt": {
+        "workload_id": "invoice-json",
+        "workload_version": "1+292973d865b9",
+        "context_tier": "2k",
+        "target_context_tokens": 2048,
+        "approx_chars_per_token": 4,
+        "filler_segments_used": 45,
+        "prompt_hash": "sha256:876daaadd540ced2bd85156f334ad90f3c95cdce4e8637b857f3348e7e3a6fb9",
+        "prompt_char_count": 8293
+      },
+      "prompt_path": "/home/riftuser/lab/ltfx/matrix-pack/prompts/invoice-json-2k.txt",
+      "runner_results_dir": "/home/riftuser/lab/ltfx/matrix-pack/runner/invoice-json-2k-autoregressive",
+      "collector_output_dir": "/home/riftuser/lab/ltfx/matrix-pack/runs/invoice-json-2k-autoregressive",
+      "runnable": true,
+      "unsupported_reason": null,
+      "command_argv": [
+        "llmtracefx-optimizer",
+        "collect-mlx",
+        "--run-id",
+        "invoice-json-2k-autoregressive",
+        "--model-path",
+        "<TARGET_MODEL_PATH>",
+        "--model-id",
+        "muse-glimmer-1.5",
+        "--prompt-file",
+        "/home/riftuser/lab/ltfx/matrix-pack/prompts/invoice-json-2k.txt",
+        "--output-dir",
+        "/home/riftuser/lab/ltfx/matrix-pack/runs/invoice-json-2k-autoregressive",
+        "--max-tokens",
+        "2048"
+      ],
+      "max_tokens": 2048
+    },
+    {
+      "run_id": "invoice-json-2k-native-mtp-depth2",
+      "workload_id": "invoice-json",
+      "workload_version": "1+292973d865b9",
+      "category": "structured_json",
+      "context_tier": "2k",
+      "decode_mode": "native-mtp",
+      "configured_depth": 2,
+      "prompt": {
+        "workload_id": "invoice-json",
+        "workload_version": "1+292973d865b9",
+        "context_tier": "2k",
+        "target_context_tokens": 2048,
+        "approx_chars_per_token": 4,
+        "filler_segments_used": 45,
+        "prompt_hash": "sha256:876daaadd540ced2bd85156f334ad90f3c95cdce4e8637b857f3348e7e3a6fb9",
+        "prompt_char_count": 8293
+      },
+      "prompt_path": "/home/riftuser/lab/ltfx/matrix-pack/prompts/invoice-json-2k.txt",
+      "runner_results_dir": "/home/riftuser/lab/ltfx/matrix-pack/runner/invoice-json-2k-native-mtp-depth2",
+      "collector_output_dir": "/home/riftuser/lab/ltfx/matrix-pack/runs/invoice-json-2k-native-mtp-depth2",
+      "runnable": false,
+      "unsupported_reason": "model family 'muse_glimmer' is not in this module's verified list of families with either MTP-weight-stripping behavior (mlx-lm) or experimental MTP dispatch (mlx-vlm). No known stable, metrics-differentiated native-MTP API was found for it; treat as unsupported until verified against current upstream source and added to this module's tables.",
+      "command_argv": [
+        "llmtracefx-optimizer",
+        "native-mtp",
+        "collect",
+        "--run-id",
+        "invoice-json-2k-native-mtp-depth2",
+        "--target-model-path",
+        "<TARGET_MODEL_PATH>",
+        "--mtp-sidecar-path",
+        "<MTP_SIDECAR_PATH>",
+        "--model-id",
+        "muse-glimmer-1.5",
+        "--prompt-file",
+        "/home/riftuser/lab/ltfx/matrix-pack/prompts/invoice-json-2k.txt",
+        "--output-dir",
+        "/home/riftuser/lab/ltfx/matrix-pack/runs/invoice-json-2k-native-mtp-depth2",
+        "--max-tokens",
+        "2048",
+        "--configured-depth",
+        "2"
+      ],
+      "max_tokens": 2048
+    },
+    {
+      "run_id": "invoice-json-2k-native-mtp-depth4",
+      "workload_id": "invoice-json",
+      "workload_version": "1+292973d865b9",
+      "category": "structured_json",
+      "context_tier": "2k",
+      "decode_mode": "native-mtp",
+      "configured_depth": 4,
+      "prompt": {
+        "workload_id": "invoice-json",
+        "workload_version": "1+292973d865b9",
+        "context_tier": "2k",
+        "target_context_tokens": 2048,
+        "approx_chars_per_token": 4,
+        "filler_segments_used": 45,
+        "prompt_hash": "sha256:876daaadd540ced2bd85156f334ad90f3c95cdce4e8637b857f3348e7e3a6fb9",
+        "prompt_char_count": 8293
+      },
+      "prompt_path": "/home/riftuser/lab/ltfx/matrix-pack/prompts/invoice-json-2k.txt",
+      "runner_results_dir": "/home/riftuser/lab/ltfx/matrix-pack/runner/invoice-json-2k-native-mtp-depth4",
+      "collector_output_dir": "/home/riftuser/lab/ltfx/matrix-pack/runs/invoice-json-2k-native-mtp-depth4",
+      "runnable": false,
+      "unsupported_reason": "model family 'muse_glimmer' is not in this module's verified list of families with either MTP-weight-stripping behavior (mlx-lm) or experimental MTP dispatch (mlx-vlm). No known stable, metrics-differentiated native-MTP API was found for it; treat as unsupported until verified against current upstream source and added to this module's tables.",
+      "command_argv": [
+        "llmtracefx-optimizer",
+        "native-mtp",
+        "collect",
+        "--run-id",
+        "invoice-json-2k-native-mtp-depth4",
+        "--target-model-path",
+        "<TARGET_MODEL_PATH>",
+        "--mtp-sidecar-path",
+        "<MTP_SIDECAR_PATH>",
+        "--model-id",
+        "muse-glimmer-1.5",
+        "--prompt-file",
+        "/home/riftuser/lab/ltfx/matrix-pack/prompts/invoice-json-2k.txt",
+        "--output-dir",
+        "/home/riftuser/lab/ltfx/matrix-pack/runs/invoice-json-2k-native-mtp-depth4",
+        "--max-tokens",
+        "2048",
+        "--configured-depth",
+        "4"
+      ],
+      "max_tokens": 2048
+    },
+    {
+      "run_id": "pr-summary-json-2k-autoregressive",
+      "workload_id": "pr-summary-json",
+      "workload_version": "1+bdc70e0d5a2f",
+      "category": "structured_json",
+      "context_tier": "2k",
+      "decode_mode": "autoregressive",
+      "configured_depth": null,
+      "prompt": {
+        "workload_id": "pr-summary-json",
+        "workload_version": "1+bdc70e0d5a2f",
+        "context_tier": "2k",
+        "target_context_tokens": 2048,
+        "approx_chars_per_token": 4,
+        "filler_segments_used": 44,
+        "prompt_hash": "sha256:970c34513496445ac81a5985515079c1cd64dda9f8940a41e197852f84d8eb95",
+        "prompt_char_count": 8203
+      },
+      "prompt_path": "/home/riftuser/lab/ltfx/matrix-pack/prompts/pr-summary-json-2k.txt",
+      "runner_results_dir": "/home/riftuser/lab/ltfx/matrix-pack/runner/pr-summary-json-2k-autoregressive",
+      "collector_output_dir": "/home/riftuser/lab/ltfx/matrix-pack/runs/pr-summary-json-2k-autoregressive",
+      "runnable": true,
+      "unsupported_reason": null,
+      "command_argv": [
+        "llmtracefx-optimizer",
+        "collect-mlx",
+        "--run-id",
+        "pr-summary-json-2k-autoregressive",
+        "--model-path",
+        "<TARGET_MODEL_PATH>",
+        "--model-id",
+        "muse-glimmer-1.5",
+        "--prompt-file",
+        "/home/riftuser/lab/ltfx/matrix-pack/prompts/pr-summary-json-2k.txt",
+        "--output-dir",
+        "/home/riftuser/lab/ltfx/matrix-pack/runs/pr-summary-json-2k-autoregressive",
+        "--max-tokens",
+        "2048"
+      ],
+      "max_tokens": 2048
+    },
+    {
+      "run_id": "pr-summary-json-2k-native-mtp-depth2",
+      "workload_id": "pr-summary-json",
+      "workload_version": "1+bdc70e0d5a2f",
+      "category": "structured_json",
+      "context_tier": "2k",
+      "decode_mode": "native-mtp",
+      "configured_depth": 2,
+      "prompt": {
+        "workload_id": "pr-summary-json",
+        "workload_version": "1+bdc70e0d5a2f",
+        "context_tier": "2k",
+        "target_context_tokens": 2048,
+        "approx_chars_per_token": 4,
+        "filler_segments_used": 44,
+        "prompt_hash": "sha256:970c34513496445ac81a5985515079c1cd64dda9f8940a41e197852f84d8eb95",
+        "prompt_char_count": 8203
+      },
+      "prompt_path": "/home/riftuser/lab/ltfx/matrix-pack/prompts/pr-summary-json-2k.txt",
+      "runner_results_dir": "/home/riftuser/lab/ltfx/matrix-pack/runner/pr-summary-json-2k-native-mtp-depth2",
+      "collector_output_dir": "/home/riftuser/lab/ltfx/matrix-pack/runs/pr-summary-json-2k-native-mtp-depth2",
+      "runnable": false,
+      "unsupported_reason": "model family 'muse_glimmer' is not in this module's verified list of families with either MTP-weight-stripping behavior (mlx-lm) or experimental MTP dispatch (mlx-vlm). No known stable, metrics-differentiated native-MTP API was found for it; treat as unsupported until verified against current upstream source and added to this module's tables.",
+      "command_argv": [
+        "llmtracefx-optimizer",
+        "native-mtp",
+        "collect",
+        "--run-id",
+        "pr-summary-json-2k-native-mtp-depth2",
+        "--target-model-path",
+        "<TARGET_MODEL_PATH>",
+        "--mtp-sidecar-path",
+        "<MTP_SIDECAR_PATH>",
+        "--model-id",
+        "muse-glimmer-1.5",
+        "--prompt-file",
+        "/home/riftuser/lab/ltfx/matrix-pack/prompts/pr-summary-json-2k.txt",
+        "--output-dir",
+        "/home/riftuser/lab/ltfx/matrix-pack/runs/pr-summary-json-2k-native-mtp-depth2",
+        "--max-tokens",
+        "2048",
+        "--configured-depth",
+        "2"
+      ],
+      "max_tokens": 2048
+    },
+    {
+      "run_id": "pr-summary-json-2k-native-mtp-depth4",
+      "workload_id": "pr-summary-json",
+      "workload_version": "1+bdc70e0d5a2f",
+      "category": "structured_json",
+      "context_tier": "2k",
+      "decode_mode": "native-mtp",
+      "configured_depth": 4,
+      "prompt": {
+        "workload_id": "pr-summary-json",
+        "workload_version": "1+bdc70e0d5a2f",
+        "context_tier": "2k",
+        "target_context_tokens": 2048,
+        "approx_chars_per_token": 4,
+        "filler_segments_used": 44,
+        "prompt_hash": "sha256:970c34513496445ac81a5985515079c1cd64dda9f8940a41e197852f84d8eb95",
+        "prompt_char_count": 8203
+      },
+      "prompt_path": "/home/riftuser/lab/ltfx/matrix-pack/prompts/pr-summary-json-2k.txt",
+      "runner_results_dir": "/home/riftuser/lab/ltfx/matrix-pack/runner/pr-summary-json-2k-native-mtp-depth4",
+      "collector_output_dir": "/home/riftuser/lab/ltfx/matrix-pack/runs/pr-summary-json-2k-native-mtp-depth4",
+      "runnable": false,
+      "unsupported_reason": "model family 'muse_glimmer' is not in this module's verified list of families with either MTP-weight-stripping behavior (mlx-lm) or experimental MTP dispatch (mlx-vlm). No known stable, metrics-differentiated native-MTP API was found for it; treat as unsupported until verified against current upstream source and added to this module's tables.",
+      "command_argv": [
+        "llmtracefx-optimizer",
+        "native-mtp",
+        "collect",
+        "--run-id",
+        "pr-summary-json-2k-native-mtp-depth4",
+        "--target-model-path",
+        "<TARGET_MODEL_PATH>",
+        "--mtp-sidecar-path",
+        "<MTP_SIDECAR_PATH>",
+        "--model-id",
+        "muse-glimmer-1.5",
+        "--prompt-file",
+        "/home/riftuser/lab/ltfx/matrix-pack/prompts/pr-summary-json-2k.txt",
+        "--output-dir",
+        "/home/riftuser/lab/ltfx/matrix-pack/runs/pr-summary-json-2k-native-mtp-depth4",
+        "--max-tokens",
+        "2048",
+        "--configured-depth",
+        "4"
+      ],
+      "max_tokens": 2048
+    },
+    {
+      "run_id": "deploy-plan-schema-2k-autoregressive",
+      "workload_id": "deploy-plan-schema",
+      "workload_version": "1+58be37c48c78",
+      "category": "json_schema",
+      "context_tier": "2k",
+      "decode_mode": "autoregressive",
+      "configured_depth": null,
+      "prompt": {
+        "workload_id": "deploy-plan-schema",
+        "workload_version": "1+58be37c48c78",
+        "context_tier": "2k",
+        "target_context_tokens": 2048,
+        "approx_chars_per_token": 4,
+        "filler_segments_used": 45,
+        "prompt_hash": "sha256:d4b42a6598170d3ae9f7226136ffde129b83779ceb9f2410e15c45e03020d7a2",
+        "prompt_char_count": 8254
+      },
+      "prompt_path": "/home/riftuser/lab/ltfx/matrix-pack/prompts/deploy-plan-schema-2k.txt",
+      "runner_results_dir": "/home/riftuser/lab/ltfx/matrix-pack/runner/deploy-plan-schema-2k-autoregressive",
+      "collector_output_dir": "/home/riftuser/lab/ltfx/matrix-pack/runs/deploy-plan-schema-2k-autoregressive",
+      "runnable": true,
+      "unsupported_reason": null,
+      "command_argv": [
+        "llmtracefx-optimizer",
+        "collect-mlx",
+        "--run-id",
+        "deploy-plan-schema-2k-autoregressive",
+        "--model-path",
+        "<TARGET_MODEL_PATH>",
+        "--model-id",
+        "muse-glimmer-1.5",
+        "--prompt-file",
+        "/home/riftuser/lab/ltfx/matrix-pack/prompts/deploy-plan-schema-2k.txt",
+        "--output-dir",
+        "/home/riftuser/lab/ltfx/matrix-pack/runs/deploy-plan-schema-2k-autoregressive",
+        "--max-tokens",
+        "2048"
+      ],
+      "max_tokens": 2048
+    },
+    {
+      "run_id": "deploy-plan-schema-2k-native-mtp-depth2",
+      "workload_id": "deploy-plan-schema",
+      "workload_version": "1+58be37c48c78",
+      "category": "json_schema",
+      "context_tier": "2k",
+      "decode_mode": "native-mtp",
+      "configured_depth": 2,
+      "prompt": {
+        "workload_id": "deploy-plan-schema",
+        "workload_version": "1+58be37c48c78",
+        "context_tier": "2k",
+        "target_context_tokens": 2048,
+        "approx_chars_per_token": 4,
+        "filler_segments_used": 45,
+        "prompt_hash": "sha256:d4b42a6598170d3ae9f7226136ffde129b83779ceb9f2410e15c45e03020d7a2",
+        "prompt_char_count": 8254
+      },
+      "prompt_path": "/home/riftuser/lab/ltfx/matrix-pack/prompts/deploy-plan-schema-2k.txt",
+      "runner_results_dir": "/home/riftuser/lab/ltfx/matrix-pack/runner/deploy-plan-schema-2k-native-mtp-depth2",
+      "collector_output_dir": "/home/riftuser/lab/ltfx/matrix-pack/runs/deploy-plan-schema-2k-native-mtp-depth2",
+      "runnable": false,
+      "unsupported_reason": "model family 'muse_glimmer' is not in this module's verified list of families with either MTP-weight-stripping behavior (mlx-lm) or experimental MTP dispatch (mlx-vlm). No known stable, metrics-differentiated native-MTP API was found for it; treat as unsupported until verified against current upstream source and added to this module's tables.",
+      "command_argv": [
+        "llmtracefx-optimizer",
+        "native-mtp",
+        "collect",
+        "--run-id",
+        "deploy-plan-schema-2k-native-mtp-depth2",
+        "--target-model-path",
+        "<TARGET_MODEL_PATH>",
+        "--mtp-sidecar-path",
+        "<MTP_SIDECAR_PATH>",
+        "--model-id",
+        "muse-glimmer-1.5",
+        "--prompt-file",
+        "/home/riftuser/lab/ltfx/matrix-pack/prompts/deploy-plan-schema-2k.txt",
+        "--output-dir",
+        "/home/riftuser/lab/ltfx/matrix-pack/runs/deploy-plan-schema-2k-native-mtp-depth2",
+        "--max-tokens",
+        "2048",
+        "--configured-depth",
+        "2"
+      ],
+      "max_tokens": 2048
+    },
+    {
+      "run_id": "deploy-plan-schema-2k-native-mtp-depth4",
+      "workload_id": "deploy-plan-schema",
+      "workload_version": "1+58be37c48c78",
+      "category": "json_schema",
+      "context_tier": "2k",
+      "decode_mode": "native-mtp",
+      "configured_depth": 4,
+      "prompt": {
+        "workload_id": "deploy-plan-schema",
+        "workload_version": "1+58be37c48c78",
+        "context_tier": "2k",
+        "target_context_tokens": 2048,
+        "approx_chars_per_token": 4,
+        "filler_segments_used": 45,
+        "prompt_hash": "sha256:d4b42a6598170d3ae9f7226136ffde129b83779ceb9f2410e15c45e03020d7a2",
+        "prompt_char_count": 8254
+      },
+      "prompt_path": "/home/riftuser/lab/ltfx/matrix-pack/prompts/deploy-plan-schema-2k.txt",
+      "runner_results_dir": "/home/riftuser/lab/ltfx/matrix-pack/runner/deploy-plan-schema-2k-native-mtp-depth4",
+      "collector_output_dir": "/home/riftuser/lab/ltfx/matrix-pack/runs/deploy-plan-schema-2k-native-mtp-depth4",
+      "runnable": false,
+      "unsupported_reason": "model family 'muse_glimmer' is not in this module's verified list of families with either MTP-weight-stripping behavior (mlx-lm) or experimental MTP dispatch (mlx-vlm). No known stable, metrics-differentiated native-MTP API was found for it; treat as unsupported until verified against current upstream source and added to this module's tables.",
+      "command_argv": [
+        "llmtracefx-optimizer",
+        "native-mtp",
+        "collect",
+        "--run-id",
+        "deploy-plan-schema-2k-native-mtp-depth4",
+        "--target-model-path",
+        "<TARGET_MODEL_PATH>",
+        "--mtp-sidecar-path",
+        "<MTP_SIDECAR_PATH>",
+        "--model-id",
+        "muse-glimmer-1.5",
+        "--prompt-file",
+        "/home/riftuser/lab/ltfx/matrix-pack/prompts/deploy-plan-schema-2k.txt",
+        "--output-dir",
+        "/home/riftuser/lab/ltfx/matrix-pack/runs/deploy-plan-schema-2k-native-mtp-depth4",
+        "--max-tokens",
+        "2048",
+        "--configured-depth",
+        "4"
+      ],
+      "max_tokens": 2048
+    },
+    {
+      "run_id": "bug-triage-schema-2k-autoregressive",
+      "workload_id": "bug-triage-schema",
+      "workload_version": "1+455901959aab",
+      "category": "json_schema",
+      "context_tier": "2k",
+      "decode_mode": "autoregressive",
+      "configured_depth": null,
+      "prompt": {
+        "workload_id": "bug-triage-schema",
+        "workload_version": "1+455901959aab",
+        "context_tier": "2k",
+        "target_context_tokens": 2048,
+        "approx_chars_per_token": 4,
+        "filler_segments_used": 45,
+        "prompt_hash": "sha256:763887fd14f7d70fb18048d6ce96743b4e4d63a201cb1b5d55ac35931ac353ec",
+        "prompt_char_count": 8310
+      },
+      "prompt_path": "/home/riftuser/lab/ltfx/matrix-pack/prompts/bug-triage-schema-2k.txt",
+      "runner_results_dir": "/home/riftuser/lab/ltfx/matrix-pack/runner/bug-triage-schema-2k-autoregressive",
+      "collector_output_dir": "/home/riftuser/lab/ltfx/matrix-pack/runs/bug-triage-schema-2k-autoregressive",
+      "runnable": true,
+      "unsupported_reason": null,
+      "command_argv": [
+        "llmtracefx-optimizer",
+        "collect-mlx",
+        "--run-id",
+        "bug-triage-schema-2k-autoregressive",
+        "--model-path",
+        "<TARGET_MODEL_PATH>",
+        "--model-id",
+        "muse-glimmer-1.5",
+        "--prompt-file",
+        "/home/riftuser/lab/ltfx/matrix-pack/prompts/bug-triage-schema-2k.txt",
+        "--output-dir",
+        "/home/riftuser/lab/ltfx/matrix-pack/runs/bug-triage-schema-2k-autoregressive",
+        "--max-tokens",
+        "2048"
+      ],
+      "max_tokens": 2048
+    },
+    {
+      "run_id": "bug-triage-schema-2k-native-mtp-depth2",
+      "workload_id": "bug-triage-schema",
+      "workload_version": "1+455901959aab",
+      "category": "json_schema",
+      "context_tier": "2k",
+      "decode_mode": "native-mtp",
+      "configured_depth": 2,
+      "prompt": {
+        "workload_id": "bug-triage-schema",
+        "workload_version": "1+455901959aab",
+        "context_tier": "2k",
+        "target_context_tokens": 2048,
+        "approx_chars_per_token": 4,
+        "filler_segments_used": 45,
+        "prompt_hash": "sha256:763887fd14f7d70fb18048d6ce96743b4e4d63a201cb1b5d55ac35931ac353ec",
+        "prompt_char_count": 8310
+      },
+      "prompt_path": "/home/riftuser/lab/ltfx/matrix-pack/prompts/bug-triage-schema-2k.txt",
+      "runner_results_dir": "/home/riftuser/lab/ltfx/matrix-pack/runner/bug-triage-schema-2k-native-mtp-depth2",
+      "collector_output_dir": "/home/riftuser/lab/ltfx/matrix-pack/runs/bug-triage-schema-2k-native-mtp-depth2",
+      "runnable": false,
+      "unsupported_reason": "model family 'muse_glimmer' is not in this module's verified list of families with either MTP-weight-stripping behavior (mlx-lm) or experimental MTP dispatch (mlx-vlm). No known stable, metrics-differentiated native-MTP API was found for it; treat as unsupported until verified against current upstream source and added to this module's tables.",
+      "command_argv": [
+        "llmtracefx-optimizer",
+        "native-mtp",
+        "collect",
+        "--run-id",
+        "bug-triage-schema-2k-native-mtp-depth2",
+        "--target-model-path",
+        "<TARGET_MODEL_PATH>",
+        "--mtp-sidecar-path",
+        "<MTP_SIDECAR_PATH>",
+        "--model-id",
+        "muse-glimmer-1.5",
+        "--prompt-file",
+        "/home/riftuser/lab/ltfx/matrix-pack/prompts/bug-triage-schema-2k.txt",
+        "--output-dir",
+        "/home/riftuser/lab/ltfx/matrix-pack/runs/bug-triage-schema-2k-native-mtp-depth2",
+        "--max-tokens",
+        "2048",
+        "--configured-depth",
+        "2"
+      ],
+      "max_tokens": 2048
+    },
+    {
+      "run_id": "bug-triage-schema-2k-native-mtp-depth4",
+      "workload_id": "bug-triage-schema",
+      "workload_version": "1+455901959aab",
+      "category": "json_schema",
+      "context_tier": "2k",
+      "decode_mode": "native-mtp",
+      "configured_depth": 4,
+      "prompt": {
+        "workload_id": "bug-triage-schema",
+        "workload_version": "1+455901959aab",
+        "context_tier": "2k",
+        "target_context_tokens": 2048,
+        "approx_chars_per_token": 4,
+        "filler_segments_used": 45,
+        "prompt_hash": "sha256:763887fd14f7d70fb18048d6ce96743b4e4d63a201cb1b5d55ac35931ac353ec",
+        "prompt_char_count": 8310
+      },
+      "prompt_path": "/home/riftuser/lab/ltfx/matrix-pack/prompts/bug-triage-schema-2k.txt",
+      "runner_results_dir": "/home/riftuser/lab/ltfx/matrix-pack/runner/bug-triage-schema-2k-native-mtp-depth4",
+      "collector_output_dir": "/home/riftuser/lab/ltfx/matrix-pack/runs/bug-triage-schema-2k-native-mtp-depth4",
+      "runnable": false,
+      "unsupported_reason": "model family 'muse_glimmer' is not in this module's verified list of families with either MTP-weight-stripping behavior (mlx-lm) or experimental MTP dispatch (mlx-vlm). No known stable, metrics-differentiated native-MTP API was found for it; treat as unsupported until verified against current upstream source and added to this module's tables.",
+      "command_argv": [
+        "llmtracefx-optimizer",
+        "native-mtp",
+        "collect",
+        "--run-id",
+        "bug-triage-schema-2k-native-mtp-depth4",
+        "--target-model-path",
+        "<TARGET_MODEL_PATH>",
+        "--mtp-sidecar-path",
+        "<MTP_SIDECAR_PATH>",
+        "--model-id",
+        "muse-glimmer-1.5",
+        "--prompt-file",
+        "/home/riftuser/lab/ltfx/matrix-pack/prompts/bug-triage-schema-2k.txt",
+        "--output-dir",
+        "/home/riftuser/lab/ltfx/matrix-pack/runs/bug-triage-schema-2k-native-mtp-depth4",
+        "--max-tokens",
+        "2048",
+        "--configured-depth",
+        "4"
+      ],
+      "max_tokens": 2048
+    },
+    {
+      "run_id": "meeting-schema-2k-autoregressive",
+      "workload_id": "meeting-schema",
+      "workload_version": "1+d45d7bad5cdc",
+      "category": "json_schema",
+      "context_tier": "2k",
+      "decode_mode": "autoregressive",
+      "configured_depth": null,
+      "prompt": {
+        "workload_id": "meeting-schema",
+        "workload_version": "1+d45d7bad5cdc",
+        "context_tier": "2k",
+        "target_context_tokens": 2048,
+        "approx_chars_per_token": 4,
+        "filler_segments_used": 45,
+        "prompt_hash": "sha256:6996b35390e06a37bd38ebfe6ddf33d5dfae6ca5997aad6e95c892e0ff9f696c",
+        "prompt_char_count": 8277
+      },
+      "prompt_path": "/home/riftuser/lab/ltfx/matrix-pack/prompts/meeting-schema-2k.txt",
+      "runner_results_dir": "/home/riftuser/lab/ltfx/matrix-pack/runner/meeting-schema-2k-autoregressive",
+      "collector_output_dir": "/home/riftuser/lab/ltfx/matrix-pack/runs/meeting-schema-2k-autoregressive",
+      "runnable": true,
+      "unsupported_reason": null,
+      "command_argv": [
+        "llmtracefx-optimizer",
+        "collect-mlx",
+        "--run-id",
+        "meeting-schema-2k-autoregressive",
+        "--model-path",
+        "<TARGET_MODEL_PATH>",
+        "--model-id",
+        "muse-glimmer-1.5",
+        "--prompt-file",
+        "/home/riftuser/lab/ltfx/matrix-pack/prompts/meeting-schema-2k.txt",
+        "--output-dir",
+        "/home/riftuser/lab/ltfx/matrix-pack/runs/meeting-schema-2k-autoregressive",
+        "--max-tokens",
+        "2048"
+      ],
+      "max_tokens": 2048
+    },
+    {
+      "run_id": "meeting-schema-2k-native-mtp-depth2",
+      "workload_id": "meeting-schema",
+      "workload_version": "1+d45d7bad5cdc",
+      "category": "json_schema",
+      "context_tier": "2k",
+      "decode_mode": "native-mtp",
+      "configured_depth": 2,
+      "prompt": {
+        "workload_id": "meeting-schema",
+        "workload_version": "1+d45d7bad5cdc",
+        "context_tier": "2k",
+        "target_context_tokens": 2048,
+        "approx_chars_per_token": 4,
+        "filler_segments_used": 45,
+        "prompt_hash": "sha256:6996b35390e06a37bd38ebfe6ddf33d5dfae6ca5997aad6e95c892e0ff9f696c",
+        "prompt_char_count": 8277
+      },
+      "prompt_path": "/home/riftuser/lab/ltfx/matrix-pack/prompts/meeting-schema-2k.txt",
+      "runner_results_dir": "/home/riftuser/lab/ltfx/matrix-pack/runner/meeting-schema-2k-native-mtp-depth2",
+      "collector_output_dir": "/home/riftuser/lab/ltfx/matrix-pack/runs/meeting-schema-2k-native-mtp-depth2",
+      "runnable": false,
+      "unsupported_reason": "model family 'muse_glimmer' is not in this module's verified list of families with either MTP-weight-stripping behavior (mlx-lm) or experimental MTP dispatch (mlx-vlm). No known stable, metrics-differentiated native-MTP API was found for it; treat as unsupported until verified against current upstream source and added to this module's tables.",
+      "command_argv": [
+        "llmtracefx-optimizer",
+        "native-mtp",
+        "collect",
+        "--run-id",
+        "meeting-schema-2k-native-mtp-depth2",
+        "--target-model-path",
+        "<TARGET_MODEL_PATH>",
+        "--mtp-sidecar-path",
+        "<MTP_SIDECAR_PATH>",
+        "--model-id",
+        "muse-glimmer-1.5",
+        "--prompt-file",
+        "/home/riftuser/lab/ltfx/matrix-pack/prompts/meeting-schema-2k.txt",
+        "--output-dir",
+        "/home/riftuser/lab/ltfx/matrix-pack/runs/meeting-schema-2k-native-mtp-depth2",
+        "--max-tokens",
+        "2048",
+        "--configured-depth",
+        "2"
+      ],
+      "max_tokens": 2048
+    },
+    {
+      "run_id": "meeting-schema-2k-native-mtp-depth4",
+      "workload_id": "meeting-schema",
+      "workload_version": "1+d45d7bad5cdc",
+      "category": "json_schema",
+      "context_tier": "2k",
+      "decode_mode": "native-mtp",
+      "configured_depth": 4,
+      "prompt": {
+        "workload_id": "meeting-schema",
+        "workload_version": "1+d45d7bad5cdc",
+        "context_tier": "2k",
+        "target_context_tokens": 2048,
+        "approx_chars_per_token": 4,
+        "filler_segments_used": 45,
+        "prompt_hash": "sha256:6996b35390e06a37bd38ebfe6ddf33d5dfae6ca5997aad6e95c892e0ff9f696c",
+        "prompt_char_count": 8277
+      },
+      "prompt_path": "/home/riftuser/lab/ltfx/matrix-pack/prompts/meeting-schema-2k.txt",
+      "runner_results_dir": "/home/riftuser/lab/ltfx/matrix-pack/runner/meeting-schema-2k-native-mtp-depth4",
+      "collector_output_dir": "/home/riftuser/lab/ltfx/matrix-pack/runs/meeting-schema-2k-native-mtp-depth4",
+      "runnable": false,
+      "unsupported_reason": "model family 'muse_glimmer' is not in this module's verified list of families with either MTP-weight-stripping behavior (mlx-lm) or experimental MTP dispatch (mlx-vlm). No known stable, metrics-differentiated native-MTP API was found for it; treat as unsupported until verified against current upstream source and added to this module's tables.",
+      "command_argv": [
+        "llmtracefx-optimizer",
+        "native-mtp",
+        "collect",
+        "--run-id",
+        "meeting-schema-2k-native-mtp-depth4",
+        "--target-model-path",
+        "<TARGET_MODEL_PATH>",
+        "--mtp-sidecar-path",
+        "<MTP_SIDECAR_PATH>",
+        "--model-id",
+        "muse-glimmer-1.5",
+        "--prompt-file",
+        "/home/riftuser/lab/ltfx/matrix-pack/prompts/meeting-schema-2k.txt",
+        "--output-dir",
+        "/home/riftuser/lab/ltfx/matrix-pack/runs/meeting-schema-2k-native-mtp-depth4",
+        "--max-tokens",
+        "2048",
+        "--configured-depth",
+        "4"
+      ],
+      "max_tokens": 2048
+    },
+    {
+      "run_id": "write-file-tool-2k-autoregressive",
+      "workload_id": "write-file-tool",
+      "workload_version": "1+fbd24b7f2cdf",
+      "category": "tool_call",
+      "context_tier": "2k",
+      "decode_mode": "autoregressive",
+      "configured_depth": null,
+      "prompt": {
+        "workload_id": "write-file-tool",
+        "workload_version": "1+fbd24b7f2cdf",
+        "context_tier": "2k",
+        "target_context_tokens": 2048,
+        "approx_chars_per_token": 4,
+        "filler_segments_used": 46,
+        "prompt_hash": "sha256:54fd0b43cc8d3c1e26a48a9917ebe1f119a5cf06beb0e5ccddf34bdbe9f55d90",
+        "prompt_char_count": 8256
+      },
+      "prompt_path": "/home/riftuser/lab/ltfx/matrix-pack/prompts/write-file-tool-2k.txt",
+      "runner_results_dir": "/home/riftuser/lab/ltfx/matrix-pack/runner/write-file-tool-2k-autoregressive",
+      "collector_output_dir": "/home/riftuser/lab/ltfx/matrix-pack/runs/write-file-tool-2k-autoregressive",
+      "runnable": true,
+      "unsupported_reason": null,
+      "command_argv": [
+        "llmtracefx-optimizer",
+        "collect-mlx",
+        "--run-id",
+        "write-file-tool-2k-autoregressive",
+        "--model-path",
+        "<TARGET_MODEL_PATH>",
+        "--model-id",
+        "muse-glimmer-1.5",
+        "--prompt-file",
+        "/home/riftuser/lab/ltfx/matrix-pack/prompts/write-file-tool-2k.txt",
+        "--output-dir",
+        "/home/riftuser/lab/ltfx/matrix-pack/runs/write-file-tool-2k-autoregressive",
+        "--max-tokens",
+        "2048"
+      ],
+      "max_tokens": 2048
+    },
+    {
+      "run_id": "write-file-tool-2k-native-mtp-depth2",
+      "workload_id": "write-file-tool",
+      "workload_version": "1+fbd24b7f2cdf",
+      "category": "tool_call",
+      "context_tier": "2k",
+      "decode_mode": "native-mtp",
+      "configured_depth": 2,
+      "prompt": {
+        "workload_id": "write-file-tool",
+        "workload_version": "1+fbd24b7f2cdf",
+        "context_tier": "2k",
+        "target_context_tokens": 2048,
+        "approx_chars_per_token": 4,
+        "filler_segments_used": 46,
+        "prompt_hash": "sha256:54fd0b43cc8d3c1e26a48a9917ebe1f119a5cf06beb0e5ccddf34bdbe9f55d90",
+        "prompt_char_count": 8256
+      },
+      "prompt_path": "/home/riftuser/lab/ltfx/matrix-pack/prompts/write-file-tool-2k.txt",
+      "runner_results_dir": "/home/riftuser/lab/ltfx/matrix-pack/runner/write-file-tool-2k-native-mtp-depth2",
+      "collector_output_dir": "/home/riftuser/lab/ltfx/matrix-pack/runs/write-file-tool-2k-native-mtp-depth2",
+      "runnable": false,
+      "unsupported_reason": "model family 'muse_glimmer' is not in this module's verified list of families with either MTP-weight-stripping behavior (mlx-lm) or experimental MTP dispatch (mlx-vlm). No known stable, metrics-differentiated native-MTP API was found for it; treat as unsupported until verified against current upstream source and added to this module's tables.",
+      "command_argv": [
+        "llmtracefx-optimizer",
+        "native-mtp",
+        "collect",
+        "--run-id",
+        "write-file-tool-2k-native-mtp-depth2",
+        "--target-model-path",
+        "<TARGET_MODEL_PATH>",
+        "--mtp-sidecar-path",
+        "<MTP_SIDECAR_PATH>",
+        "--model-id",
+        "muse-glimmer-1.5",
+        "--prompt-file",
+        "/home/riftuser/lab/ltfx/matrix-pack/prompts/write-file-tool-2k.txt",
+        "--output-dir",
+        "/home/riftuser/lab/ltfx/matrix-pack/runs/write-file-tool-2k-native-mtp-depth2",
+        "--max-tokens",
+        "2048",
+        "--configured-depth",
+        "2"
+      ],
+      "max_tokens": 2048
+    },
+    {
+      "run_id": "write-file-tool-2k-native-mtp-depth4",
+      "workload_id": "write-file-tool",
+      "workload_version": "1+fbd24b7f2cdf",
+      "category": "tool_call",
+      "context_tier": "2k",
+      "decode_mode": "native-mtp",
+      "configured_depth": 4,
+      "prompt": {
+        "workload_id": "write-file-tool",
+        "workload_version": "1+fbd24b7f2cdf",
+        "context_tier": "2k",
+        "target_context_tokens": 2048,
+        "approx_chars_per_token": 4,
+        "filler_segments_used": 46,
+        "prompt_hash": "sha256:54fd0b43cc8d3c1e26a48a9917ebe1f119a5cf06beb0e5ccddf34bdbe9f55d90",
+        "prompt_char_count": 8256
+      },
+      "prompt_path": "/home/riftuser/lab/ltfx/matrix-pack/prompts/write-file-tool-2k.txt",
+      "runner_results_dir": "/home/riftuser/lab/ltfx/matrix-pack/runner/write-file-tool-2k-native-mtp-depth4",
+      "collector_output_dir": "/home/riftuser/lab/ltfx/matrix-pack/runs/write-file-tool-2k-native-mtp-depth4",
+      "runnable": false,
+      "unsupported_reason": "model family 'muse_glimmer' is not in this module's verified list of families with either MTP-weight-stripping behavior (mlx-lm) or experimental MTP dispatch (mlx-vlm). No known stable, metrics-differentiated native-MTP API was found for it; treat as unsupported until verified against current upstream source and added to this module's tables.",
+      "command_argv": [
+        "llmtracefx-optimizer",
+        "native-mtp",
+        "collect",
+        "--run-id",
+        "write-file-tool-2k-native-mtp-depth4",
+        "--target-model-path",
+        "<TARGET_MODEL_PATH>",
+        "--mtp-sidecar-path",
+        "<MTP_SIDECAR_PATH>",
+        "--model-id",
+        "muse-glimmer-1.5",
+        "--prompt-file",
+        "/home/riftuser/lab/ltfx/matrix-pack/prompts/write-file-tool-2k.txt",
+        "--output-dir",
+        "/home/riftuser/lab/ltfx/matrix-pack/runs/write-file-tool-2k-native-mtp-depth4",
+        "--max-tokens",
+        "2048",
+        "--configured-depth",
+        "4"
+      ],
+      "max_tokens": 2048
+    },
+    {
+      "run_id": "refund-tool-2k-autoregressive",
+      "workload_id": "refund-tool",
+      "workload_version": "1+2096ee28012a",
+      "category": "tool_call",
+      "context_tier": "2k",
+      "decode_mode": "autoregressive",
+      "configured_depth": null,
+      "prompt": {
+        "workload_id": "refund-tool",
+        "workload_version": "1+2096ee28012a",
+        "context_tier": "2k",
+        "target_context_tokens": 2048,
+        "approx_chars_per_token": 4,
+        "filler_segments_used": 46,
+        "prompt_hash": "sha256:f6b43be780cdcd15a41c3d2bb370af1689890eb951128a562ac8959bd2e1192f",
+        "prompt_char_count": 8313
+      },
+      "prompt_path": "/home/riftuser/lab/ltfx/matrix-pack/prompts/refund-tool-2k.txt",
+      "runner_results_dir": "/home/riftuser/lab/ltfx/matrix-pack/runner/refund-tool-2k-autoregressive",
+      "collector_output_dir": "/home/riftuser/lab/ltfx/matrix-pack/runs/refund-tool-2k-autoregressive",
+      "runnable": true,
+      "unsupported_reason": null,
+      "command_argv": [
+        "llmtracefx-optimizer",
+        "collect-mlx",
+        "--run-id",
+        "refund-tool-2k-autoregressive",
+        "--model-path",
+        "<TARGET_MODEL_PATH>",
+        "--model-id",
+        "muse-glimmer-1.5",
+        "--prompt-file",
+        "/home/riftuser/lab/ltfx/matrix-pack/prompts/refund-tool-2k.txt",
+        "--output-dir",
+        "/home/riftuser/lab/ltfx/matrix-pack/runs/refund-tool-2k-autoregressive",
+        "--max-tokens",
+        "2048"
+      ],
+      "max_tokens": 2048
+    },
+    {
+      "run_id": "refund-tool-2k-native-mtp-depth2",
+      "workload_id": "refund-tool",
+      "workload_version": "1+2096ee28012a",
+      "category": "tool_call",
+      "context_tier": "2k",
+      "decode_mode": "native-mtp",
+      "configured_depth": 2,
+      "prompt": {
+        "workload_id": "refund-tool",
+        "workload_version": "1+2096ee28012a",
+        "context_tier": "2k",
+        "target_context_tokens": 2048,
+        "approx_chars_per_token": 4,
+        "filler_segments_used": 46,
+        "prompt_hash": "sha256:f6b43be780cdcd15a41c3d2bb370af1689890eb951128a562ac8959bd2e1192f",
+        "prompt_char_count": 8313
+      },
+      "prompt_path": "/home/riftuser/lab/ltfx/matrix-pack/prompts/refund-tool-2k.txt",
+      "runner_results_dir": "/home/riftuser/lab/ltfx/matrix-pack/runner/refund-tool-2k-native-mtp-depth2",
+      "collector_output_dir": "/home/riftuser/lab/ltfx/matrix-pack/runs/refund-tool-2k-native-mtp-depth2",
+      "runnable": false,
+      "unsupported_reason": "model family 'muse_glimmer' is not in this module's verified list of families with either MTP-weight-stripping behavior (mlx-lm) or experimental MTP dispatch (mlx-vlm). No known stable, metrics-differentiated native-MTP API was found for it; treat as unsupported until verified against current upstream source and added to this module's tables.",
+      "command_argv": [
+        "llmtracefx-optimizer",
+        "native-mtp",
+        "collect",
+        "--run-id",
+        "refund-tool-2k-native-mtp-depth2",
+        "--target-model-path",
+        "<TARGET_MODEL_PATH>",
+        "--mtp-sidecar-path",
+        "<MTP_SIDECAR_PATH>",
+        "--model-id",
+        "muse-glimmer-1.5",
+        "--prompt-file",
+        "/home/riftuser/lab/ltfx/matrix-pack/prompts/refund-tool-2k.txt",
+        "--output-dir",
+        "/home/riftuser/lab/ltfx/matrix-pack/runs/refund-tool-2k-native-mtp-depth2",
+        "--max-tokens",
+        "2048",
+        "--configured-depth",
+        "2"
+      ],
+      "max_tokens": 2048
+    },
+    {
+      "run_id": "refund-tool-2k-native-mtp-depth4",
+      "workload_id": "refund-tool",
+      "workload_version": "1+2096ee28012a",
+      "category": "tool_call",
+      "context_tier": "2k",
+      "decode_mode": "native-mtp",
+      "configured_depth": 4,
+      "prompt": {
+        "workload_id": "refund-tool",
+        "workload_version": "1+2096ee28012a",
+        "context_tier": "2k",
+        "target_context_tokens": 2048,
+        "approx_chars_per_token": 4,
+        "filler_segments_used": 46,
+        "prompt_hash": "sha256:f6b43be780cdcd15a41c3d2bb370af1689890eb951128a562ac8959bd2e1192f",
+        "prompt_char_count": 8313
+      },
+      "prompt_path": "/home/riftuser/lab/ltfx/matrix-pack/prompts/refund-tool-2k.txt",
+      "runner_results_dir": "/home/riftuser/lab/ltfx/matrix-pack/runner/refund-tool-2k-native-mtp-depth4",
+      "collector_output_dir": "/home/riftuser/lab/ltfx/matrix-pack/runs/refund-tool-2k-native-mtp-depth4",
+      "runnable": false,
+      "unsupported_reason": "model family 'muse_glimmer' is not in this module's verified list of families with either MTP-weight-stripping behavior (mlx-lm) or experimental MTP dispatch (mlx-vlm). No known stable, metrics-differentiated native-MTP API was found for it; treat as unsupported until verified against current upstream source and added to this module's tables.",
+      "command_argv": [
+        "llmtracefx-optimizer",
+        "native-mtp",
+        "collect",
+        "--run-id",
+        "refund-tool-2k-native-mtp-depth4",
+        "--target-model-path",
+        "<TARGET_MODEL_PATH>",
+        "--mtp-sidecar-path",
+        "<MTP_SIDECAR_PATH>",
+        "--model-id",
+        "muse-glimmer-1.5",
+        "--prompt-file",
+        "/home/riftuser/lab/ltfx/matrix-pack/prompts/refund-tool-2k.txt",
+        "--output-dir",
+        "/home/riftuser/lab/ltfx/matrix-pack/runs/refund-tool-2k-native-mtp-depth4",
+        "--max-tokens",
+        "2048",
+        "--configured-depth",
+        "4"
+      ],
+      "max_tokens": 2048
+    },
+    {
+      "run_id": "grep-tool-2k-autoregressive",
+      "workload_id": "grep-tool",
+      "workload_version": "1+96e02354f052",
+      "category": "tool_call",
+      "context_tier": "2k",
+      "decode_mode": "autoregressive",
+      "configured_depth": null,
+      "prompt": {
+        "workload_id": "grep-tool",
+        "workload_version": "1+96e02354f052",
+        "context_tier": "2k",
+        "target_context_tokens": 2048,
+        "approx_chars_per_token": 4,
+        "filler_segments_used": 46,
+        "prompt_hash": "sha256:55e31146dcd973556b712b4bbfa88bda8bc457bb3b685470d6cbeca3b8320142",
+        "prompt_char_count": 8241
+      },
+      "prompt_path": "/home/riftuser/lab/ltfx/matrix-pack/prompts/grep-tool-2k.txt",
+      "runner_results_dir": "/home/riftuser/lab/ltfx/matrix-pack/runner/grep-tool-2k-autoregressive",
+      "collector_output_dir": "/home/riftuser/lab/ltfx/matrix-pack/runs/grep-tool-2k-autoregressive",
+      "runnable": true,
+      "unsupported_reason": null,
+      "command_argv": [
+        "llmtracefx-optimizer",
+        "collect-mlx",
+        "--run-id",
+        "grep-tool-2k-autoregressive",
+        "--model-path",
+        "<TARGET_MODEL_PATH>",
+        "--model-id",
+        "muse-glimmer-1.5",
+        "--prompt-file",
+        "/home/riftuser/lab/ltfx/matrix-pack/prompts/grep-tool-2k.txt",
+        "--output-dir",
+        "/home/riftuser/lab/ltfx/matrix-pack/runs/grep-tool-2k-autoregressive",
+        "--max-tokens",
+        "2048"
+      ],
+      "max_tokens": 2048
+    },
+    {
+      "run_id": "grep-tool-2k-native-mtp-depth2",
+      "workload_id": "grep-tool",
+      "workload_version": "1+96e02354f052",
+      "category": "tool_call",
+      "context_tier": "2k",
+      "decode_mode": "native-mtp",
+      "configured_depth": 2,
+      "prompt": {
+        "workload_id": "grep-tool",
+        "workload_version": "1+96e02354f052",
+        "context_tier": "2k",
+        "target_context_tokens": 2048,
+        "approx_chars_per_token": 4,
+        "filler_segments_used": 46,
+        "prompt_hash": "sha256:55e31146dcd973556b712b4bbfa88bda8bc457bb3b685470d6cbeca3b8320142",
+        "prompt_char_count": 8241
+      },
+      "prompt_path": "/home/riftuser/lab/ltfx/matrix-pack/prompts/grep-tool-2k.txt",
+      "runner_results_dir": "/home/riftuser/lab/ltfx/matrix-pack/runner/grep-tool-2k-native-mtp-depth2",
+      "collector_output_dir": "/home/riftuser/lab/ltfx/matrix-pack/runs/grep-tool-2k-native-mtp-depth2",
+      "runnable": false,
+      "unsupported_reason": "model family 'muse_glimmer' is not in this module's verified list of families with either MTP-weight-stripping behavior (mlx-lm) or experimental MTP dispatch (mlx-vlm). No known stable, metrics-differentiated native-MTP API was found for it; treat as unsupported until verified against current upstream source and added to this module's tables.",
+      "command_argv": [
+        "llmtracefx-optimizer",
+        "native-mtp",
+        "collect",
+        "--run-id",
+        "grep-tool-2k-native-mtp-depth2",
+        "--target-model-path",
+        "<TARGET_MODEL_PATH>",
+        "--mtp-sidecar-path",
+        "<MTP_SIDECAR_PATH>",
+        "--model-id",
+        "muse-glimmer-1.5",
+        "--prompt-file",
+        "/home/riftuser/lab/ltfx/matrix-pack/prompts/grep-tool-2k.txt",
+        "--output-dir",
+        "/home/riftuser/lab/ltfx/matrix-pack/runs/grep-tool-2k-native-mtp-depth2",
+        "--max-tokens",
+        "2048",
+        "--configured-depth",
+        "2"
+      ],
+      "max_tokens": 2048
+    },
+    {
+      "run_id": "grep-tool-2k-native-mtp-depth4",
+      "workload_id": "grep-tool",
+      "workload_version": "1+96e02354f052",
+      "category": "tool_call",
+      "context_tier": "2k",
+      "decode_mode": "native-mtp",
+      "configured_depth": 4,
+      "prompt": {
+        "workload_id": "grep-tool",
+        "workload_version": "1+96e02354f052",
+        "context_tier": "2k",
+        "target_context_tokens": 2048,
+        "approx_chars_per_token": 4,
+        "filler_segments_used": 46,
+        "prompt_hash": "sha256:55e31146dcd973556b712b4bbfa88bda8bc457bb3b685470d6cbeca3b8320142",
+        "prompt_char_count": 8241
+      },
+      "prompt_path": "/home/riftuser/lab/ltfx/matrix-pack/prompts/grep-tool-2k.txt",
+      "runner_results_dir": "/home/riftuser/lab/ltfx/matrix-pack/runner/grep-tool-2k-native-mtp-depth4",
+      "collector_output_dir": "/home/riftuser/lab/ltfx/matrix-pack/runs/grep-tool-2k-native-mtp-depth4",
+      "runnable": false,
+      "unsupported_reason": "model family 'muse_glimmer' is not in this module's verified list of families with either MTP-weight-stripping behavior (mlx-lm) or experimental MTP dispatch (mlx-vlm). No known stable, metrics-differentiated native-MTP API was found for it; treat as unsupported until verified against current upstream source and added to this module's tables.",
+      "command_argv": [
+        "llmtracefx-optimizer",
+        "native-mtp",
+        "collect",
+        "--run-id",
+        "grep-tool-2k-native-mtp-depth4",
+        "--target-model-path",
+        "<TARGET_MODEL_PATH>",
+        "--mtp-sidecar-path",
+        "<MTP_SIDECAR_PATH>",
+        "--model-id",
+        "muse-glimmer-1.5",
+        "--prompt-file",
+        "/home/riftuser/lab/ltfx/matrix-pack/prompts/grep-tool-2k.txt",
+        "--output-dir",
+        "/home/riftuser/lab/ltfx/matrix-pack/runs/grep-tool-2k-native-mtp-depth4",
+        "--max-tokens",
+        "2048",
+        "--configured-depth",
+        "4"
+      ],
+      "max_tokens": 2048
+    },
+    {
+      "run_id": "sla-deadline-2k-autoregressive",
+      "workload_id": "sla-deadline",
+      "workload_version": "1+e4e40a83cbe5",
+      "category": "prose_reasoning",
+      "context_tier": "2k",
+      "decode_mode": "autoregressive",
+      "configured_depth": null,
+      "prompt": {
+        "workload_id": "sla-deadline",
+        "workload_version": "1+e4e40a83cbe5",
+        "context_tier": "2k",
+        "target_context_tokens": 2048,
+        "approx_chars_per_token": 4,
+        "filler_segments_used": 45,
+        "prompt_hash": "sha256:45e02a72bb1846c216d6edb6fc17b5cce8c700c3432f6c88aecb8e81fbc749e1",
+        "prompt_char_count": 8261
+      },
+      "prompt_path": "/home/riftuser/lab/ltfx/matrix-pack/prompts/sla-deadline-2k.txt",
+      "runner_results_dir": "/home/riftuser/lab/ltfx/matrix-pack/runner/sla-deadline-2k-autoregressive",
+      "collector_output_dir": "/home/riftuser/lab/ltfx/matrix-pack/runs/sla-deadline-2k-autoregressive",
+      "runnable": true,
+      "unsupported_reason": null,
+      "command_argv": [
+        "llmtracefx-optimizer",
+        "collect-mlx",
+        "--run-id",
+        "sla-deadline-2k-autoregressive",
+        "--model-path",
+        "<TARGET_MODEL_PATH>",
+        "--model-id",
+        "muse-glimmer-1.5",
+        "--prompt-file",
+        "/home/riftuser/lab/ltfx/matrix-pack/prompts/sla-deadline-2k.txt",
+        "--output-dir",
+        "/home/riftuser/lab/ltfx/matrix-pack/runs/sla-deadline-2k-autoregressive",
+        "--max-tokens",
+        "2048"
+      ],
+      "max_tokens": 2048
+    },
+    {
+      "run_id": "sla-deadline-2k-native-mtp-depth2",
+      "workload_id": "sla-deadline",
+      "workload_version": "1+e4e40a83cbe5",
+      "category": "prose_reasoning",
+      "context_tier": "2k",
+      "decode_mode": "native-mtp",
+      "configured_depth": 2,
+      "prompt": {
+        "workload_id": "sla-deadline",
+        "workload_version": "1+e4e40a83cbe5",
+        "context_tier": "2k",
+        "target_context_tokens": 2048,
+        "approx_chars_per_token": 4,
+        "filler_segments_used": 45,
+        "prompt_hash": "sha256:45e02a72bb1846c216d6edb6fc17b5cce8c700c3432f6c88aecb8e81fbc749e1",
+        "prompt_char_count": 8261
+      },
+      "prompt_path": "/home/riftuser/lab/ltfx/matrix-pack/prompts/sla-deadline-2k.txt",
+      "runner_results_dir": "/home/riftuser/lab/ltfx/matrix-pack/runner/sla-deadline-2k-native-mtp-depth2",
+      "collector_output_dir": "/home/riftuser/lab/ltfx/matrix-pack/runs/sla-deadline-2k-native-mtp-depth2",
+      "runnable": false,
+      "unsupported_reason": "model family 'muse_glimmer' is not in this module's verified list of families with either MTP-weight-stripping behavior (mlx-lm) or experimental MTP dispatch (mlx-vlm). No known stable, metrics-differentiated native-MTP API was found for it; treat as unsupported until verified against current upstream source and added to this module's tables.",
+      "command_argv": [
+        "llmtracefx-optimizer",
+        "native-mtp",
+        "collect",
+        "--run-id",
+        "sla-deadline-2k-native-mtp-depth2",
+        "--target-model-path",
+        "<TARGET_MODEL_PATH>",
+        "--mtp-sidecar-path",
+        "<MTP_SIDECAR_PATH>",
+        "--model-id",
+        "muse-glimmer-1.5",
+        "--prompt-file",
+        "/home/riftuser/lab/ltfx/matrix-pack/prompts/sla-deadline-2k.txt",
+        "--output-dir",
+        "/home/riftuser/lab/ltfx/matrix-pack/runs/sla-deadline-2k-native-mtp-depth2",
+        "--max-tokens",
+        "2048",
+        "--configured-depth",
+        "2"
+      ],
+      "max_tokens": 2048
+    },
+    {
+      "run_id": "sla-deadline-2k-native-mtp-depth4",
+      "workload_id": "sla-deadline",
+      "workload_version": "1+e4e40a83cbe5",
+      "category": "prose_reasoning",
+      "context_tier": "2k",
+      "decode_mode": "native-mtp",
+      "configured_depth": 4,
+      "prompt": {
+        "workload_id": "sla-deadline",
+        "workload_version": "1+e4e40a83cbe5",
+        "context_tier": "2k",
+        "target_context_tokens": 2048,
+        "approx_chars_per_token": 4,
+        "filler_segments_used": 45,
+        "prompt_hash": "sha256:45e02a72bb1846c216d6edb6fc17b5cce8c700c3432f6c88aecb8e81fbc749e1",
+        "prompt_char_count": 8261
+      },
+      "prompt_path": "/home/riftuser/lab/ltfx/matrix-pack/prompts/sla-deadline-2k.txt",
+      "runner_results_dir": "/home/riftuser/lab/ltfx/matrix-pack/runner/sla-deadline-2k-native-mtp-depth4",
+      "collector_output_dir": "/home/riftuser/lab/ltfx/matrix-pack/runs/sla-deadline-2k-native-mtp-depth4",
+      "runnable": false,
+      "unsupported_reason": "model family 'muse_glimmer' is not in this module's verified list of families with either MTP-weight-stripping behavior (mlx-lm) or experimental MTP dispatch (mlx-vlm). No known stable, metrics-differentiated native-MTP API was found for it; treat as unsupported until verified against current upstream source and added to this module's tables.",
+      "command_argv": [
+        "llmtracefx-optimizer",
+        "native-mtp",
+        "collect",
+        "--run-id",
+        "sla-deadline-2k-native-mtp-depth4",
+        "--target-model-path",
+        "<TARGET_MODEL_PATH>",
+        "--mtp-sidecar-path",
+        "<MTP_SIDECAR_PATH>",
+        "--model-id",
+        "muse-glimmer-1.5",
+        "--prompt-file",
+        "/home/riftuser/lab/ltfx/matrix-pack/prompts/sla-deadline-2k.txt",
+        "--output-dir",
+        "/home/riftuser/lab/ltfx/matrix-pack/runs/sla-deadline-2k-native-mtp-depth4",
+        "--max-tokens",
+        "2048",
+        "--configured-depth",
+        "4"
+      ],
+      "max_tokens": 2048
+    },
+    {
+      "run_id": "first-failure-2k-autoregressive",
+      "workload_id": "first-failure",
+      "workload_version": "1+cf57560dc671",
+      "category": "prose_reasoning",
+      "context_tier": "2k",
+      "decode_mode": "autoregressive",
+      "configured_depth": null,
+      "prompt": {
+        "workload_id": "first-failure",
+        "workload_version": "1+cf57560dc671",
+        "context_tier": "2k",
+        "target_context_tokens": 2048,
+        "approx_chars_per_token": 4,
+        "filler_segments_used": 45,
+        "prompt_hash": "sha256:cfda36bf65fd991a9b98f7c8f02507fc042e41eb2e8105fd1b02a6fd975ff92a",
+        "prompt_char_count": 8334
+      },
+      "prompt_path": "/home/riftuser/lab/ltfx/matrix-pack/prompts/first-failure-2k.txt",
+      "runner_results_dir": "/home/riftuser/lab/ltfx/matrix-pack/runner/first-failure-2k-autoregressive",
+      "collector_output_dir": "/home/riftuser/lab/ltfx/matrix-pack/runs/first-failure-2k-autoregressive",
+      "runnable": true,
+      "unsupported_reason": null,
+      "command_argv": [
+        "llmtracefx-optimizer",
+        "collect-mlx",
+        "--run-id",
+        "first-failure-2k-autoregressive",
+        "--model-path",
+        "<TARGET_MODEL_PATH>",
+        "--model-id",
+        "muse-glimmer-1.5",
+        "--prompt-file",
+        "/home/riftuser/lab/ltfx/matrix-pack/prompts/first-failure-2k.txt",
+        "--output-dir",
+        "/home/riftuser/lab/ltfx/matrix-pack/runs/first-failure-2k-autoregressive",
+        "--max-tokens",
+        "2048"
+      ],
+      "max_tokens": 2048
+    },
+    {
+      "run_id": "first-failure-2k-native-mtp-depth2",
+      "workload_id": "first-failure",
+      "workload_version": "1+cf57560dc671",
+      "category": "prose_reasoning",
+      "context_tier": "2k",
+      "decode_mode": "native-mtp",
+      "configured_depth": 2,
+      "prompt": {
+        "workload_id": "first-failure",
+        "workload_version": "1+cf57560dc671",
+        "context_tier": "2k",
+        "target_context_tokens": 2048,
+        "approx_chars_per_token": 4,
+        "filler_segments_used": 45,
+        "prompt_hash": "sha256:cfda36bf65fd991a9b98f7c8f02507fc042e41eb2e8105fd1b02a6fd975ff92a",
+        "prompt_char_count": 8334
+      },
+      "prompt_path": "/home/riftuser/lab/ltfx/matrix-pack/prompts/first-failure-2k.txt",
+      "runner_results_dir": "/home/riftuser/lab/ltfx/matrix-pack/runner/first-failure-2k-native-mtp-depth2",
+      "collector_output_dir": "/home/riftuser/lab/ltfx/matrix-pack/runs/first-failure-2k-native-mtp-depth2",
+      "runnable": false,
+      "unsupported_reason": "model family 'muse_glimmer' is not in this module's verified list of families with either MTP-weight-stripping behavior (mlx-lm) or experimental MTP dispatch (mlx-vlm). No known stable, metrics-differentiated native-MTP API was found for it; treat as unsupported until verified against current upstream source and added to this module's tables.",
+      "command_argv": [
+        "llmtracefx-optimizer",
+        "native-mtp",
+        "collect",
+        "--run-id",
+        "first-failure-2k-native-mtp-depth2",
+        "--target-model-path",
+        "<TARGET_MODEL_PATH>",
+        "--mtp-sidecar-path",
+        "<MTP_SIDECAR_PATH>",
+        "--model-id",
+        "muse-glimmer-1.5",
+        "--prompt-file",
+        "/home/riftuser/lab/ltfx/matrix-pack/prompts/first-failure-2k.txt",
+        "--output-dir",
+        "/home/riftuser/lab/ltfx/matrix-pack/runs/first-failure-2k-native-mtp-depth2",
+        "--max-tokens",
+        "2048",
+        "--configured-depth",
+        "2"
+      ],
+      "max_tokens": 2048
+    },
+    {
+      "run_id": "first-failure-2k-native-mtp-depth4",
+      "workload_id": "first-failure",
+      "workload_version": "1+cf57560dc671",
+      "category": "prose_reasoning",
+      "context_tier": "2k",
+      "decode_mode": "native-mtp",
+      "configured_depth": 4,
+      "prompt": {
+        "workload_id": "first-failure",
+        "workload_version": "1+cf57560dc671",
+        "context_tier": "2k",
+        "target_context_tokens": 2048,
+        "approx_chars_per_token": 4,
+        "filler_segments_used": 45,
+        "prompt_hash": "sha256:cfda36bf65fd991a9b98f7c8f02507fc042e41eb2e8105fd1b02a6fd975ff92a",
+        "prompt_char_count": 8334
+      },
+      "prompt_path": "/home/riftuser/lab/ltfx/matrix-pack/prompts/first-failure-2k.txt",
+      "runner_results_dir": "/home/riftuser/lab/ltfx/matrix-pack/runner/first-failure-2k-native-mtp-depth4",
+      "collector_output_dir": "/home/riftuser/lab/ltfx/matrix-pack/runs/first-failure-2k-native-mtp-depth4",
+      "runnable": false,
+      "unsupported_reason": "model family 'muse_glimmer' is not in this module's verified list of families with either MTP-weight-stripping behavior (mlx-lm) or experimental MTP dispatch (mlx-vlm). No known stable, metrics-differentiated native-MTP API was found for it; treat as unsupported until verified against current upstream source and added to this module's tables.",
+      "command_argv": [
+        "llmtracefx-optimizer",
+        "native-mtp",
+        "collect",
+        "--run-id",
+        "first-failure-2k-native-mtp-depth4",
+        "--target-model-path",
+        "<TARGET_MODEL_PATH>",
+        "--mtp-sidecar-path",
+        "<MTP_SIDECAR_PATH>",
+        "--model-id",
+        "muse-glimmer-1.5",
+        "--prompt-file",
+        "/home/riftuser/lab/ltfx/matrix-pack/prompts/first-failure-2k.txt",
+        "--output-dir",
+        "/home/riftuser/lab/ltfx/matrix-pack/runs/first-failure-2k-native-mtp-depth4",
+        "--max-tokens",
+        "2048",
+        "--configured-depth",
+        "4"
+      ],
+      "max_tokens": 2048
+    },
+    {
+      "run_id": "train-meet-2k-autoregressive",
+      "workload_id": "train-meet",
+      "workload_version": "1+e40b421515a7",
+      "category": "prose_reasoning",
+      "context_tier": "2k",
+      "decode_mode": "autoregressive",
+      "configured_depth": null,
+      "prompt": {
+        "workload_id": "train-meet",
+        "workload_version": "1+e40b421515a7",
+        "context_tier": "2k",
+        "target_context_tokens": 2048,
+        "approx_chars_per_token": 4,
+        "filler_segments_used": 46,
+        "prompt_hash": "sha256:488f698fc198465f1f715d8e5e00d8de99fde7424964ea4338ef772cf94d98c1",
+        "prompt_char_count": 8323
+      },
+      "prompt_path": "/home/riftuser/lab/ltfx/matrix-pack/prompts/train-meet-2k.txt",
+      "runner_results_dir": "/home/riftuser/lab/ltfx/matrix-pack/runner/train-meet-2k-autoregressive",
+      "collector_output_dir": "/home/riftuser/lab/ltfx/matrix-pack/runs/train-meet-2k-autoregressive",
+      "runnable": true,
+      "unsupported_reason": null,
+      "command_argv": [
+        "llmtracefx-optimizer",
+        "collect-mlx",
+        "--run-id",
+        "train-meet-2k-autoregressive",
+        "--model-path",
+        "<TARGET_MODEL_PATH>",
+        "--model-id",
+        "muse-glimmer-1.5",
+        "--prompt-file",
+        "/home/riftuser/lab/ltfx/matrix-pack/prompts/train-meet-2k.txt",
+        "--output-dir",
+        "/home/riftuser/lab/ltfx/matrix-pack/runs/train-meet-2k-autoregressive",
+        "--max-tokens",
+        "2048"
+      ],
+      "max_tokens": 2048
+    },
+    {
+      "run_id": "train-meet-2k-native-mtp-depth2",
+      "workload_id": "train-meet",
+      "workload_version": "1+e40b421515a7",
+      "category": "prose_reasoning",
+      "context_tier": "2k",
+      "decode_mode": "native-mtp",
+      "configured_depth": 2,
+      "prompt": {
+        "workload_id": "train-meet",
+        "workload_version": "1+e40b421515a7",
+        "context_tier": "2k",
+        "target_context_tokens": 2048,
+        "approx_chars_per_token": 4,
+        "filler_segments_used": 46,
+        "prompt_hash": "sha256:488f698fc198465f1f715d8e5e00d8de99fde7424964ea4338ef772cf94d98c1",
+        "prompt_char_count": 8323
+      },
+      "prompt_path": "/home/riftuser/lab/ltfx/matrix-pack/prompts/train-meet-2k.txt",
+      "runner_results_dir": "/home/riftuser/lab/ltfx/matrix-pack/runner/train-meet-2k-native-mtp-depth2",
+      "collector_output_dir": "/home/riftuser/lab/ltfx/matrix-pack/runs/train-meet-2k-native-mtp-depth2",
+      "runnable": false,
+      "unsupported_reason": "model family 'muse_glimmer' is not in this module's verified list of families with either MTP-weight-stripping behavior (mlx-lm) or experimental MTP dispatch (mlx-vlm). No known stable, metrics-differentiated native-MTP API was found for it; treat as unsupported until verified against current upstream source and added to this module's tables.",
+      "command_argv": [
+        "llmtracefx-optimizer",
+        "native-mtp",
+        "collect",
+        "--run-id",
+        "train-meet-2k-native-mtp-depth2",
+        "--target-model-path",
+        "<TARGET_MODEL_PATH>",
+        "--mtp-sidecar-path",
+        "<MTP_SIDECAR_PATH>",
+        "--model-id",
+        "muse-glimmer-1.5",
+        "--prompt-file",
+        "/home/riftuser/lab/ltfx/matrix-pack/prompts/train-meet-2k.txt",
+        "--output-dir",
+        "/home/riftuser/lab/ltfx/matrix-pack/runs/train-meet-2k-native-mtp-depth2",
+        "--max-tokens",
+        "2048",
+        "--configured-depth",
+        "2"
+      ],
+      "max_tokens": 2048
+    },
+    {
+      "run_id": "train-meet-2k-native-mtp-depth4",
+      "workload_id": "train-meet",
+      "workload_version": "1+e40b421515a7",
+      "category": "prose_reasoning",
+      "context_tier": "2k",
+      "decode_mode": "native-mtp",
+      "configured_depth": 4,
+      "prompt": {
+        "workload_id": "train-meet",
+        "workload_version": "1+e40b421515a7",
+        "context_tier": "2k",
+        "target_context_tokens": 2048,
+        "approx_chars_per_token": 4,
+        "filler_segments_used": 46,
+        "prompt_hash": "sha256:488f698fc198465f1f715d8e5e00d8de99fde7424964ea4338ef772cf94d98c1",
+        "prompt_char_count": 8323
+      },
+      "prompt_path": "/home/riftuser/lab/ltfx/matrix-pack/prompts/train-meet-2k.txt",
+      "runner_results_dir": "/home/riftuser/lab/ltfx/matrix-pack/runner/train-meet-2k-native-mtp-depth4",
+      "collector_output_dir": "/home/riftuser/lab/ltfx/matrix-pack/runs/train-meet-2k-native-mtp-depth4",
+      "runnable": false,
+      "unsupported_reason": "model family 'muse_glimmer' is not in this module's verified list of families with either MTP-weight-stripping behavior (mlx-lm) or experimental MTP dispatch (mlx-vlm). No known stable, metrics-differentiated native-MTP API was found for it; treat as unsupported until verified against current upstream source and added to this module's tables.",
+      "command_argv": [
+        "llmtracefx-optimizer",
+        "native-mtp",
+        "collect",
+        "--run-id",
+        "train-meet-2k-native-mtp-depth4",
+        "--target-model-path",
+        "<TARGET_MODEL_PATH>",
+        "--mtp-sidecar-path",
+        "<MTP_SIDECAR_PATH>",
+        "--model-id",
+        "muse-glimmer-1.5",
+        "--prompt-file",
+        "/home/riftuser/lab/ltfx/matrix-pack/prompts/train-meet-2k.txt",
+        "--output-dir",
+        "/home/riftuser/lab/ltfx/matrix-pack/runs/train-meet-2k-native-mtp-depth4",
+        "--max-tokens",
+        "2048",
+        "--configured-depth",
+        "4"
+      ],
+      "max_tokens": 2048
+    }
+  ],
+  "workload_pack": {
+    "sha256": "9e713410f34a9e86b82be75066e503ad63401f653409b0588c7a79cf8c363877",
+    "pack": {
+      "schema_version": "1",
+      "pack_id": "glimmer-local-agent",
+      "pack_version": "1",
+      "description": "Short local-agent traffic for Muse Glimmer 1.5: JSON extraction, schema-valid JSON, tool calls and short reasoning. Used to A/B the DFlash-2 drafter on the same server build.",
+      "workloads": [
+        {
+          "workload_id": "moon-facts-json",
+          "version": "1",
+          "category": "structured_json",
+          "title": "Extract facts about the Moon as JSON",
+          "base_prompt": "Respond with a single JSON object (no surrounding text, no markdown fences) with exactly these keys: \"name\" (string), \"orbit_km\" (integer), \"period_days\" (float), \"tidally_locked\" (boolean), \"impactor\" (string).\n\nText: The Moon is Earth's only natural satellite. It orbits Earth at an average distance of 384,399 km. Its orbital period is 29.5 days. The Moon is tidally locked to Earth. It is thought to have formed from the debris of a giant impact between Earth and a Mars-sized body called Theia.\n",
+          "spec": {
+            "required_fields": [
+              "name",
+              "orbit_km",
+              "period_days",
+              "tidally_locked",
+              "impactor"
+            ],
+            "field_types": {
+              "name": "str",
+              "orbit_km": "int",
+              "period_days": "float",
+              "tidally_locked": "bool",
+              "impactor": "str"
+            }
+          },
+          "continuation_stub": ""
+        },
+        {
+          "workload_id": "invoice-json",
+          "version": "1",
+          "category": "structured_json",
+          "title": "Extract invoice fields as JSON",
+          "base_prompt": "Respond with a single JSON object (no surrounding text, no markdown fences) with exactly these keys: \"invoice_id\" (string), \"total_cents\" (integer), \"currency\" (string), \"paid\" (boolean), \"line_items\" (list of strings).\n\nInvoice INV-30971 from Kestrel Tools: 2 torque wrenches, 1 bit set, 3 safety glasses. Total due 18,450 cents in EUR. Status: unpaid, due on the 30th.\n",
+          "spec": {
+            "required_fields": [
+              "invoice_id",
+              "total_cents",
+              "currency",
+              "paid",
+              "line_items"
+            ],
+            "field_types": {
+              "invoice_id": "str",
+              "total_cents": "int",
+              "currency": "str",
+              "paid": "bool",
+              "line_items": "list"
+            }
+          },
+          "continuation_stub": ""
+        },
+        {
+          "workload_id": "pr-summary-json",
+          "version": "1",
+          "category": "structured_json",
+          "title": "Summarise a pull request as JSON",
+          "base_prompt": "Respond with a single JSON object (no surrounding text, no markdown fences) with exactly these keys: \"title\" (string), \"files_changed\" (integer), \"breaking\" (boolean), \"risk\" (string, one of low, medium, high), \"reviewers\" (list of strings).\n\nPull request #4821 'Key pending hook calls by unique ID' changes hooks.py, _base.py and decorator.py. It changes no public API. Requested reviewers: amara, jun. The change touches concurrency in session recording.\n",
+          "spec": {
+            "required_fields": [
+              "title",
+              "files_changed",
+              "breaking",
+              "risk",
+              "reviewers"
+            ],
+            "field_types": {
+              "title": "str",
+              "files_changed": "int",
+              "breaking": "bool",
+              "risk": "str",
+              "reviewers": "list"
+            }
+          },
+          "continuation_stub": ""
+        },
+        {
+          "workload_id": "deploy-plan-schema",
+          "version": "1",
+          "category": "json_schema",
+          "title": "Return a deploy plan as schema-valid JSON",
+          "base_prompt": "Respond with only a JSON object with these keys: \"service\" (string), \"strategy\" (one of rolling, canary, blue_green), \"replicas\" (integer from 1 to 50) and \"steps\" (a list of short strings). Use no other keys.\n\nPlan a low-risk rollout of the checkout service, which runs 12 replicas, sending 5% of traffic to the new version first.\n",
+          "spec": {
+            "schema": {
+              "type": "object",
+              "required": [
+                "service",
+                "strategy",
+                "replicas",
+                "steps"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "service": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "strategy": {
+                  "enum": [
+                    "rolling",
+                    "canary",
+                    "blue_green"
+                  ]
+                },
+                "replicas": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 50
+                },
+                "steps": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          },
+          "continuation_stub": ""
+        },
+        {
+          "workload_id": "bug-triage-schema",
+          "version": "1",
+          "category": "json_schema",
+          "title": "Triage a bug report as schema-valid JSON",
+          "base_prompt": "Respond with only a JSON object with these keys: \"component\" (string), \"severity\" (one of s1, s2, s3, s4), \"reproducible\" (boolean) and \"labels\" (a list of short strings). Use no other keys.\n\nReport: Since v0.126 the OTLP exporter sends two spans for every Claude tool call when a session is imported. It happens on every import. Dashboards double-count tool latency but nothing crashes.\n",
+          "spec": {
+            "schema": {
+              "type": "object",
+              "required": [
+                "component",
+                "severity",
+                "reproducible",
+                "labels"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "component": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "severity": {
+                  "enum": [
+                    "s1",
+                    "s2",
+                    "s3",
+                    "s4"
+                  ]
+                },
+                "reproducible": {
+                  "type": "boolean"
+                },
+                "labels": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          },
+          "continuation_stub": ""
+        },
+        {
+          "workload_id": "meeting-schema",
+          "version": "1",
+          "category": "json_schema",
+          "title": "Turn meeting notes into schema-valid JSON",
+          "base_prompt": "Respond with only a JSON object with these keys: \"date\" (string), \"attendees\" (a list of strings), \"decisions\" (a list of strings) and \"next_meeting_days\" (integer from 1 to 60). Use no other keys.\n\nNotes from 19 December: Priya, Tomas and Wen met. They agreed to freeze the API on 5 January and to drop the legacy exporter. They meet again in two weeks.\n",
+          "spec": {
+            "schema": {
+              "type": "object",
+              "required": [
+                "date",
+                "attendees",
+                "decisions",
+                "next_meeting_days"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "date": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "decisions": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "next_meeting_days": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 60
+                }
+              }
+            }
+          },
+          "continuation_stub": ""
+        },
+        {
+          "workload_id": "write-file-tool",
+          "version": "1",
+          "category": "tool_call",
+          "title": "Write a small script with a file tool",
+          "base_prompt": "Create the file fib.py containing a Python script that prints the first 30 Fibonacci numbers, one per line, using an iterative loop. Use the tools available.\n",
+          "spec": {
+            "tools": [
+              {
+                "name": "write_file",
+                "description": "Write a file to disk, replacing it if it exists.",
+                "parameters": {
+                  "type": "object",
+                  "required": [
+                    "path",
+                    "content"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "path": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "content": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              },
+              {
+                "name": "read_file",
+                "description": "Read a file from disk.",
+                "parameters": {
+                  "type": "object",
+                  "required": [
+                    "path"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "path": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              }
+            ],
+            "expected_tool": "write_file",
+            "expected_arguments": {
+              "path": "fib.py"
+            }
+          },
+          "continuation_stub": ""
+        },
+        {
+          "workload_id": "refund-tool",
+          "version": "1",
+          "category": "tool_call",
+          "title": "Call a refund tool with exact arguments",
+          "base_prompt": "Ticket T-88213: the customer was charged twice for order O-5521, 4200 cents each time, and asks for the duplicate charge back. The order history confirms both charges. Use the tools available to resolve the ticket.\n",
+          "spec": {
+            "tools": [
+              {
+                "name": "issue_refund",
+                "description": "Refund an amount of an order to the original payment method.",
+                "parameters": {
+                  "type": "object",
+                  "required": [
+                    "order_id",
+                    "amount_cents"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "order_id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "amount_cents": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "note": {
+                      "type": "string",
+                      "maxLength": 200
+                    }
+                  }
+                }
+              },
+              {
+                "name": "escalate_ticket",
+                "description": "Hand the ticket to a human agent.",
+                "parameters": {
+                  "type": "object",
+                  "required": [
+                    "ticket_id",
+                    "reason"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "ticket_id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "reason": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              }
+            ],
+            "expected_tool": "issue_refund",
+            "expected_arguments": {
+              "order_id": "O-5521",
+              "amount_cents": 4200
+            }
+          },
+          "continuation_stub": ""
+        },
+        {
+          "workload_id": "grep-tool",
+          "version": "1",
+          "category": "tool_call",
+          "title": "Search a repository with a shell tool",
+          "base_prompt": "In the repository at /work/agent-trace, find every Python file under src/ that defines a function named record_event. Use the tools available.\n",
+          "spec": {
+            "tools": [
+              {
+                "name": "bash",
+                "description": "Run a shell command and return its output.",
+                "parameters": {
+                  "type": "object",
+                  "required": [
+                    "command"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "command": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              }
+            ],
+            "expected_tool": "bash",
+            "expected_arguments": {}
+          },
+          "continuation_stub": ""
+        },
+        {
+          "workload_id": "sla-deadline",
+          "version": "1",
+          "category": "prose_reasoning",
+          "title": "Compute a business-hours deadline",
+          "base_prompt": "A support ticket is opened at 15:20 on a Tuesday. Support hours are 09:00 to 17:00, Monday to Friday, and the clock only runs during support hours. The first response is due 3 support hours after the ticket is opened. When is the first response due? Respond with the time as HH:MM followed by the weekday, then a one sentence explanation.\n",
+          "spec": {
+            "expected_answer_pattern": "^\\W*10:20\\s+(?:on\\s+)?wednesday\\b"
+          },
+          "continuation_stub": ""
+        },
+        {
+          "workload_id": "first-failure",
+          "version": "1",
+          "category": "prose_reasoning",
+          "title": "Name the first failing service in a log",
+          "base_prompt": "The log lines below are in time order. Which service reported an error first? Respond with the service name as a single word, then a one sentence explanation.\n\n12:00:01 gateway INFO request accepted id=7f3\n12:00:02 checkout INFO calling inventory id=7f3\n12:00:04 inventory ERROR connection pool exhausted id=7f3\n12:00:04 checkout ERROR upstream inventory failed id=7f3\n12:00:05 gateway ERROR 502 returned id=7f3\n",
+          "spec": {
+            "expected_answer_pattern": "^\\W*inventory\\b"
+          },
+          "continuation_stub": ""
+        },
+        {
+          "workload_id": "train-meet",
+          "version": "1",
+          "category": "prose_reasoning",
+          "title": "When do two trains meet",
+          "base_prompt": "Two trains start 300 km apart at 09:00 and travel toward each other on the same line, one at 70 km/h and the other at 50 km/h. At what time do they meet? Respond with the time as HH:MM first, then a one sentence explanation.\n",
+          "spec": {
+            "expected_answer_pattern": "^\\W*11:30\\b"
+          },
+          "continuation_stub": ""
+        }
+      ]
+    }
+  }
+}

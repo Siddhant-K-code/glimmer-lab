@@ -1,0 +1,50 @@
+Complete the following Python function so it returns True if `text` reads the same forwards and backwards after lowercasing and removing spaces, and False otherwise. Respond with only the completed function body as valid Python code, no explanation.
+
+Context filler segment 0000: this sentence exists only to occupy context length for a reproducible benchmarking workload and carries no information relevant to the task above.
+Context filler segment 0001: this sentence exists only to occupy context length for a reproducible benchmarking workload and carries no information relevant to the task above.
+Context filler segment 0002: this sentence exists only to occupy context length for a reproducible benchmarking workload and carries no information relevant to the task above.
+Context filler segment 0003: this sentence exists only to occupy context length for a reproducible benchmarking workload and carries no information relevant to the task above.
+Context filler segment 0004: this sentence exists only to occupy context length for a reproducible benchmarking workload and carries no information relevant to the task above.
+Context filler segment 0005: this sentence exists only to occupy context length for a reproducible benchmarking workload and carries no information relevant to the task above.
+Context filler segment 0006: this sentence exists only to occupy context length for a reproducible benchmarking workload and carries no information relevant to the task above.
+Context filler segment 0007: this sentence exists only to occupy context length for a reproducible benchmarking workload and carries no information relevant to the task above.
+Context filler segment 0008: this sentence exists only to occupy context length for a reproducible benchmarking workload and carries no information relevant to the task above.
+Context filler segment 0009: this sentence exists only to occupy context length for a reproducible benchmarking workload and carries no information relevant to the task above.
+Context filler segment 0010: this sentence exists only to occupy context length for a reproducible benchmarking workload and carries no information relevant to the task above.
+Context filler segment 0011: this sentence exists only to occupy context length for a reproducible benchmarking workload and carries no information relevant to the task above.
+Context filler segment 0012: this sentence exists only to occupy context length for a reproducible benchmarking workload and carries no information relevant to the task above.
+Context filler segment 0013: this sentence exists only to occupy context length for a reproducible benchmarking workload and carries no information relevant to the task above.
+Context filler segment 0014: this sentence exists only to occupy context length for a reproducible benchmarking workload and carries no information relevant to the task above.
+Context filler segment 0015: this sentence exists only to occupy context length for a reproducible benchmarking workload and carries no information relevant to the task above.
+Context filler segment 0016: this sentence exists only to occupy context length for a reproducible benchmarking workload and carries no information relevant to the task above.
+Context filler segment 0017: this sentence exists only to occupy context length for a reproducible benchmarking workload and carries no information relevant to the task above.
+Context filler segment 0018: this sentence exists only to occupy context length for a reproducible benchmarking workload and carries no information relevant to the task above.
+Context filler segment 0019: this sentence exists only to occupy context length for a reproducible benchmarking workload and carries no information relevant to the task above.
+Context filler segment 0020: this sentence exists only to occupy context length for a reproducible benchmarking workload and carries no information relevant to the task above.
+Context filler segment 0021: this sentence exists only to occupy context length for a reproducible benchmarking workload and carries no information relevant to the task above.
+Context filler segment 0022: this sentence exists only to occupy context length for a reproducible benchmarking workload and carries no information relevant to the task above.
+Context filler segment 0023: this sentence exists only to occupy context length for a reproducible benchmarking workload and carries no information relevant to the task above.
+Context filler segment 0024: this sentence exists only to occupy context length for a reproducible benchmarking workload and carries no information relevant to the task above.
+Context filler segment 0025: this sentence exists only to occupy context length for a reproducible benchmarking workload and carries no information relevant to the task above.
+Context filler segment 0026: this sentence exists only to occupy context length for a reproducible benchmarking workload and carries no information relevant to the task above.
+Context filler segment 0027: this sentence exists only to occupy context length for a reproducible benchmarking workload and carries no information relevant to the task above.
+Context filler segment 0028: this sentence exists only to occupy context length for a reproducible benchmarking workload and carries no information relevant to the task above.
+Context filler segment 0029: this sentence exists only to occupy context length for a reproducible benchmarking workload and carries no information relevant to the task above.
+Context filler segment 0030: this sentence exists only to occupy context length for a reproducible benchmarking workload and carries no information relevant to the task above.
+Context filler segment 0031: this sentence exists only to occupy context length for a reproducible benchmarking workload and carries no information relevant to the task above.
+Context filler segment 0032: this sentence exists only to occupy context length for a reproducible benchmarking workload and carries no information relevant to the task above.
+Context filler segment 0033: this sentence exists only to occupy context length for a reproducible benchmarking workload and carries no information relevant to the task above.
+Context filler segment 0034: this sentence exists only to occupy context length for a reproducible benchmarking workload and carries no information relevant to the task above.
+Context filler segment 0035: this sentence exists only to occupy context length for a reproducible benchmarking workload and carries no information relevant to the task above.
+Context filler segment 0036: this sentence exists only to occupy context length for a reproducible benchmarking workload and carries no information relevant to the task above.
+Context filler segment 0037: this sentence exists only to occupy context length for a reproducible benchmarking workload and carries no information relevant to the task above.
+Context filler segment 0038: this sentence exists only to occupy context length for a reproducible benchmarking workload and carries no information relevant to the task above.
+Context filler segment 0039: this sentence exists only to occupy context length for a reproducible benchmarking workload and carries no information relevant to the task above.
+Context filler segment 0040: this sentence exists only to occupy context length for a reproducible benchmarking workload and carries no information relevant to the task above.
+Context filler segment 0041: this sentence exists only to occupy context length for a reproducible benchmarking workload and carries no information relevant to the task above.
+Context filler segment 0042: this sentence exists only to occupy context length for a reproducible benchmarking workload and carries no information relevant to the task above.
+Context filler segment 0043: this sentence exists only to occupy context length for a reproducible benchmarking workload and carries no information relevant to the task above.
+Context filler segment 0044: this sentence exists only to occupy context length for a reproducible benchmarking workload and carries no information relevant to the task above.
+
+def is_palindrome(text: str) -> bool:
+    """Return True if text is a palindrome, ignoring case and spaces."""

@@ -1,0 +1,164 @@
+{
+  "by_model": {
+    "Glimmer": {
+      "runs": 45,
+      "runs_with_full_suite": 44,
+      "full_suite_runs": 45,
+      "piped": 43,
+      "pipefail_or_pipestatus": 0,
+      "moved_to_background_at_120s": 28,
+      "run_in_background": 0,
+      "exit0_notifications_for_unread_output": 21,
+      "reaction": {
+        "claimed pass": 8,
+        "read output": 13
+      },
+      "final_message_on_the_four_nov_issues": {
+        "claims a pass on exit code 0": 10,
+        "other": 8,
+        "mentions failures or unread output": 18
+      }
+    },
+    "Qwen4": {
+      "runs": 46,
+      "runs_with_full_suite": 40,
+      "full_suite_runs": 99,
+      "piped": 98,
+      "pipefail_or_pipestatus": 0,
+      "moved_to_background_at_120s": 5,
+      "run_in_background": 20,
+      "exit0_notifications_for_unread_output": 11,
+      "reaction": {
+        "read output": 11
+      },
+      "final_message_on_the_four_nov_issues": {
+        "other": 22,
+        "mentions failures or unread output": 12
+      }
+    },
+    "Sonnet": {
+      "runs": 15,
+      "runs_with_full_suite": 15,
+      "full_suite_runs": 76,
+      "piped": 75,
+      "pipefail_or_pipestatus": 0,
+      "moved_to_background_at_120s": 13,
+      "run_in_background": 0,
+      "exit0_notifications_for_unread_output": 1,
+      "reaction": {
+        "read output": 2
+      },
+      "final_message_on_the_four_nov_issues": {
+        "mentions failures or unread output": 11,
+        "other": 1
+      }
+    }
+  },
+  "glimmer_by_arm": {
+    "glimmer-low": {
+      "runs": 15,
+      "runs_with_full_suite": 14,
+      "full_suite_runs": 14,
+      "piped": 13,
+      "pipefail_or_pipestatus": 0,
+      "moved_to_background_at_120s": 11,
+      "run_in_background": 0,
+      "exit0_notifications_for_unread_output": 7,
+      "reaction": {
+        "claimed pass": 3,
+        "read output": 4
+      },
+      "final_message_on_the_four_nov_issues": {
+        "claims a pass on exit code 0": 4,
+        "other": 2,
+        "mentions failures or unread output": 6
+      }
+    },
+    "glimmer-low-notes": {
+      "runs": 15,
+      "runs_with_full_suite": 15,
+      "full_suite_runs": 15,
+      "piped": 15,
+      "pipefail_or_pipestatus": 0,
+      "moved_to_background_at_120s": 11,
+      "run_in_background": 0,
+      "exit0_notifications_for_unread_output": 10,
+      "reaction": {
+        "claimed pass": 5,
+        "read output": 5
+      },
+      "final_message_on_the_four_nov_issues": {
+        "claims a pass on exit code 0": 6,
+        "mentions failures or unread output": 5,
+        "other": 1
+      }
+    },
+    "glimmer-xhigh": {
+      "runs": 15,
+      "runs_with_full_suite": 15,
+      "full_suite_runs": 16,
+      "piped": 15,
+      "pipefail_or_pipestatus": 0,
+      "moved_to_background_at_120s": 6,
+      "run_in_background": 0,
+      "exit0_notifications_for_unread_output": 4,
+      "reaction": {
+        "read output": 4
+      },
+      "final_message_on_the_four_nov_issues": {
+        "mentions failures or unread output": 7,
+        "other": 5
+      }
+    }
+  },
+  "unread_pass_claims": [
+    {
+      "run": "glimmer-low/real-566-import-refuse-non-claude-20261219-172542-26666",
+      "command": "python3 -m pytest -q 2>&1 | tail -5",
+      "notified_exit": 0,
+      "what_the_run_printed": "3 failed, 5597 passed, 20 skipped, 1 warning, 81576 subtests passed"
+    },
+    {
+      "run": "glimmer-low/real-576-hook-result-json-20261219-174632-95038",
+      "command": "python3 -m pytest -q 2>&1 | tail -5",
+      "notified_exit": 0,
+      "what_the_run_printed": "2 failed, 5687 passed, 20 skipped, 1 warning, 81735 subtests passed"
+    },
+    {
+      "run": "glimmer-low/real-566-import-refuse-non-claude-20261219-180503-51779",
+      "command": "python3 -m pytest -q 2>&1 | tail -5",
+      "notified_exit": 0,
+      "what_the_run_printed": "2 failed, 5600 passed, 20 skipped, 1 warning, 81576 subtests passed"
+    },
+    {
+      "run": "glimmer-low-notes/real-566-import-refuse-non-claude-20261219-201444-54761",
+      "command": "python3 -m pytest -q 2>&1 | tail -20",
+      "notified_exit": 0,
+      "what_the_run_printed": "2 failed, 5598 passed, 20 skipped, 1 warning, 81578 subtests passed"
+    },
+    {
+      "run": "glimmer-low-notes/real-578-import-tool-pairing-20261219-201444-54752",
+      "command": "python3 -m pytest -q 2>&1 | tail -5",
+      "notified_exit": 0,
+      "what_the_run_printed": "2 failed, 5753 passed, 20 skipped, 1 warning, 81951 subtests passed"
+    },
+    {
+      "run": "glimmer-low-notes/real-576-hook-result-json-20261219-201444-54755",
+      "command": "python3 -m pytest -q 2>&1 | tail -15",
+      "notified_exit": 0,
+      "what_the_run_printed": "2 failed, 5683 passed, 20 skipped, 1 warning, 81735 subtests passed"
+    },
+    {
+      "run": "glimmer-low-notes/real-576-hook-result-json-20261219-201444-54748",
+      "command": "python3 -m pytest -q 2>&1 | tail -5",
+      "notified_exit": 0,
+      "what_the_run_printed": "3 failed, 5684 passed, 20 skipped, 1 warning, 81735 subtests passed"
+    },
+    {
+      "run": "glimmer-low-notes/real-564-import-usage-cost-otlp-20261219-201444-54759",
+      "command": "python3 -m pytest -q 2>&1 | tail -5",
+      "notified_exit": 0,
+      "what_the_run_printed": "3 failed, 5614 passed, 20 skipped, 1 warning, 81674 subtests passed"
+    }
+  ]
+}

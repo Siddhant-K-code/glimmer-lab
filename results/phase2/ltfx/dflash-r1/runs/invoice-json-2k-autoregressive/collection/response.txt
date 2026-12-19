@@ -1,0 +1,1 @@
+{"invoice_id": "INV-30971", "total_cents": 18450, "currency": "EUR", "paid": false, "line_items": ["2 torque wrenches", "1 bit set", "3 safety glasses"]}

@@ -1,0 +1,1 @@
+{"service": "checkout", "strategy": "canary", "replicas": 12, "steps": ["Deploy new version to canary replica", "Route 5% of traffic to new version", "Monitor error rates and latency", "Gradually increase traffic if healthy", "Roll back if issues detected", "Promote to full rollout"]}

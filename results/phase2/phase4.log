@@ -1,0 +1,158 @@
+[13:30:21] replay
+full        low    i=0 thinking=    14 text=    0 tools=['Read', 'Read', 'Read']  | 'Explore files.'
+no_tools    low    i=0 thinking=    14 text=    0 tools=[]  | 'Explore files.'
+no_system   low    i=0 thinking=    14 text=    0 tools=['Read', 'Read', 'Read']  | 'Explore files.'
+task_only   low    i=0 thinking=     8 text=    0 tools=[]  | 'Explore.'
+task_tools  low    i=0 thinking=    13 text=    0 tools=['Glob']  | 'Explore repo.'
+full        xhigh  i=0 thinking=    13 text=    0 tools=['Read', 'Read', 'Read']  | 'Explore repo.'
+no_tools    xhigh  i=0 thinking=    13 text=    0 tools=[]  | 'Explore repo.'
+no_system   xhigh  i=0 thinking=    13 text=    0 tools=['Read', 'Read', 'Read']  | 'Explore repo.'
+task_only   xhigh  i=0 thinking=  1883 text=    0 tools=[]  | 'You are in a checkout of agent-trace, the `agent-strace` Python CLI. Fix the issue describ'
+task_tools  xhigh  i=0 thinking=    13 text=    0 tools=['Glob']  | 'Explore repo.'
+full        low    i=1 thinking=    11 text=    0 tools=['Read', 'Read', 'Read']  | 'Find files.'
+no_tools    low    i=1 thinking=     8 text=    0 tools=[]  | 'Explore.'
+no_system   low    i=1 thinking=    14 text=    0 tools=['Read', 'Read', 'Read']  | 'Explore files.'
+task_only   low    i=1 thinking=     8 text=    0 tools=[]  | 'Explore.'
+task_tools  low    i=1 thinking=     8 text=    0 tools=['Read', 'Read', 'Read']  | 'Explore.'
+full        xhigh  i=1 thinking=    13 text=    0 tools=['Read', 'Read', 'Read']  | 'Explore repo.'
+no_tools    xhigh  i=1 thinking=    13 text=    0 tools=[]  | 'Explore repo.'
+no_system   xhigh  i=1 thinking=   469 text=    0 tools=['Read', 'Read', 'Read']  | '<system-reminder> Codebase and user instructions are shown below. Be sure to adhere to the'
+task_only   xhigh  i=1 thinking=  1388 text=   11 tools=[]  | 'You are in a checkout of agent-trace, the `agent-strace` Python CLI. Fix the issue describ'
+task_tools  xhigh  i=1 thinking=  1883 text=    0 tools=['Glob']  | 'You are in a checkout of agent-trace, the `agent-strace` Python CLI. Fix the issue describ'
+full        low    i=2 thinking=    14 text=    0 tools=['Read', 'Read', 'Read']  | 'Explore files.'
+no_tools    low    i=2 thinking=    14 text= 1028 tools=[]  | 'Explore files.'
+no_system   low    i=2 thinking=    28 text=    0 tools=['Read', 'Read', 'Read']  | 'Read hooks, _base, decorator'
+task_only   low    i=2 thinking=    13 text=    0 tools=[]  | 'Explore repo.'
+task_tools  low    i=2 thinking=     8 text=    0 tools=['Read', 'Glob']  | 'Explore.'
+full        xhigh  i=2 thinking=    13 text=    0 tools=['Read', 'Read', 'Read']  | 'Explore repo.'
+no_tools    xhigh  i=2 thinking=    67 text=    0 tools=[]  | 'Let me explore the repository structure to understand the codebase.'
+no_system   xhigh  i=2 thinking=    17 text=    0 tools=['Read', 'Read', 'Glob']  | 'Explore codebase.'
+task_only   xhigh  i=2 thinking=  1562 text=    0 tools=[]  | 'You are in a checkout of agent-trace, the `agent-strace` Python CLI. Fix the issue describ'
+task_tools  xhigh  i=2 thinking=  1868 text=    0 tools=['Glob']  | 'You are in a checkout of agent-trace, the `agent-strace` Python CLI. Fix the issue describ'
+full        low    i=3 thinking=    14 text=    0 tools=['Read', 'Read', 'Read']  | 'Explore files.'
+no_tools    low    i=3 thinking=    14 text=    0 tools=[]  | 'Explore files.'
+no_system   low    i=3 thinking=    14 text=    0 tools=['Read', 'Read', 'Read']  | 'Explore files.'
+task_only   low    i=3 thinking=    13 text=    0 tools=[]  | 'Explore repo.'
+task_tools  low    i=3 thinking=    11 text=    0 tools=['Read', 'Read', 'Read']  | 'Find files.'
+full        xhigh  i=3 thinking=   428 text=    0 tools=['Read', 'Read', 'Read']  | '<system-reminder> Codebase and user instructions are shown below. Be sure to adhere to the'
+no_tools    xhigh  i=3 thinking=    20 text=    0 tools=[]  | 'Find relevant files.'
+no_system   xhigh  i=3 thinking=    13 text=    0 tools=['Read', 'Read', 'Read']  | 'Explore repo.'
+task_only   xhigh  i=3 thinking=  1388 text=   20 tools=[]  | 'You are in a checkout of agent-trace, the `agent-strace` Python CLI. Fix the issue describ'
+task_tools  xhigh  i=3 thinking=  1388 text=    0 tools=['Glob']  | 'You are in a checkout of agent-trace, the `agent-strace` Python CLI. Fix the issue describ'
+full        low    i=4 thinking=    14 text=    0 tools=['Read', 'Read', 'Read']  | 'Explore files.'
+no_tools    low    i=4 thinking=    44 text=    0 tools=[]  | 'Explore hooks, integrations/_base, decorator'
+no_system   low    i=4 thinking=    14 text=    0 tools=['Read', 'Read', 'Read']  | 'Explore files.'
+task_only   low    i=4 thinking=     8 text=    0 tools=[]  | 'Explore.'
+task_tools  low    i=4 thinking=    13 text=    0 tools=['Read']  | 'Explore repo.'
+full        xhigh  i=4 thinking=    18 text=    0 tools=['Read', 'Read', 'Read']  | 'Need explore repo.'
+no_tools    xhigh  i=4 thinking=    18 text=    0 tools=[]  | 'Need explore repo.'
+no_system   xhigh  i=4 thinking=  1779 text=    0 tools=['Read', 'Read', 'Read']  | '<system-reminder> Codebase and user instructions are shown below. Be sure to adhere to the'
+task_only   xhigh  i=4 thinking=  1883 text=    0 tools=[]  | 'You are in a checkout of agent-trace, the `agent-strace` Python CLI. Fix the issue describ'
+task_tools  xhigh  i=4 thinking=  1388 text=    0 tools=['Read']  | 'You are in a checkout of agent-trace, the `agent-strace` Python CLI. Fix the issue describ'
+[13:30:52] speed, DFlash on, greedy
+tool_write_code  low       144 tok    0.3s  545.2 tok/s  tokens/step 0.00  
+tool_bash        low       118 tok    0.3s  392.3 tok/s  tokens/step 0.00  
+code             low       624 tok    1.6s  397.0 tok/s  tokens/step 0.00  
+json             low       190 tok    0.5s  390.8 tok/s  tokens/step 0.00  
+prose_en         low      1445 tok    3.5s  412.5 tok/s  tokens/step 0.00  
+prose_zh         low       578 tok    2.9s  200.7 tok/s  tokens/step 0.00  
+prose_hi         low       843 tok    3.9s  214.3 tok/s  tokens/step 0.00  
+math             low       372 tok    0.7s  560.2 tok/s  tokens/step 0.00  
+copy             low       252 tok    0.3s  731.6 tok/s  tokens/step 0.00  
+tool_write_code  xhigh     196 tok    0.4s  486.8 tok/s  tokens/step 0.00  
+tool_bash        xhigh     145 tok    0.2s  597.3 tok/s  tokens/step 0.00  
+code             xhigh    3126 tok    8.5s  366.4 tok/s  tokens/step 0.00  
+json             xhigh     732 tok    1.6s  449.1 tok/s  tokens/step 0.00  
+prose_en         xhigh    4120 tok    8.7s  472.1 tok/s  tokens/step 0.00  
+prose_zh         xhigh    3011 tok    8.7s  347.7 tok/s  tokens/step 0.00  
+prose_hi         xhigh    2228 tok    5.8s  384.0 tok/s  tokens/step 0.00  
+math             xhigh    1334 tok    2.9s  453.2 tok/s  tokens/step 0.00  
+copy             xhigh     816 tok    1.4s  576.3 tok/s  tokens/step 0.00  
+tool_write_code  low       143 tok    0.2s  674.8 tok/s  tokens/step 0.00  
+tool_bash        low       116 tok    0.2s  478.0 tok/s  tokens/step 0.00  
+code             low       624 tok    1.6s  396.7 tok/s  tokens/step 0.00  
+json             low       190 tok    0.5s  390.7 tok/s  tokens/step 0.00  
+prose_en         low      1445 tok    3.5s  412.3 tok/s  tokens/step 0.00  
+prose_zh         low       578 tok    2.9s  200.7 tok/s  tokens/step 0.00  
+prose_hi         low       843 tok    3.9s  214.1 tok/s  tokens/step 0.00  
+math             low       372 tok    0.7s  560.4 tok/s  tokens/step 0.00  
+copy             low       252 tok    0.3s  765.4 tok/s  tokens/step 0.00  
+tool_write_code  xhigh     196 tok    0.4s  486.4 tok/s  tokens/step 0.00  
+tool_bash        xhigh     145 tok    0.2s  596.5 tok/s  tokens/step 0.00  
+code             xhigh    3126 tok    8.5s  366.2 tok/s  tokens/step 0.00  
+json             xhigh     732 tok    1.6s  448.7 tok/s  tokens/step 0.00  
+prose_en         xhigh    4120 tok    8.7s  471.8 tok/s  tokens/step 0.00  
+prose_zh         xhigh    3011 tok    8.7s  347.5 tok/s  tokens/step 0.00  
+prose_hi         xhigh    2228 tok    5.8s  383.9 tok/s  tokens/step 0.00  
+math             xhigh    1334 tok    2.9s  453.2 tok/s  tokens/step 0.00  
+copy             xhigh     816 tok    1.4s  584.1 tok/s  tokens/step 0.00  
+[13:32:38] strength numbers
+[596/600] count-3891-4391-s16-m7           s=100000 think=  2374 OK  20.6s
+[597/600] count-1245-5245-s14-m13          s=300    think=  6017 OK  30.4s
+[598/600] count-1245-5245-s14-m13          s=163    think=  5170 OK  26.1s
+[599/600] count-1245-5245-s14-m13          s=300    think=  6677 OK  30.8s
+[600/600] mult-8d-58409169x89149887        s=700    think= 12454 OK  56.1s
+[13:46:35] serve: CKPT=NVFP4 DFLASH=0 PREFIX=1 SEQS=32
+started NVFP4-kvauto-dflash0-prefix1; log /home/riftuser/lab/logs/serve-NVFP4-kvauto-dflash0-prefix1-134636.log
+READY NVFP4-kvauto-dflash0-prefix1
+[13:47:06] speed, DFlash off, greedy
+tool_write_code  low       143 tok    1.9s   76.6 tok/s  tokens/step 0.00  
+tool_bash        low       140 tok    1.8s   77.5 tok/s  tokens/step 0.00  
+code             low       546 tok    6.8s   80.4 tok/s  tokens/step 0.00  
+json             low       200 tok    2.5s   80.0 tok/s  tokens/step 0.00  
+prose_en         low      1542 tok   19.7s   78.4 tok/s  tokens/step 0.00  
+prose_zh         low       490 tok    6.1s   80.6 tok/s  tokens/step 0.00  
+prose_hi         low       748 tok    9.4s   80.0 tok/s  tokens/step 0.00  
+math             low       465 tok    5.8s   80.7 tok/s  tokens/step 0.00  
+copy             low       252 tok    3.1s   80.1 tok/s  tokens/step 0.00  
+tool_write_code  xhigh     254 tok    3.2s   78.3 tok/s  tokens/step 0.00  
+tool_bash        xhigh     144 tok    1.8s   78.2 tok/s  tokens/step 0.00  
+code             xhigh    2671 tok   35.0s   76.3 tok/s  tokens/step 0.00  
+json             xhigh     819 tok   10.3s   79.2 tok/s  tokens/step 0.00  
+prose_en         xhigh    5624 tok   75.0s   75.0 tok/s  tokens/step 0.00  
+prose_zh         xhigh    4313 tok   57.2s   75.4 tok/s  tokens/step 0.00  
+prose_hi         xhigh    3801 tok   50.2s   75.7 tok/s  tokens/step 0.00  
+math             xhigh    1700 tok   21.8s   78.1 tok/s  tokens/step 0.00  
+copy             xhigh     642 tok    8.1s   79.5 tok/s  tokens/step 0.00  
+tool_write_code  low       143 tok    1.8s   78.6 tok/s  tokens/step 0.00  
+tool_bash        low       116 tok    1.5s   78.6 tok/s  tokens/step 0.00  
+code             low       546 tok    6.8s   80.3 tok/s  tokens/step 0.00  
+json             low       200 tok    2.5s   80.4 tok/s  tokens/step 0.00  
+prose_en         low      1542 tok   19.7s   78.4 tok/s  tokens/step 0.00  
+prose_zh         low       490 tok    6.1s   80.6 tok/s  tokens/step 0.00  
+prose_hi         low       748 tok    9.4s   80.0 tok/s  tokens/step 0.00  
+math             low       465 tok    5.8s   80.6 tok/s  tokens/step 0.00  
+copy             low       252 tok    3.1s   80.5 tok/s  tokens/step 0.00  
+tool_write_code  xhigh     254 tok    3.2s   78.6 tok/s  tokens/step 0.00  
+tool_bash        xhigh     144 tok    1.8s   78.7 tok/s  tokens/step 0.00  
+code             xhigh    3424 tok   45.2s   75.8 tok/s  tokens/step 0.00  
+json             xhigh     819 tok   10.3s   79.4 tok/s  tokens/step 0.00  
+prose_en         xhigh    5624 tok   75.0s   75.0 tok/s  tokens/step 0.00  
+prose_zh         xhigh    4313 tok   57.2s   75.5 tok/s  tokens/step 0.00  
+prose_hi         xhigh    3801 tok   50.2s   75.7 tok/s  tokens/step 0.00  
+math             xhigh    1700 tok   21.8s   78.1 tok/s  tokens/step 0.00  
+copy             xhigh     642 tok    8.0s   79.9 tok/s  tokens/step 0.00  
+[13:57:57] serve: VLLM_BATCH_INVARIANT=1 CKPT=NVFP4 DFLASH=0 PREFIX=0 SEQS=32
+started NVFP4-kvauto-dflash0-prefix0; log /home/riftuser/lab/logs/serve-NVFP4-kvauto-dflash0-prefix0-135758.log
+READY NVFP4-kvauto-dflash0-prefix0
+[13:59:07] determinism batchinv-nodflash-noprefix
+batchinv-nodflash-noprefix ctx=1024    sequential distinct=1/5 first_split=None prompt=1189
+batchinv-nodflash-noprefix ctx=1024    batched    distinct=1/5 first_split=None prompt=1189
+batchinv-nodflash-noprefix ctx=4096    sequential distinct=1/5 first_split=None prompt=4261
+batchinv-nodflash-noprefix ctx=4096    batched    distinct=1/5 first_split=None prompt=4261
+batchinv-nodflash-noprefix ctx=32768   sequential distinct=1/5 first_split=None prompt=32932
+batchinv-nodflash-noprefix ctx=32768   batched    distinct=1/5 first_split=None prompt=32932
+[14:02:16] serve: VLLM_BATCH_INVARIANT=1 CKPT=NVFP4 DFLASH=1 PREFIX=1 SEQS=32
+started NVFP4-kvauto-dflash1-prefix1; log /home/riftuser/lab/logs/serve-NVFP4-kvauto-dflash1-prefix1-140217.log
+READY NVFP4-kvauto-dflash1-prefix1
+[14:03:29] determinism batchinv-dflash-prefix
+batchinv-dflash-prefix ctx=1024    sequential distinct=1/5 first_split=None prompt=1189
+batchinv-dflash-prefix ctx=1024    batched    distinct=1/5 first_split=None prompt=1189
+batchinv-dflash-prefix ctx=4096    sequential distinct=1/5 first_split=None prompt=4261
+batchinv-dflash-prefix ctx=4096    batched    distinct=1/5 first_split=None prompt=4261
+batchinv-dflash-prefix ctx=32768   sequential distinct=1/5 first_split=None prompt=32932
+batchinv-dflash-prefix ctx=32768   batched    distinct=1/5 first_split=None prompt=32932
+[14:04:24] serve: CKPT=NVFP4 DFLASH=1 PREFIX=1 SEQS=32
+started NVFP4-kvauto-dflash1-prefix1; log /home/riftuser/lab/logs/serve-NVFP4-kvauto-dflash1-prefix1-140425.log
+READY NVFP4-kvauto-dflash1-prefix1
+[14:05:02] PHASE4-DONE

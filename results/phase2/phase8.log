@@ -1,0 +1,29 @@
+[14:15:56] throughput served-dflash
+{"label": "served-dflash", "concurrency": 1, "requests": 2, "tokens": 1024, "wall_s": 7.07, "tok_per_s": 144.7, "median_request_s": 3.54}
+{"label": "served-dflash", "concurrency": 8, "requests": 16, "tokens": 8192, "wall_s": 11.5, "tok_per_s": 712.6, "median_request_s": 5.61}
+{"label": "served-dflash", "concurrency": 32, "requests": 64, "tokens": 32768, "wall_s": 33.88, "tok_per_s": 967.2, "median_request_s": 16.68}
+[14:16:49] serve: VLLM_BATCH_INVARIANT=1 CKPT=NVFP4 DFLASH=1 PREFIX=1 SEQS=32
+started NVFP4-kvauto-dflash1-prefix1; log /home/riftuser/lab/logs/serve-NVFP4-kvauto-dflash1-prefix1-141650.log
+READY NVFP4-kvauto-dflash1-prefix1
+[14:17:44] throughput batchinv-dflash
+{"label": "batchinv-dflash", "concurrency": 1, "requests": 2, "tokens": 1024, "wall_s": 14.73, "tok_per_s": 69.5, "median_request_s": 7.37}
+{"label": "batchinv-dflash", "concurrency": 8, "requests": 16, "tokens": 8192, "wall_s": 16.72, "tok_per_s": 490.0, "median_request_s": 8.1}
+{"label": "batchinv-dflash", "concurrency": 32, "requests": 64, "tokens": 32768, "wall_s": 31.17, "tok_per_s": 1051.2, "median_request_s": 14.89}
+[14:18:47] serve: VLLM_BATCH_INVARIANT=1 CKPT=NVFP4 DFLASH=0 PREFIX=1 SEQS=32
+started NVFP4-kvauto-dflash0-prefix1; log /home/riftuser/lab/logs/serve-NVFP4-kvauto-dflash0-prefix1-141848.log
+READY NVFP4-kvauto-dflash0-prefix1
+[14:19:30] throughput batchinv-nodflash
+{"label": "batchinv-nodflash", "concurrency": 1, "requests": 2, "tokens": 1024, "wall_s": 30.35, "tok_per_s": 33.7, "median_request_s": 15.18}
+{"label": "batchinv-nodflash", "concurrency": 8, "requests": 16, "tokens": 8192, "wall_s": 30.66, "tok_per_s": 267.2, "median_request_s": 15.32}
+{"label": "batchinv-nodflash", "concurrency": 32, "requests": 64, "tokens": 32768, "wall_s": 30.66, "tok_per_s": 1068.7, "median_request_s": 15.32}
+[14:21:02] serve: CKPT=NVFP4 DFLASH=0 PREFIX=1 SEQS=32
+started NVFP4-kvauto-dflash0-prefix1; log /home/riftuser/lab/logs/serve-NVFP4-kvauto-dflash0-prefix1-142103.log
+READY NVFP4-kvauto-dflash0-prefix1
+[14:21:33] throughput nodflash
+{"label": "nodflash", "concurrency": 1, "requests": 2, "tokens": 1024, "wall_s": 12.69, "tok_per_s": 80.7, "median_request_s": 6.34}
+{"label": "nodflash", "concurrency": 8, "requests": 16, "tokens": 8192, "wall_s": 13.12, "tok_per_s": 624.3, "median_request_s": 6.55}
+{"label": "nodflash", "concurrency": 32, "requests": 64, "tokens": 32768, "wall_s": 15.18, "tok_per_s": 2158.6, "median_request_s": 7.59}
+[14:22:15] serve: CKPT=NVFP4 DFLASH=1 PREFIX=1 SEQS=32
+started NVFP4-kvauto-dflash1-prefix1; log /home/riftuser/lab/logs/serve-NVFP4-kvauto-dflash1-prefix1-142216.log
+READY NVFP4-kvauto-dflash1-prefix1
+[14:22:52] PHASE8-DONE

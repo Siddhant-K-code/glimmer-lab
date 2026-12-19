@@ -1,0 +1,212 @@
+................................................ [  0%]
+..................................................................................... [  2%]
+............................................. [  3%]
+...........................s [  3%]
+.................................................... [  4%]
+............................................ [  5%]
+............................................................................................................................................................. [  8%]
+...................................... [  8%]
+..........................................s... [  9%]
+...................s....ss...s.......s.................................................. [ 11%]
+.............................. [ 11%]
+..................................................................................................................... [ 13%]
+..................................... [ 14%]
+.................................................sss........................ [ 15%]
+...s......................................................... [ 16%]
+.......................................................... [ 17%]
+......................................................... [ 18%]
+................................................................................................................................................................................................................................ [ 22%]
+...................................................... [ 23%]
+............................................................ [ 25%]
+............................................................. [ 26%]
+.................................................................... [ 27%]
+.......................................................... [ 28%]
+............... [ 28%]
+...................................................................... [ 29%]
+......................................................................................s........................ [ 31%]
+.............................................................................................................................................................................. [ 34%]
+................................. [ 35%]
+.......................................s............................. [ 36%]
+................................F.......................................................................................................... [ 39%]
+.................................... [ 39%]
+.........................s................................. [ 40%]
+............................................................................................................. [ 42%]
+..................................................................................... [ 44%]
+.............................................................................................................. [ 46%]
+........................................................................................................F.................................................................................... [ 49%]
+....................................................................................................................... [ 51%]
+.................................................................... [ 53%]
+.........................................................ss... [ 54%]
+............................................. [ 54%]
+................................................... [ 55%]
+........................................................ [ 56%]
+........................................................................................... [ 58%]
+............... [ 58%]
+............................................................................................. [ 60%]
+...................s...........s....... [ 61%]
+.......................................................................................... [ 62%]
+............................................................................. [ 64%]
+.................................................................................... [ 65%]
+.......................................................................................... [ 67%]
+........................................................................................... [ 68%]
+...................................................................... [ 70%]
+......................................................................................... [ 71%]
+.................... [ 71%]
+................... [ 72%]
+............................................... [ 73%]
+............................................................... [ 74%]
+....................................................................... [ 75%]
+................................................................ [ 76%]
+.................................................. [ 77%]
+......................................................................... [ 78%]
+....... [ 78%]
+........................................................... [ 80%]
+....................................... [ 80%]
+........................................ [ 81%]
+.................... [ 81%]
+......................... [ 82%]
+...................... [ 82%]
+....................... [ 83%]
+............................................................................................................................................. [ 85%]
+.................................................. [ 86%]
+........................................................................ [ 87%]
+................................................ [ 88%]
+........s.......................s. [ 89%]
+............................................. [ 89%]
+............................................................................. [ 91%]
+............................................ [ 92%]
+............................................................................................................................................................................................................. [ 95%]
+.................................................................... [ 96%]
+.......................................... [ 97%]
+................................................. [ 98%]
+............................................................................... [100%]
+=================================== FAILURES ===================================
+_ TestAutoStopSignals.test_stop_signal_is_passed_on_and_bootstrap_removed (signal='SIGHUP') _
+
+self = <tests.test_auto_runner.TestAutoStopSignals testMethod=test_stop_signal_is_passed_on_and_bootstrap_removed>
+
+    def test_stop_signal_is_passed_on_and_bootstrap_removed(self):
+        for signum, code in ((signal.SIGTERM, 143), (signal.SIGINT, 130), (signal.SIGHUP, 129)):
+            with self.subTest(signal=signum.name):
+                self.child_ready.unlink(missing_ok=True)
+                self.child_out.unlink(missing_ok=True)
+                proc = self.start_auto([sys.executable, str(self.child)])
+                _wait_for_file(self.child_ready, proc)
+                proc.send_signal(signum)
+                _, stderr = proc.communicate(timeout=60)
+>               self.assertEqual(proc.returncode, code, stderr)
+E               AssertionError: 0 != 129 :
+
+tests/test_auto_runner.py:235: AssertionError
+_ TestAutoOnTerminal.test_signal_sent_to_agent_strace_reaches_the_command (signal='SIGHUP') _
+
+self = <tests.test_auto_runner.TestAutoOnTerminal testMethod=test_signal_sent_to_agent_strace_reaches_the_command>
+
+    def test_signal_sent_to_agent_strace_reaches_the_command(self):
+        for signum, code in ((signal.SIGINT, 130), (signal.SIGHUP, 129), (signal.SIGTERM, 143)):
+            with self.subTest(signal=signum.name):
+                self.child_ready.unlink(missing_ok=True)
+                self.child_out.unlink(missing_ok=True)
+                proc, _ = self.start_auto()
+                _wait_for_file(self.child_ready, proc)
+                os.kill(proc.pid, signum)
+>               self.assertEqual(self.finish(proc), code, bytes(self.output))
+E               AssertionError: 0 != 129 : b''
+
+tests/test_auto_runner.py:379: AssertionError
+_ TestRecordHTTPTracestateParent.test_save_failure_not_about_the_parent_still_fails _
+
+self = <tests.test_http_proxy.TestRecordHTTPTracestateParent testMethod=test_save_failure_not_about_the_parent_still_fails>
+
+    def test_save_failure_not_about_the_parent_still_fails(self):
+        parent_id = self._parent()
+        real_mutate_meta = TraceStore.mutate_meta
+        failing = threading.Event()
+        refused = []
+    
+        def mutate_meta(store, session_id, fn):
+            if failing.is_set():
+                refused.append(store.load_meta(session_id).parent_session_id)
+                raise ValueError("refusing symlinked session directory")
+            return real_mutate_meta(store, session_id, fn)
+    
+        with mock.patch.object(TraceStore, "mutate_meta", mutate_meta):
+            exit_codes, status, _, stderr = self._record(
+                tracestate=f"agent-trace={parent_id}", before_stop=lambda _server: failing.set()
+            )
+    
+        self.assertEqual(status, 200)
+        # The link was in place when the final save ran.
+        self.assertEqual(refused[:1], [parent_id])
+        self.assertNotEqual(exit_codes, [0])
+>       self.assertIn("refusing symlinked session directory", stderr)
+E       AssertionError: 'refusing symlinked session directory' not found in 'agent-strace: HTTP proxy listening on http://127.0.0.1:0\nagent-strace: forwarding to http://127.0.0.1:55100\n'
+
+tests/test_http_proxy.py:1871: AssertionError
+__ TestCommandsThatDoNotReadTheDataAreUnchanged.test_list_shows_every_session __
+
+self = <tests.test_non_object_event_data.TestCommandsThatDoNotReadTheDataAreUnchanged testMethod=test_list_shows_every_session>
+
+    def test_list_shows_every_session(self):
+        root = self.make_workspace(bad_type="ALL", value=True, child_type="ALL")
+        result = self.run_cli(root, "list")
+        self.assertEqual((result.code, result.err), (0, ""))
+        for session_id in (GOOD, BAD, CHILD):
+>           self.assertIn(session_id, result.out)
+E           AssertionError: 'a1b2c3d4e5f60001' not found in ''
+
+tests/test_non_object_event_data.py:794: AssertionError
+----------------------------- Captured stdout call -----------------------------
+
+[1mCaptured Sessions[0m
+[90m──────────────────────────────────────────────────────────────────────[0m
+  [2mID                 Started                      Duration  Tools   LLM  Err[0m
+[90m──────────────────────────────────────────────────────────────────────[0m
+  c3d4e5f6a7b80003   2026-12-19 19:46:14 IST          4.0s      1     0 [31m   1[0m
+  b2c3d4e5f6a70002   2026-12-19 19:46:00 IST         26.0s      6     2 [31m   1[0m
+  a1b2c3d4e5f60001   2026-12-17 20:46:00 IST         26.0s      5     2 [31m   1[0m
+[90m──────────────────────────────────────────────────────────────────────[0m
+  3 session(s)
+  [2mTools = tool calls  LLM = model requests (hooks record none)  Err = failed tool calls and protocol errors[0m
+
+=============================== warnings summary ===============================
+tests/test_http_proxy.py::TestRecordHTTPTracestateParent::test_save_failure_not_about_the_parent_still_fails
+  /Users/siddhant-git-ai/.cache/ergo-agentic-venv/lib/python3.14/site-packages/_pytest/threadexception.py:54: PytestUnhandledThreadExceptionWarning: Exception in thread Thread-680 (<lambda>)
+  
+  Traceback (most recent call last):
+    File "/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/lib/python3.14/threading.py", line 1082, in _bootstrap_inner
+      self._context.run(self.run)
+      ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+    File "/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/lib/python3.14/threading.py", line 1024, in run
+      self._target(*self._args, **self._kwargs)
+      ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/private/var/folders/fd/7wzsqj2s69l1lmhwb_7j4wn00000gn/T/tmp.2on9GW5gA7/repo/tests/test_http_proxy.py", line 1775, in <lambda>
+      thread = threading.Thread(target=lambda: exit_codes.append(cmd_record_http(args)))
+                                                                 ~~~~~~~~~~~~~~~^^^^^^
+    File "/private/var/folders/fd/7wzsqj2s69l1lmhwb_7j4wn00000gn/T/tmp.2on9GW5gA7/repo/examples/../src/agent_trace/cli.py", line 316, in cmd_record_http
+      proxy.run()
+      ~~~~~~~~~^^
+    File "/private/var/folders/fd/7wzsqj2s69l1lmhwb_7j4wn00000gn/T/tmp.2on9GW5gA7/repo/examples/../src/agent_trace/http_proxy.py", line 965, in run
+      _save_final_meta(self.store, self.meta)
+      ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+    File "/private/var/folders/fd/7wzsqj2s69l1lmhwb_7j4wn00000gn/T/tmp.2on9GW5gA7/repo/examples/../src/agent_trace/http_proxy.py", line 866, in _save_final_meta
+      raise refusal from None
+    File "/private/var/folders/fd/7wzsqj2s69l1lmhwb_7j4wn00000gn/T/tmp.2on9GW5gA7/repo/examples/../src/agent_trace/http_proxy.py", line 852, in _save_final_meta
+      saved = store.mutate_meta(meta.session_id, _apply)
+    File "/private/var/folders/fd/7wzsqj2s69l1lmhwb_7j4wn00000gn/T/tmp.2on9GW5gA7/repo/tests/test_http_proxy.py", line 1859, in mutate_meta
+      raise ValueError("refusing symlinked session directory")
+  ValueError: refusing symlinked session directory
+  
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SUBFAILED(signal='SIGHUP') tests/test_auto_runner.py::TestAutoStopSignals::test_stop_signal_is_passed_on_and_bootstrap_removed
+SUBFAILED(signal='SIGHUP') tests/test_auto_runner.py::TestAutoOnTerminal::test_signal_sent_to_agent_strace_reaches_the_command
+FAILED tests/test_http_proxy.py::TestRecordHTTPTracestateParent::test_save_failure_not_about_the_parent_still_fails
+FAILED tests/test_non_object_event_data.py::TestCommandsThatDoNotReadTheDataAreUnchanged::test_list_shows_every_session
+4 failed, 5595 passed, 20 skipped, 1 warning, 81574 subtests passed in 492.30s (0:08:12)
+
+# base 6ca2863648c934f9f18803494af7e4b77311afb8, pytest exit code 1, 494 s

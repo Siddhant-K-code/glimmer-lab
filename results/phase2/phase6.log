@@ -1,0 +1,98 @@
+[14:12:52] length
+en-100 low    i=0 count= 100 off=  +0 reasoning=  1662 numbered=   1 2.8s
+en-100 medium i=0 count= 100 off=  +0 reasoning=  5976 numbered= 117 7.2s
+en-100 high   i=0 count= 100 off=  +0 reasoning=  5668 numbered= 242 7.4s
+en-250 low    i=0 count= 318 off= +68 reasoning=  4956 numbered=   6 8.2s
+en-250 high   i=0 count= 250 off=  +0 reasoning=  9153 numbered=   5 10.5s
+en-100 xhigh  i=0 count= 100 off=  +0 reasoning=  9064 numbered= 216 12.0s
+en-500 low    i=0 count= 596 off= +96 reasoning=   384 numbered=   0 10.0s
+en-250 medium i=0 count= 250 off=  +0 reasoning= 11004 numbered=   2 14.7s
+hi-200 low    i=0 count= 210 off= +10 reasoning=  2871 numbered=   1 8.0s
+sentence-17low    i=0 count=  17 off=  +0 reasoning=   681 numbered=   1 0.8s
+sentence-17medium i=0 count=  17 off=  +0 reasoning=  1207 numbered=   1 1.5s
+hi-200 medium i=0 count= 201 off=  +1 reasoning=  4670 numbered= 201 11.8s
+sentence-17high   i=0 count=  17 off=  +0 reasoning=  2869 numbered=  71 4.6s
+list-37low    i=0 count=  37 off=  +0 reasoning=   522 numbered=  35 1.5s
+en-250 xhigh  i=0 count= 250 off=  +0 reasoning= 22653 numbered= 552 28.1s
+list-37medium i=0 count=  37 off=  +0 reasoning=  1374 numbered=  74 2.5s
+sentence-17xhigh  i=0 count=  17 off=  +0 reasoning=  4032 numbered= 105 5.9s
+en-500 high   i=0 count= 500 off=  +0 reasoning= 17581 numbered=  51 22.9s
+en-500 medium i=0 count= 523 off= +23 reasoning= 17014 numbered=   2 24.0s
+list-37high   i=0 count=  37 off=  +0 reasoning=  1882 numbered=  74 3.9s
+hi-200 high   i=0 count= 200 off=  +0 reasoning= 11504 numbered= 457 20.0s
+en-500 xhigh  i=0 count= 500 off=  +0 reasoning= 18934 numbered= 117 25.0s
+en-100 low    i=1 count= 100 off=  +0 reasoning=  1973 numbered=   2 3.6s
+list-37xhigh  i=0 count=  37 off=  +0 reasoning=  2868 numbered= 111 4.7s
+en-100 medium i=1 count= 100 off=  +0 reasoning=  2634 numbered= 104 4.9s
+en-100 high   i=1 count= 100 off=  +0 reasoning=  6021 numbered= 220 8.9s
+en-250 low    i=1 count= 247 off=  -3 reasoning=  4611 numbered=   2 8.3s
+hi-200 xhigh  i=0 count= 199 off=  -1 reasoning= 16395 numbered= 469 27.7s
+en-250 medium i=1 count= 238 off= -12 reasoning=  5347 numbered=   1 9.9s
+en-100 xhigh  i=1 count= 100 off=  +0 reasoning= 10568 numbered= 264 13.1s
+en-250 high   i=1 count= 250 off=  +0 reasoning=  9873 numbered=   3 13.8s
+hi-200 low    i=1 count= 180 off= -20 reasoning=   429 numbered=   0 6.1s
+en-500 low    i=1 count= 831 off=+331 reasoning=   654 numbered=   0 16.8s
+sentence-17low    i=1 count=  17 off=  +0 reasoning=   710 numbered=   1 1.1s
+en-500 medium i=1 count= 640 off=+140 reasoning=  5006 numbered=   0 14.7s
+sentence-17medium i=1 count=  17 off=  +0 reasoning=  1503 numbered=  64 2.1s
+en-250 xhigh  i=1 count= 250 off=  +0 reasoning= 24809 numbered= 258 24.7s
+hi-200 medium i=1 count= 199 off=  -1 reasoning=  6351 numbered=   2 14.8s
+list-37low    i=1 count=  37 off=  +0 reasoning=   518 numbered=  36 1.5s
+sentence-17xhigh  i=1 count=  17 off=  +0 reasoning=  4047 numbered=  72 5.9s
+list-37medium i=1 count=  37 off=  +0 reasoning=  1404 numbered=  74 2.5s
+sentence-17high   i=1 count=  17 off=  +0 reasoning=  6635 numbered=  86 9.4s
+list-37high   i=1 count=  37 off=  +0 reasoning=  2549 numbered=  73 4.1s
+en-500 high   i=1 count= 500 off=  +0 reasoning= 16764 numbered=   2 23.4s
+list-37xhigh  i=1 count=  37 off=  +0 reasoning=  2416 numbered=  72 4.4s
+hi-200 high   i=1 count= 200 off=  +0 reasoning= 11254 numbered= 442 19.9s
+en-100 low    i=2 count= 100 off=  +0 reasoning=  2549 numbered=   3 4.7s
+hi-200 xhigh  i=1 count= 201 off=  +1 reasoning= 10461 numbered=  64 19.8s
+en-100 medium i=2 count= 100 off=  +0 reasoning=  6411 numbered=   2 8.5s
+en-250 low    i=2 count= 250 off=  +0 reasoning=  4449 numbered=   1 7.8s
+en-100 xhigh  i=2 count= 100 off=  +0 reasoning=  9537 numbered= 346 12.2s
+en-250 medium i=2 count= 250 off=  +0 reasoning=  6989 numbered=   7 10.8s
+en-100 high   i=2 count= 100 off=  +0 reasoning= 11563 numbered= 201 14.0s
+hi-200 low    i=2 count= 196 off=  -4 reasoning=  2519 numbered= 213 7.3s
+en-500 low    i=2 count= 492 off=  -8 reasoning=  5637 numbered= 481 14.2s
+en-500 medium i=2 count= 501 off=  +1 reasoning=  8449 numbered=   1 15.3s
+hi-200 medium i=2 count= 201 off=  +1 reasoning=  4115 numbered= 200 11.3s
+sentence-17low    i=2 count=  17 off=  +0 reasoning=   650 numbered=   1 0.8s
+en-250 xhigh  i=2 count= 250 off=  +0 reasoning= 25028 numbered= 254 28.9s
+sentence-17medium i=2 count=  17 off=  +0 reasoning=  1260 numbered=  18 1.8s
+sentence-17high   i=2 count=  17 off=  +0 reasoning=  2567 numbered=  67 4.1s
+list-37low    i=2 count=  37 off=  +0 reasoning=   483 numbered=  37 1.5s
+list-37medium i=2 count=  37 off=  +0 reasoning=  1320 numbered=  73 2.4s
+en-500 high   i=2 count= 500 off=  +0 reasoning= 21046 numbered=  96 29.7s
+sentence-17xhigh  i=2 count=  17 off=  +0 reasoning=  6881 numbered=  97 9.3s
+list-37xhigh  i=2 count=  37 off=  +0 reasoning=  1730 numbered=  73 3.5s
+list-37high   i=2 count=  37 off=  +0 reasoning=  1879 numbered=  74 3.9s
+hi-200 xhigh  i=2 count= 200 off=  +0 reasoning= 13262 numbered= 489 23.6s
+hi-200 high   i=2 count= 200 off=  +0 reasoning= 15294 numbered= 561 27.9s
+en-500 xhigh  i=2 count= 500 off=  +0 reasoning= 25841 numbered=  58 37.4s
+en-100 low    i=3 count= 100 off=  +0 reasoning=  6309 numbered= 139 9.5s
+en-100 medium i=3 count= 100 off=  +0 reasoning=  5828 numbered= 232 8.8s
+en-100 high   i=3 count= 100 off=  +0 reasoning=  9882 numbered= 205 14.0s
+en-250 low    i=3 count= 246 off=  -4 reasoning=  3465 numbered= 148 9.2s
+en-250 medium i=3 count= 250 off=  +0 reasoning=  5248 numbered= 227 9.1s
+en-500 xhigh  i=1 count= 500 off=  +0 reasoning= 54603 numbered=1797 82.1s
+en-100 xhigh  i=3 count= 100 off=  +0 reasoning=  9149 numbered= 111 13.9s
+en-250 high   i=2 count= 250 off=  +0 reasoning= 48553 numbered=1236 60.9s
+hi-200 low    i=3 count= 216 off= +16 reasoning=  1070 numbered=   0 7.5s
+en-500 low    i=3 count= 554 off= +54 reasoning=  4351 numbered=  15 12.6s
+en-500 medium i=3 count= 500 off=  +0 reasoning=  7690 numbered=   1 15.0s
+sentence-17low    i=3 count=  17 off=  +0 reasoning=   590 numbered=   5 1.1s
+en-250 high   i=3 count= 250 off=  +0 reasoning= 17290 numbered=  41 22.2s
+hi-200 medium i=3 count= 200 off=  +0 reasoning=  5504 numbered=   5 12.9s
+sentence-17medium i=3 count=  17 off=  +0 reasoning=  1306 numbered=  35 1.6s
+list-37low    i=3 count=  37 off=  +0 reasoning=   464 numbered=  37 1.2s
+list-37medium i=3 count=  37 off=  +0 reasoning=  1160 numbered=  74 2.1s
+sentence-17xhigh  i=3 count=  17 off=  +0 reasoning=  3148 numbered=  52 4.3s
+en-250 xhigh  i=3 count= 250 off=  +0 reasoning= 23850 numbered= 855 26.7s
+sentence-17high   i=3 count=  17 off=  +0 reasoning=  4358 numbered=  75 6.5s
+list-37high   i=3 count=  37 off=  +0 reasoning=  2827 numbered= 132 4.7s
+list-37xhigh  i=3 count=  37 off=  +0 reasoning=  3339 numbered= 109 5.5s
+hi-200 high   i=3 count= 200 off=  +0 reasoning= 12078 numbered= 485 19.3s
+en-500 high   i=3 count= 500 off=  +0 reasoning= 21034 numbered=   2 29.9s
+en-500 xhigh  i=3 count= 500 off=  +0 reasoning= 29224 numbered= 505 33.4s
+hi-200 xhigh  i=3 count= 200 off=  +0 reasoning= 14399 numbered= 236 23.2s
+[14:15:32] PHASE6-DONE

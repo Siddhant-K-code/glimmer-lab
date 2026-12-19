@@ -1,0 +1,7 @@
+=========================== short test summary info ============================
+FAILED tests/test_http_proxy.py::TestRecordHTTPTracestateParent::test_save_failure_not_about_the_parent_still_fails
+FAILED tests/test_non_object_event_data.py::TestCommandsThatDoNotReadTheDataAreUnchanged::test_list_shows_every_session
+FAILED tests/test_otlp_conformance.py::TestOTLPGenAIConformanceFixture::test_payload_matches_checked_in_http_json_fixture
+3 failed, 5613 passed, 20 skipped, 1 warning, 81676 subtests passed in 573.11s (0:09:33)
+
+[exited with code 0]

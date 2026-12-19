@@ -1,0 +1,18 @@
+{
+  "schema_version": "1",
+  "run_id": "write-file-tool-2k-autoregressive",
+  "artifacts": [
+    {
+      "name": "collection/artifacts.json",
+      "sha256": "sha256:3cd86f0d92a356966e5071c0b48a4c803a31f021123a4288cb0466876728dcee"
+    },
+    {
+      "name": "final_record.json",
+      "sha256": "sha256:933cc576c5710641518cb8844599736f16a57eaf0139ab4c71615d5123e412e0"
+    },
+    {
+      "name": "verification.json",
+      "sha256": "sha256:240e65ca3ed49012c8a702e7f34a904ea9e7515d9ac032cbf38790a56e88daf3"
+    }
+  ]
+}

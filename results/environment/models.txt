@@ -1,0 +1,112 @@
+## BF16/
+drwxrwxr-x 3 riftuser riftuser       4096 Dec 19 11:12 .
+drwxrwxr-x 5 riftuser riftuser       4096 Dec 19 11:05 ..
+drwxrwxr-x 3 riftuser riftuser       4096 Dec 19 11:01 .cache
+-rw-rw-r-- 1 riftuser riftuser       1570 Dec 19 11:01 .gitattributes
+-rw-rw-r-- 1 riftuser riftuser       7707 Dec 19 11:01 GETTING_STARTED.md
+-rw-rw-r-- 1 riftuser riftuser      11358 Dec 19 11:01 LICENSE
+-rw-rw-r-- 1 riftuser riftuser      17412 Dec 19 11:01 README.md
+-rw-rw-r-- 1 riftuser riftuser       5238 Dec 19 11:01 USAGE_POLICY.md
+-rw-rw-r-- 1 riftuser riftuser      17034 Dec 19 11:01 chat_template.jinja
+-rw-rw-r-- 1 riftuser riftuser       5179 Dec 19 11:01 config.json
+-rw-rw-r-- 1 riftuser riftuser        178 Dec 19 11:01 generation_config.json
+-rw-rw-r-- 1 riftuser riftuser 2689663104 Dec 19 11:03 model-00001-of-00012.safetensors
+-rw-rw-r-- 1 riftuser riftuser 5157085800 Dec 19 11:03 model-00002-of-00012.safetensors
+-rw-rw-r-- 1 riftuser riftuser 5275714584 Dec 19 11:11 model-00003-of-00012.safetensors
+-rw-rw-r-- 1 riftuser riftuser 5105266576 Dec 19 11:11 model-00004-of-00012.safetensors
+-rw-rw-r-- 1 riftuser riftuser 5105266600 Dec 19 11:07 model-00005-of-00012.safetensors
+-rw-rw-r-- 1 riftuser riftuser 5275714656 Dec 19 11:11 model-00006-of-00012.safetensors
+-rw-rw-r-- 1 riftuser riftuser 5105266600 Dec 19 11:11 model-00007-of-00012.safetensors
+-rw-rw-r-- 1 riftuser riftuser 5105266600 Dec 19 11:11 model-00008-of-00012.safetensors
+-rw-rw-r-- 1 riftuser riftuser 5275714656 Dec 19 11:10 model-00009-of-00012.safetensors
+-rw-rw-r-- 1 riftuser riftuser 5105266600 Dec 19 11:11 model-00010-of-00012.safetensors
+-rw-rw-r-- 1 riftuser riftuser 5105266600 Dec 19 11:11 model-00011-of-00012.safetensors
+-rw-rw-r-- 1 riftuser riftuser 5247940376 Dec 19 11:12 model-00012-of-00012.safetensors
+-rw-rw-r-- 1 riftuser riftuser     132636 Dec 19 11:11 model.safetensors.index.json
+-rw-rw-r-- 1 riftuser riftuser       1119 Dec 19 11:11 processor_config.json
+-rw-rw-r-- 1 riftuser riftuser   28129897 Dec 19 11:11 tokenizer.json
+-rw-rw-r-- 1 riftuser riftuser      79967 Dec 19 11:11 tokenizer_config.json
+BF16/.cache/huggingface/download/model-00009-of-00012.safetensors.metadata: 4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa 33a78917ab1bc81f583bf663fb4f2c70f05b0159f75134b27c43bf3dd75bbdd7 
+BF16/.cache/huggingface/download/model-00010-of-00012.safetensors.metadata: 4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa e894e20ca66d8c5af47f05e52884ce558fae2b165b73d3b7734a72794e78af34 
+BF16/.cache/huggingface/download/model.safetensors.index.json.metadata: 4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa c705e74bf742efe7c4f610056b7311da20cbc2bf 
+BF16/.cache/huggingface/download/chat_template.jinja.metadata: 4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa 57cf3bfd886ecc129d2a8e529c76fb7c83942915 
+BF16/.cache/huggingface/download/LICENSE.metadata: 4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa d645695673349e3947e8e5ae42332d0ac3164cd7 
+BF16/.cache/huggingface/download/model-00006-of-00012.safetensors.metadata: 4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa c3e1a6c1c05831d0a19ecf19bac071d87937295b3c6cd0cdb46a283ca809d5e8 
+BF16/.cache/huggingface/download/model-00002-of-00012.safetensors.metadata: 4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa ad167f48c44a5a82a9e4202f9ec31aa5f6f8a98c8a786f660bfc99e717a2b044 
+BF16/.cache/huggingface/download/model-00003-of-00012.safetensors.metadata: 4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa 5adc0fc5668e126c84e222d1b317d7a1a4000bc1c25a2b5d70a96d51574a5cdf 
+BF16/.cache/huggingface/download/model-00011-of-00012.safetensors.metadata: 4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa 97d7399778057b6d313c45b1603c43e6ca27cdc3259c0496c136d56f56557105 
+BF16/.cache/huggingface/download/model-00007-of-00012.safetensors.metadata: 4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa cb1b66d828c1e299b1726532997c6b18efcb9aeeb449c58ad6e1560559a48ee8 
+BF16/.cache/huggingface/download/model-00012-of-00012.safetensors.metadata: 4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa afabe749552c201b438c6a9a8d2fddfb5a7cddee03195f4907df1b6ed2eeb43a 
+BF16/.cache/huggingface/download/README.md.metadata: 4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa 44bba839d119cfc38d32f2668877636af826da8c 
+BF16/.cache/huggingface/download/model-00001-of-00012.safetensors.metadata: 4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa 92cbecd24438599fc8600ded73eb185ed89abc1dc4fb92d8613cbc9ae98bdcb9 
+BF16/.cache/huggingface/download/generation_config.json.metadata: 4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa 6ab3d6ecf5717aa6b54ba392fdbf2b3cba78ea3f 
+BF16/.cache/huggingface/download/tokenizer_config.json.metadata: 4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa 1423a32f774322ffa8d7158c45783a7f3c2bc66a 
+BF16/.cache/huggingface/download/model-00004-of-00012.safetensors.metadata: 4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa eacf17a529b17c5ebfd9b5c7b9811970406bb9b7aace5cc0527de08dbca06223 
+BF16/.cache/huggingface/download/.gitattributes.metadata: 4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa 52373fe24473b1aa44333d318f578ae6bf04b49b 
+BF16/.cache/huggingface/download/config.json.metadata: 4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa 1115488af63bc63522559286f82e36655ed01cbb 
+BF16/.cache/huggingface/download/GETTING_STARTED.md.metadata: 4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa ce716bde177fd002d98aec5babc882dafa51464c 
+BF16/.cache/huggingface/download/tokenizer.json.metadata: 4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa c9dbee66967b58f31a7c27f723c3760da3526ccd0427578e8905b0abb0031c4d 
+BF16/.cache/huggingface/download/USAGE_POLICY.md.metadata: 4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa 10bbe6ff834157c48f0edfefa68ce29a50a95e88 
+BF16/.cache/huggingface/download/model-00008-of-00012.safetensors.metadata: 4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa 6439f7f1a08e990aeecea3b52ae5e90d6ee3e3d55a97d46f0a10272dfa904fdf 
+BF16/.cache/huggingface/download/model-00005-of-00012.safetensors.metadata: 4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa d8b455f4ab64a11e553226bdfd093a595c17c7c882a02e2de98601aa6d152e39 
+BF16/.cache/huggingface/download/processor_config.json.metadata: 4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa 07d1d8f85c3e7c4539bf8b4ac2f410a68aeaf48c 
+## NVFP4-assistant/
+drwxrwxr-x 3 riftuser riftuser       4096 Dec 19 11:01 .
+drwxrwxr-x 5 riftuser riftuser       4096 Dec 19 11:05 ..
+drwxrwxr-x 3 riftuser riftuser       4096 Dec 19 11:00 .cache
+-rw-rw-r-- 1 riftuser riftuser       1519 Dec 19 11:00 .gitattributes
+-rw-rw-r-- 1 riftuser riftuser      11358 Dec 19 11:00 LICENSE
+-rw-rw-r-- 1 riftuser riftuser      17584 Dec 19 11:00 README.md
+-rw-rw-r-- 1 riftuser riftuser       5238 Dec 19 11:00 USAGE_POLICY.md
+-rw-rw-r-- 1 riftuser riftuser       1473 Dec 19 11:00 config.json
+-rw-rw-r-- 1 riftuser riftuser        333 Dec 19 11:00 hf_quant_config.json
+-rw-rw-r-- 1 riftuser riftuser 1870223840 Dec 19 11:01 model.safetensors
+-rw-rw-r-- 1 riftuser riftuser       9831 Dec 19 11:00 model.safetensors.index.json
+NVFP4-assistant/.cache/huggingface/download/model.safetensors.index.json.metadata: 29586efd3008f8df8f0c6fd573ec283e3cd85e43 bc0f1857be5f092c8401b8ca1c2acdaefb37b6e1 
+NVFP4-assistant/.cache/huggingface/download/model.safetensors.metadata: 29586efd3008f8df8f0c6fd573ec283e3cd85e43 afc273ea55477d3a64e32082ad3b06f4b55004146d4f7e96e4f990eef0a07cfe 
+NVFP4-assistant/.cache/huggingface/download/LICENSE.metadata: 29586efd3008f8df8f0c6fd573ec283e3cd85e43 d645695673349e3947e8e5ae42332d0ac3164cd7 
+NVFP4-assistant/.cache/huggingface/download/README.md.metadata: 29586efd3008f8df8f0c6fd573ec283e3cd85e43 88862d6aebffc65630666e161fd7dcdcf2dd159e 
+NVFP4-assistant/.cache/huggingface/download/.gitattributes.metadata: 29586efd3008f8df8f0c6fd573ec283e3cd85e43 a6344aac8c09253b3b630fb776ae94478aa0275b 
+NVFP4-assistant/.cache/huggingface/download/hf_quant_config.json.metadata: 29586efd3008f8df8f0c6fd573ec283e3cd85e43 2d7e1a2a31aad8745891337fcd314782b3398ff3 
+NVFP4-assistant/.cache/huggingface/download/config.json.metadata: 29586efd3008f8df8f0c6fd573ec283e3cd85e43 7661cf79ca49ff3ffb973c0d9027e5bad9f75601 
+NVFP4-assistant/.cache/huggingface/download/USAGE_POLICY.md.metadata: 29586efd3008f8df8f0c6fd573ec283e3cd85e43 10bbe6ff834157c48f0edfefa68ce29a50a95e88 
+## NVFP4/
+drwxrwxr-x 3 riftuser riftuser       4096 Dec 19 11:00 .
+drwxrwxr-x 5 riftuser riftuser       4096 Dec 19 11:05 ..
+drwxrwxr-x 3 riftuser riftuser       4096 Dec 19 10:58 .cache
+-rw-rw-r-- 1 riftuser riftuser       1570 Dec 19 10:58 .gitattributes
+-rw-rw-r-- 1 riftuser riftuser      11358 Dec 19 10:58 LICENSE
+-rw-rw-r-- 1 riftuser riftuser      17607 Dec 19 10:58 README.md
+-rw-rw-r-- 1 riftuser riftuser       5238 Dec 19 10:58 USAGE_POLICY.md
+-rw-rw-r-- 1 riftuser riftuser      17034 Dec 19 10:58 chat_template.jinja
+-rw-rw-r-- 1 riftuser riftuser      93229 Dec 19 10:58 config.json
+-rw-rw-r-- 1 riftuser riftuser        178 Dec 19 10:58 generation_config.json
+-rw-rw-r-- 1 riftuser riftuser      88082 Dec 19 10:58 hf_quant_config.json
+-rw-rw-r-- 1 riftuser riftuser 4453729620 Dec 19 11:00 model-00001-of-00005.safetensors
+-rw-rw-r-- 1 riftuser riftuser 4486716256 Dec 19 11:00 model-00002-of-00005.safetensors
+-rw-rw-r-- 1 riftuser riftuser 4486716240 Dec 19 11:00 model-00003-of-00005.safetensors
+-rw-rw-r-- 1 riftuser riftuser 2243357852 Dec 19 10:59 model-00004-of-00005.safetensors
+-rw-rw-r-- 1 riftuser riftuser 1730909928 Dec 19 10:59 model-00005-of-00005.safetensors
+-rw-rw-r-- 1 riftuser riftuser     269062 Dec 19 10:58 model.safetensors.index.json
+-rw-rw-r-- 1 riftuser riftuser       1119 Dec 19 10:58 processor_config.json
+-rw-rw-r-- 1 riftuser riftuser       4126 Dec 19 10:58 qat_quantization_spec.json
+-rw-rw-r-- 1 riftuser riftuser   28129897 Dec 19 10:58 tokenizer.json
+-rw-rw-r-- 1 riftuser riftuser      79967 Dec 19 10:58 tokenizer_config.json
+NVFP4/.cache/huggingface/download/model.safetensors.index.json.metadata: 10be8b0abc62ea899ac715f7d9ad29517b203604 4b39a6e059c32f6d79683f84ad928664c9f6bb96 
+NVFP4/.cache/huggingface/download/model-00002-of-00005.safetensors.metadata: 10be8b0abc62ea899ac715f7d9ad29517b203604 902df414111bb503977d1f9b37543d4bd4e97790344dfe4729e61f0952cb383d 
+NVFP4/.cache/huggingface/download/chat_template.jinja.metadata: 10be8b0abc62ea899ac715f7d9ad29517b203604 57cf3bfd886ecc129d2a8e529c76fb7c83942915 
+NVFP4/.cache/huggingface/download/LICENSE.metadata: 10be8b0abc62ea899ac715f7d9ad29517b203604 d645695673349e3947e8e5ae42332d0ac3164cd7 
+NVFP4/.cache/huggingface/download/qat_quantization_spec.json.metadata: 10be8b0abc62ea899ac715f7d9ad29517b203604 c3c1c395009a20115ce8f4868058bd8264751d07 
+NVFP4/.cache/huggingface/download/model-00004-of-00005.safetensors.metadata: 10be8b0abc62ea899ac715f7d9ad29517b203604 8d18a0b35eaf0d2d4a0cb6d1bc4a5b5642e4659ae7e1e5b275006110d1aa8b4b 
+NVFP4/.cache/huggingface/download/README.md.metadata: 10be8b0abc62ea899ac715f7d9ad29517b203604 553446c702e16dbd120bed09dcbf1b17202ef9ea 
+NVFP4/.cache/huggingface/download/model-00001-of-00005.safetensors.metadata: 10be8b0abc62ea899ac715f7d9ad29517b203604 577b775ce43d7b3d25bc5e4ee0e7d816ec7ad5c0c9228e1381c6c8bb4c426ebc 
+NVFP4/.cache/huggingface/download/generation_config.json.metadata: 10be8b0abc62ea899ac715f7d9ad29517b203604 6ab3d6ecf5717aa6b54ba392fdbf2b3cba78ea3f 
+NVFP4/.cache/huggingface/download/tokenizer_config.json.metadata: 10be8b0abc62ea899ac715f7d9ad29517b203604 1423a32f774322ffa8d7158c45783a7f3c2bc66a 
+NVFP4/.cache/huggingface/download/.gitattributes.metadata: 10be8b0abc62ea899ac715f7d9ad29517b203604 52373fe24473b1aa44333d318f578ae6bf04b49b 
+NVFP4/.cache/huggingface/download/hf_quant_config.json.metadata: 10be8b0abc62ea899ac715f7d9ad29517b203604 5c248eee95dbc7308ec579fdb46bc6dc9cbe91f0 
+NVFP4/.cache/huggingface/download/config.json.metadata: 10be8b0abc62ea899ac715f7d9ad29517b203604 c6965ca6d5fac6c1e44ba7e3eb01ab6fcb0dcd67 
+NVFP4/.cache/huggingface/download/tokenizer.json.metadata: 10be8b0abc62ea899ac715f7d9ad29517b203604 c9dbee66967b58f31a7c27f723c3760da3526ccd0427578e8905b0abb0031c4d 
+NVFP4/.cache/huggingface/download/model-00005-of-00005.safetensors.metadata: 10be8b0abc62ea899ac715f7d9ad29517b203604 331a47e37b049a1bc10e1c37bcc30ae8558046618ec048a491d5fac7f3fad32b 
+NVFP4/.cache/huggingface/download/USAGE_POLICY.md.metadata: 10be8b0abc62ea899ac715f7d9ad29517b203604 10bbe6ff834157c48f0edfefa68ce29a50a95e88 
+NVFP4/.cache/huggingface/download/model-00003-of-00005.safetensors.metadata: 10be8b0abc62ea899ac715f7d9ad29517b203604 e7f1b594a42bf44e5777fd34736b5825ce87b7625dbc70d1577d95623d8dfddd 
+NVFP4/.cache/huggingface/download/processor_config.json.metadata: 10be8b0abc62ea899ac715f7d9ad29517b203604 07d1d8f85c3e7c4539bf8b4ac2f410a68aeaf48c 

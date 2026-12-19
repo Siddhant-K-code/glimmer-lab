@@ -1,0 +1,6 @@
+# The two test_auto_runner.py SIGHUP subtests that failed in the floor runs, rerun at each parent commit without nohup
+# (the floor script ran under nohup, which leaves SIGHUP ignored in every child process). 2026-12-19T15:52:38Z
+real-564-import-usage-cost-otlp (base 4ae386c7d48ef7898d2641c0efb73274eda88b67): 2 passed, 6 subtests passed in 5.02s
+real-566-import-refuse-non-claude (base 6ca2863648c934f9f18803494af7e4b77311afb8): 2 passed, 6 subtests passed in 5.01s
+real-576-hook-result-json (base ad7fcfda77225412d15094066c9f4226ea78adbc): 2 passed, 6 subtests passed in 5.09s
+real-578-import-tool-pairing (base 2a0b0c111ba939da8385dcabb022a0f8e2e6d312): 2 passed, 6 subtests passed in 4.99s

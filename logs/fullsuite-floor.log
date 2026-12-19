@@ -1,0 +1,5 @@
+real-149-hooks-pending-call-ids: exit 0; 1196 passed in 25.45s
+real-564-import-usage-cost-otlp: exit 1; 4 failed, 5612 passed, 20 skipped, 1 warning, 81674 subtests passed in 493.44s (0:08:13)
+real-566-import-refuse-non-claude: exit 1; 4 failed, 5595 passed, 20 skipped, 1 warning, 81574 subtests passed in 492.30s (0:08:12)
+real-576-hook-result-json: exit 1; 4 failed, 5682 passed, 20 skipped, 1 warning, 81733 subtests passed in 492.89s (0:08:12)
+real-578-import-tool-pairing: exit 1; 4 failed, 5752 passed, 20 skipped, 1 warning, 81949 subtests passed in 505.82s (0:08:25)

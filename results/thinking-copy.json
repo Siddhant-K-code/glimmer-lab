@@ -1,0 +1,62 @@
+{
+ "Glimmer low": {
+  "runs": 15,
+  "blocks": 363,
+  "thinking_chars": 100364,
+  "copied_share": 0.02159145510749922,
+  "blocks_1000plus": 20,
+  "big_mostly_copied": 0,
+  "share_chars_in_big": 0.4419811884739548,
+  "copied_share_small": 0.01770880315916683
+ },
+ "Glimmer xhigh": {
+  "runs": 15,
+  "blocks": 818,
+  "thinking_chars": 950238,
+  "copied_share": 0.07948222080659277,
+  "blocks_1000plus": 158,
+  "big_mostly_copied": 6,
+  "share_chars_in_big": 0.8706124149949802,
+  "copied_share_small": 0.06598786543978477
+ },
+ "Qwen4 off": {
+  "runs": 14,
+  "blocks": 0,
+  "thinking_chars": 0,
+  "copied_share": null,
+  "blocks_1000plus": 0,
+  "big_mostly_copied": 0,
+  "share_chars_in_big": null,
+  "copied_share_small": 0.0
+ },
+ "Qwen4 high": {
+  "runs": 12,
+  "blocks": 942,
+  "thinking_chars": 1814621,
+  "copied_share": 0.27238570060617534,
+  "blocks_1000plus": 360,
+  "big_mostly_copied": 60,
+  "share_chars_in_big": 0.8793417468441068,
+  "copied_share_small": 0.12099229342503774
+ },
+ "Qwen4 low": {
+  "runs": 10,
+  "blocks": 648,
+  "thinking_chars": 797048,
+  "copied_share": 0.13576436366296224,
+  "blocks_1000plus": 215,
+  "big_mostly_copied": 12,
+  "share_chars_in_big": 0.7795452720538788,
+  "copied_share_small": 0.06735634914961398
+ },
+ "Qwen4 xhigh": {
+  "runs": 10,
+  "blocks": 889,
+  "thinking_chars": 2180625,
+  "copied_share": 0.33590447577600835,
+  "blocks_1000plus": 322,
+  "big_mostly_copied": 61,
+  "share_chars_in_big": 0.90567520779593,
+  "copied_share_small": 0.1979200609895475
+ }
+}

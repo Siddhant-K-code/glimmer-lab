@@ -1,0 +1,476 @@
+..............................F............................... [ 30%]
+...............................................F...................... [ 64%]
+................................................. [ 87%]
+.........................                               [100%]
+=================================== FAILURES ===================================
+_ TestRecordedUsage.test_imported_responses_count_their_recorded_usage_once_per_message _
+
+self = <tests.test_cost.TestRecordedUsage testMethod=test_imported_responses_count_their_recorded_usage_once_per_message>
+
+    def test_imported_responses_count_their_recorded_usage_once_per_message(self):
+        T = 1_700_000_000.0
+        usage = {"input_tokens": 100, "output_tokens": 7, "cache_read_input_tokens": 60}
+        events = [
+            _make_event(EventType.USER_PROMPT, T + 0.0, prompt="list the files"),
+            _make_event(EventType.ASSISTANT_RESPONSE, T + 1.0, text="Listing.",
+                        model="claude-sonnet-4-5", message_id="msg_1"),
+            _make_event(EventType.TOOL_CALL, T + 1.0, tool_name="Bash",
+                        arguments={"command": "ls"}),
+            _make_event(EventType.ASSISTANT_RESPONSE, T + 1.0, text="",
+                        model="claude-sonnet-4-5", message_id="msg_1", usage=usage),
+            # The same message recorded again counts once.
+            _make_event(EventType.ASSISTANT_RESPONSE, T + 1.5, text="",
+                        model="claude-sonnet-4-5", message_id="msg_1", usage=usage),
+            _make_event(EventType.TOOL_RESULT, T + 2.0, result="README.md"),
+            _make_event(EventType.ASSISTANT_RESPONSE, T + 3.0, text="One file.",
+                        model="claude-sonnet-4-5", message_id="msg_2",
+                        usage={"input_tokens": 120, "output_tokens": 4}),
+        ]
+        self.assertTrue(session_records_usage(events))
+>       self.assertEqual(session_event_tokens(events), [
+            (0, 0), (0, 0), (0, 0), (160, 7), (0, 0), (0, 0), (120, 4),
+        ])
+E       AssertionError: Lists differ: [(0, 0), (0, 0), (0, 0), (0, 0), (160, 7), (0, 0), (120, 4)] != [(0, 0), (0, 0), (0, 0), (160, 7), (0, 0), (0, 0), (120, 4)]
+E       
+E       First differing element 3:
+E       (0, 0)
+E       (160, 7)
+E       
+E       - [(0, 0), (0, 0), (0, 0), (0, 0), (160, 7), (0, 0), (120, 4)]
+E       ?                         --------
+E       
+E       + [(0, 0), (0, 0), (0, 0), (160, 7), (0, 0), (0, 0), (120, 4)]
+E       ?                                           ++++++++
+
+tests/test_cost.py:402: AssertionError
+_ TestImportedModelUsage.test_a_split_message_counts_once (convert='session_to_otlp') _
+
+self = <tests.test_jsonl_import.TestImportedModelUsage testMethod=test_a_split_message_counts_once>
+
+    def test_a_split_message_counts_once(self):
+        sid = self._split_transcript()
+        self.assertEqual(self.store.load_meta(sid).llm_requests, 2)
+        result = estimate_cost(self.store, sid)
+        self.assertEqual((result.input_tokens, result.output_tokens), (6010 + 30, 200 + 5))
+        self.assertEqual((result.cache_read_tokens, result.cache_write_tokens), (5000, 1000))
+    
+        events = self.store.load_events(sid)
+        by_time = {e.timestamp - events[0].timestamp: e for e in events}
+        for convert in (session_to_otlp, session_to_otlp_genai):
+            with self.subTest(convert=convert.__name__):
+                root, *children = self._spans(sid, convert)
+                chats = [s for s in children if s["name"].startswith("chat")]
+                self.assertEqual(len(chats), 2)
+                self.assertEqual(_span_attrs(root)["agent.llm_requests"], str(len(chats)))
+                first, second = (_span_attrs(span) for span in chats)
+                self.assertEqual(
+                    (first["gen_ai.response.id"], first["gen_ai.usage.input_tokens"],
+                     first["gen_ai.usage.output_tokens"],
+                     first["gen_ai.usage.cache_read.input_tokens"],
+                     first["gen_ai.usage.cache_write.input_tokens"],
+                     first["gen_ai.response.finish_reasons"]),
+                    ("msg_1", "6010", "200", "5000", "1000", ["tool_use"]),
+                )
+                self.assertEqual(second["gen_ai.response.id"], "msg_2")
+                # The first starts at the prompt, the second at the tool result.
+>               self.assertEqual(
+                    [(s["startTimeUnixNano"], s["endTimeUnixNano"]) for s in chats],
+                    [(_ts_to_nanos(by_time[0].timestamp), _ts_to_nanos(by_time[3].timestamp)),
+                     (_ts_to_nanos(by_time[4].timestamp), _ts_to_nanos(by_time[6].timestamp))],
+                )
+E               AssertionError: Lists differ: [('1767261603000000000', '1767261603000999936'), ('17[38 chars]00')] != [('1767261600000000000', '1767261603000000000'), ('17[38 chars]00')]
+E               
+E               First differing element 0:
+E               ('1767261603000000000', '1767261603000999936')
+E               ('1767261600000000000', '1767261603000000000')
+E               
+E               - [('1767261603000000000', '1767261603000999936'),
+E               + [('1767261600000000000', '1767261603000000000'),
+E                  ('1767261604000000000', '1767261606000000000')]
+
+tests/test_jsonl_import.py:1372: AssertionError
+_ TestImportedModelUsage.test_a_split_message_counts_once (convert='session_to_otlp_genai') _
+
+self = <tests.test_jsonl_import.TestImportedModelUsage testMethod=test_a_split_message_counts_once>
+
+    def test_a_split_message_counts_once(self):
+        sid = self._split_transcript()
+        self.assertEqual(self.store.load_meta(sid).llm_requests, 2)
+        result = estimate_cost(self.store, sid)
+        self.assertEqual((result.input_tokens, result.output_tokens), (6010 + 30, 200 + 5))
+        self.assertEqual((result.cache_read_tokens, result.cache_write_tokens), (5000, 1000))
+    
+        events = self.store.load_events(sid)
+        by_time = {e.timestamp - events[0].timestamp: e for e in events}
+        for convert in (session_to_otlp, session_to_otlp_genai):
+            with self.subTest(convert=convert.__name__):
+                root, *children = self._spans(sid, convert)
+                chats = [s for s in children if s["name"].startswith("chat")]
+                self.assertEqual(len(chats), 2)
+                self.assertEqual(_span_attrs(root)["agent.llm_requests"], str(len(chats)))
+                first, second = (_span_attrs(span) for span in chats)
+                self.assertEqual(
+                    (first["gen_ai.response.id"], first["gen_ai.usage.input_tokens"],
+                     first["gen_ai.usage.output_tokens"],
+                     first["gen_ai.usage.cache_read.input_tokens"],
+                     first["gen_ai.usage.cache_write.input_tokens"],
+                     first["gen_ai.response.finish_reasons"]),
+                    ("msg_1", "6010", "200", "5000", "1000", ["tool_use"]),
+                )
+                self.assertEqual(second["gen_ai.response.id"], "msg_2")
+                # The first starts at the prompt, the second at the tool result.
+>               self.assertEqual(
+                    [(s["startTimeUnixNano"], s["endTimeUnixNano"]) for s in chats],
+                    [(_ts_to_nanos(by_time[0].timestamp), _ts_to_nanos(by_time[3].timestamp)),
+                     (_ts_to_nanos(by_time[4].timestamp), _ts_to_nanos(by_time[6].timestamp))],
+                )
+E               AssertionError: Lists differ: [('1767261603000000000', '1767261603000999936'), ('17[38 chars]00')] != [('1767261600000000000', '1767261603000000000'), ('17[38 chars]00')]
+E               
+E               First differing element 0:
+E               ('1767261603000000000', '1767261603000999936')
+E               ('1767261600000000000', '1767261603000000000')
+E               
+E               - [('1767261603000000000', '1767261603000999936'),
+E               + [('1767261600000000000', '1767261603000000000'),
+E                  ('1767261604000000000', '1767261606000000000')]
+
+tests/test_jsonl_import.py:1372: AssertionError
+_ TestImportedModelUsage.test_a_synthetic_api_error_message_has_no_span (convert='session_to_otlp') _
+
+self = <tests.test_jsonl_import.TestImportedModelUsage testMethod=test_a_synthetic_api_error_message_has_no_span>
+
+    def test_a_synthetic_api_error_message_has_no_span(self):
+        # Claude Code writes an API error as its own "<synthetic>" message,
+        # with zero usage, and sends no model request for it.
+        synthetic = _assistant_line(
+            "a1", "2026-01-01T10:00:05.100Z", "3f2c9e1a",
+            [{"type": "text", "text": "Not logged in. Please run /login"}],
+            {"input_tokens": 0, "output_tokens": 0,
+             "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0},
+            stop_reason="stop_sequence", model="<synthetic>",
+        )
+        synthetic["isApiErrorMessage"] = True
+        sid = self._import([
+            {"type": "user", "uuid": "u1", "sessionId": "imp1",
+             "timestamp": "2026-01-01T10:00:00.000Z",
+             "message": {"role": "user", "content": "Hi"}},
+            synthetic,
+            _assistant_line("a2", "2026-01-01T10:00:08.000Z", "msg_1",
+                            [{"type": "text", "text": "Hello."}],
+                            {"input_tokens": 25, "output_tokens": 6}, stop_reason="end_turn"),
+        ])
+        events = self.store.load_events(sid)
+        [prompt] = [e for e in events if e.event_type == EventType.USER_PROMPT]
+        for convert, root_event in ((session_to_otlp, "assistant_response"),
+                                    (session_to_otlp_genai, "gen_ai.assistant.message")):
+            with self.subTest(convert=convert.__name__):
+                root, *children = self._spans(sid, convert)
+>               [chat] = [s for s in children if s["name"].startswith("chat")]
+                ^^^^^^
+E               ValueError: too many values to unpack (expected 1, got 2)
+
+tests/test_jsonl_import.py:1404: ValueError
+_ TestImportedModelUsage.test_a_synthetic_api_error_message_has_no_span (convert='session_to_otlp_genai') _
+
+self = <tests.test_jsonl_import.TestImportedModelUsage testMethod=test_a_synthetic_api_error_message_has_no_span>
+
+    def test_a_synthetic_api_error_message_has_no_span(self):
+        # Claude Code writes an API error as its own "<synthetic>" message,
+        # with zero usage, and sends no model request for it.
+        synthetic = _assistant_line(
+            "a1", "2026-01-01T10:00:05.100Z", "3f2c9e1a",
+            [{"type": "text", "text": "Not logged in. Please run /login"}],
+            {"input_tokens": 0, "output_tokens": 0,
+             "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0},
+            stop_reason="stop_sequence", model="<synthetic>",
+        )
+        synthetic["isApiErrorMessage"] = True
+        sid = self._import([
+            {"type": "user", "uuid": "u1", "sessionId": "imp1",
+             "timestamp": "2026-01-01T10:00:00.000Z",
+             "message": {"role": "user", "content": "Hi"}},
+            synthetic,
+            _assistant_line("a2", "2026-01-01T10:00:08.000Z", "msg_1",
+                            [{"type": "text", "text": "Hello."}],
+                            {"input_tokens": 25, "output_tokens": 6}, stop_reason="end_turn"),
+        ])
+        events = self.store.load_events(sid)
+        [prompt] = [e for e in events if e.event_type == EventType.USER_PROMPT]
+        for convert, root_event in ((session_to_otlp, "assistant_response"),
+                                    (session_to_otlp_genai, "gen_ai.assistant.message")):
+            with self.subTest(convert=convert.__name__):
+                root, *children = self._spans(sid, convert)
+>               [chat] = [s for s in children if s["name"].startswith("chat")]
+                ^^^^^^
+E               ValueError: too many values to unpack (expected 1, got 2)
+
+tests/test_jsonl_import.py:1404: ValueError
+_ TestImportedModelUsage.test_both_otlp_formats_export_a_chat_span_with_the_recorded_usage (convert='session_to_otlp') _
+
+self = <tests.test_jsonl_import.TestImportedModelUsage testMethod=test_both_otlp_formats_export_a_chat_span_with_the_recorded_usage>
+
+    def test_both_otlp_formats_export_a_chat_span_with_the_recorded_usage(self):
+        sid = self._issue_transcript()
+        events = self.store.load_events(sid)
+        [prompt] = [e for e in events if e.event_type == EventType.USER_PROMPT]
+        [response] = [e for e in events if e.event_type == EventType.ASSISTANT_RESPONSE]
+        for convert, root_event in ((session_to_otlp, "assistant_response"),
+                                    (session_to_otlp_genai, "gen_ai.assistant.message")):
+            with self.subTest(convert=convert.__name__):
+                root, *children = self._spans(sid, convert)
+                [chat] = [s for s in children if s["name"] == "chat claude-sonnet-4-5"]
+                self.assertEqual(chat["kind"], 3)
+                self.assertEqual(chat["parentSpanId"], root["spanId"])
+                attrs = _span_attrs(chat)
+                self.assertEqual(attrs["gen_ai.operation.name"], "chat")
+                self.assertEqual(attrs["gen_ai.request.model"], "claude-sonnet-4-5")
+                self.assertEqual(attrs["gen_ai.response.model"], "claude-sonnet-4-5")
+                self.assertEqual(attrs["gen_ai.response.id"], "msg_1")
+                self.assertEqual(attrs["gen_ai.usage.input_tokens"], "25")
+                self.assertEqual(attrs["gen_ai.usage.output_tokens"], "6")
+                self.assertEqual(attrs["gen_ai.response.finish_reasons"], ["end_turn"])
+>               self.assertEqual(attrs["agent.strace.timing"], "inferred")
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               KeyError: 'agent.strace.timing'
+
+tests/test_jsonl_import.py:1339: KeyError
+_ TestImportedModelUsage.test_both_otlp_formats_export_a_chat_span_with_the_recorded_usage (convert='session_to_otlp_genai') _
+
+self = <tests.test_jsonl_import.TestImportedModelUsage testMethod=test_both_otlp_formats_export_a_chat_span_with_the_recorded_usage>
+
+    def test_both_otlp_formats_export_a_chat_span_with_the_recorded_usage(self):
+        sid = self._issue_transcript()
+        events = self.store.load_events(sid)
+        [prompt] = [e for e in events if e.event_type == EventType.USER_PROMPT]
+        [response] = [e for e in events if e.event_type == EventType.ASSISTANT_RESPONSE]
+        for convert, root_event in ((session_to_otlp, "assistant_response"),
+                                    (session_to_otlp_genai, "gen_ai.assistant.message")):
+            with self.subTest(convert=convert.__name__):
+                root, *children = self._spans(sid, convert)
+                [chat] = [s for s in children if s["name"] == "chat claude-sonnet-4-5"]
+                self.assertEqual(chat["kind"], 3)
+                self.assertEqual(chat["parentSpanId"], root["spanId"])
+                attrs = _span_attrs(chat)
+                self.assertEqual(attrs["gen_ai.operation.name"], "chat")
+                self.assertEqual(attrs["gen_ai.request.model"], "claude-sonnet-4-5")
+                self.assertEqual(attrs["gen_ai.response.model"], "claude-sonnet-4-5")
+                self.assertEqual(attrs["gen_ai.response.id"], "msg_1")
+                self.assertEqual(attrs["gen_ai.usage.input_tokens"], "25")
+                self.assertEqual(attrs["gen_ai.usage.output_tokens"], "6")
+                self.assertEqual(attrs["gen_ai.response.finish_reasons"], ["end_turn"])
+>               self.assertEqual(attrs["agent.strace.timing"], "inferred")
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               KeyError: 'agent.strace.timing'
+
+tests/test_jsonl_import.py:1339: KeyError
+___ TestImportedModelUsage.test_import_stores_the_message_id_and_stop_reason ___
+
+self = <tests.test_jsonl_import.TestImportedModelUsage testMethod=test_import_stores_the_message_id_and_stop_reason>
+
+    def test_import_stores_the_message_id_and_stop_reason(self):
+        sid = self._issue_transcript()
+        [response] = [e for e in self.store.load_events(sid)
+                      if e.event_type == EventType.ASSISTANT_RESPONSE]
+>       self.assertEqual(response.data["message_id"], "msg_1")
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'message_id'
+
+tests/test_jsonl_import.py:1311: KeyError
+_ TestImportedModelResponses.test_a_message_recorded_twice_is_one_span (convert='session_to_otlp') _
+
+self = <tests.test_otlp_genai.TestImportedModelResponses testMethod=test_a_message_recorded_twice_is_one_span>
+
+    def test_a_message_recorded_twice_is_one_span(self):
+        usage = {"input_tokens": 10, "output_tokens": 1}
+        events = [
+            _event(EventType.USER_PROMPT, 1001.0, prompt="go", context_stream="main"),
+            _imported(1002.0, text="Looking.", message_id="msg_1"),
+            _imported(1003.0, usage, message_id="msg_1"),
+            _imported(1004.0, usage, message_id="msg_1"),
+        ]
+        for convert in self.CONVERTERS:
+            with self.subTest(convert=convert.__name__):
+                root, *_ = self._spans(convert, events)
+                [chat] = self._chats(convert, events)
+>               self.assertEqual(self._window(chat), (_ts_to_nanos(1001.0), _ts_to_nanos(1003.0)))
+E               AssertionError: Tuples differ: ('1003000000000', '1004000000000') != ('1001000000000', '1003000000000')
+E               
+E               First differing element 0:
+E               '1003000000000'
+E               '1001000000000'
+E               
+E               - ('1003000000000', '1004000000000')
+E               + ('1001000000000', '1003000000000')
+
+tests/test_otlp_genai.py:1322: AssertionError
+_ TestImportedModelResponses.test_a_message_recorded_twice_is_one_span (convert='session_to_otlp_genai') _
+
+self = <tests.test_otlp_genai.TestImportedModelResponses testMethod=test_a_message_recorded_twice_is_one_span>
+
+    def test_a_message_recorded_twice_is_one_span(self):
+        usage = {"input_tokens": 10, "output_tokens": 1}
+        events = [
+            _event(EventType.USER_PROMPT, 1001.0, prompt="go", context_stream="main"),
+            _imported(1002.0, text="Looking.", message_id="msg_1"),
+            _imported(1003.0, usage, message_id="msg_1"),
+            _imported(1004.0, usage, message_id="msg_1"),
+        ]
+        for convert in self.CONVERTERS:
+            with self.subTest(convert=convert.__name__):
+                root, *_ = self._spans(convert, events)
+                [chat] = self._chats(convert, events)
+>               self.assertEqual(self._window(chat), (_ts_to_nanos(1001.0), _ts_to_nanos(1003.0)))
+E               AssertionError: Tuples differ: ('1003000000000', '1004000000000') != ('1001000000000', '1003000000000')
+E               
+E               First differing element 0:
+E               '1003000000000'
+E               '1001000000000'
+E               
+E               - ('1003000000000', '1004000000000')
+E               + ('1001000000000', '1003000000000')
+
+tests/test_otlp_genai.py:1322: AssertionError
+_ TestImportedModelResponses.test_span_starts_at_the_latest_input_of_its_own_stream (convert='session_to_otlp') _
+
+self = <tests.test_otlp_genai.TestImportedModelResponses testMethod=test_span_starts_at_the_latest_input_of_its_own_stream>
+
+    def test_span_starts_at_the_latest_input_of_its_own_stream(self):
+        usage = {"input_tokens": 10, "output_tokens": 1}
+        events = [
+            _event(EventType.USER_PROMPT, 1001.0, prompt="go", context_stream="main"),
+            _event(EventType.TOOL_RESULT, 1003.0, result="ok", context_stream="sidechain:a"),
+            _imported(1004.0, usage, stream="sidechain:a", message_id="side_1"),
+            _imported(1005.0, usage, message_id="msg_1"),
+            _event(EventType.TOOL_CALL, 1006.0, tool_name="Bash", context_stream="main"),
+            _imported(1007.0, usage, message_id="msg_2"),
+            _event(EventType.TOOL_RESULT, 1008.0, result="ok", context_stream="main"),
+            _imported(1010.0, usage, message_id="msg_3"),
+        ]
+        expected = [(1003.0, 1004.0), (1001.0, 1005.0), (1005.0, 1007.0), (1008.0, 1010.0)]
+        for convert in self.CONVERTERS:
+            with self.subTest(convert=convert.__name__):
+>               self.assertEqual(
+                    [self._window(span) for span in self._chats(convert, events)],
+                    [(_ts_to_nanos(start), _ts_to_nanos(end)) for start, end in expected],
+                )
+E               AssertionError: Lists differ: [('10[68 chars]('1006000000000', '1007000000000'), ('10080000[20 chars]00')] != [('10[68 chars]('1005000000000', '1007000000000'), ('10080000[20 chars]00')]
+E               
+E               First differing element 2:
+E               ('1006000000000', '1007000000000')
+E               ('1005000000000', '1007000000000')
+E               
+E                 [('1003000000000', '1004000000000'),
+E                  ('1001000000000', '1005000000000'),
+E               -  ('1006000000000', '1007000000000'),
+E               ?       ^
+E               
+E               +  ('1005000000000', '1007000000000'),
+E               ?       ^
+E               
+E                  ('1008000000000', '1010000000000')]
+
+tests/test_otlp_genai.py:1305: AssertionError
+_ TestImportedModelResponses.test_span_starts_at_the_latest_input_of_its_own_stream (convert='session_to_otlp_genai') _
+
+self = <tests.test_otlp_genai.TestImportedModelResponses testMethod=test_span_starts_at_the_latest_input_of_its_own_stream>
+
+    def test_span_starts_at_the_latest_input_of_its_own_stream(self):
+        usage = {"input_tokens": 10, "output_tokens": 1}
+        events = [
+            _event(EventType.USER_PROMPT, 1001.0, prompt="go", context_stream="main"),
+            _event(EventType.TOOL_RESULT, 1003.0, result="ok", context_stream="sidechain:a"),
+            _imported(1004.0, usage, stream="sidechain:a", message_id="side_1"),
+            _imported(1005.0, usage, message_id="msg_1"),
+            _event(EventType.TOOL_CALL, 1006.0, tool_name="Bash", context_stream="main"),
+            _imported(1007.0, usage, message_id="msg_2"),
+            _event(EventType.TOOL_RESULT, 1008.0, result="ok", context_stream="main"),
+            _imported(1010.0, usage, message_id="msg_3"),
+        ]
+        expected = [(1003.0, 1004.0), (1001.0, 1005.0), (1005.0, 1007.0), (1008.0, 1010.0)]
+        for convert in self.CONVERTERS:
+            with self.subTest(convert=convert.__name__):
+>               self.assertEqual(
+                    [self._window(span) for span in self._chats(convert, events)],
+                    [(_ts_to_nanos(start), _ts_to_nanos(end)) for start, end in expected],
+                )
+E               AssertionError: Lists differ: [('10[68 chars]('1006000000000', '1007000000000'), ('10080000[20 chars]00')] != [('10[68 chars]('1005000000000', '1007000000000'), ('10080000[20 chars]00')]
+E               
+E               First differing element 2:
+E               ('1006000000000', '1007000000000')
+E               ('1005000000000', '1007000000000')
+E               
+E                 [('1003000000000', '1004000000000'),
+E                  ('1001000000000', '1005000000000'),
+E               -  ('1006000000000', '1007000000000'),
+E               ?       ^
+E               
+E               +  ('1005000000000', '1007000000000'),
+E               ?       ^
+E               
+E                  ('1008000000000', '1010000000000')]
+
+tests/test_otlp_genai.py:1305: AssertionError
+_ TestImportedModelResponses.test_span_without_earlier_input_has_zero_length (convert='session_to_otlp') _
+
+self = <tests.test_otlp_genai.TestImportedModelResponses testMethod=test_span_without_earlier_input_has_zero_length>
+
+    def test_span_without_earlier_input_has_zero_length(self):
+        events = [_imported(1002.0, {"input_tokens": 25, "output_tokens": 6},
+                            message_id="msg_1", stop_reason="end_turn")]
+        for convert in self.CONVERTERS:
+            with self.subTest(convert=convert.__name__):
+                [chat] = self._chats(convert, events)
+>               self.assertEqual(self._window(chat), (_ts_to_nanos(1002.0),) * 2)
+E               AssertionError: Tuples differ: ('1002000000000', '1002001000000') != ('1002000000000', '1002000000000')
+E               
+E               First differing element 1:
+E               '1002001000000'
+E               '1002000000000'
+E               
+E               - ('1002000000000', '1002001000000')
+E               ?                          ^
+E               
+E               + ('1002000000000', '1002000000000')
+E               ?                          ^
+
+tests/test_otlp_genai.py:1284: AssertionError
+_ TestImportedModelResponses.test_span_without_earlier_input_has_zero_length (convert='session_to_otlp_genai') _
+
+self = <tests.test_otlp_genai.TestImportedModelResponses testMethod=test_span_without_earlier_input_has_zero_length>
+
+    def test_span_without_earlier_input_has_zero_length(self):
+        events = [_imported(1002.0, {"input_tokens": 25, "output_tokens": 6},
+                            message_id="msg_1", stop_reason="end_turn")]
+        for convert in self.CONVERTERS:
+            with self.subTest(convert=convert.__name__):
+                [chat] = self._chats(convert, events)
+>               self.assertEqual(self._window(chat), (_ts_to_nanos(1002.0),) * 2)
+E               AssertionError: Tuples differ: ('1002000000000', '1002001000000') != ('1002000000000', '1002000000000')
+E               
+E               First differing element 1:
+E               '1002001000000'
+E               '1002000000000'
+E               
+E               - ('1002000000000', '1002001000000')
+E               ?                          ^
+E               
+E               + ('1002000000000', '1002000000000')
+E               ?                          ^
+
+tests/test_otlp_genai.py:1284: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_cost.py::TestRecordedUsage::test_imported_responses_count_their_recorded_usage_once_per_message
+SUBFAILED(convert='session_to_otlp') tests/test_jsonl_import.py::TestImportedModelUsage::test_a_split_message_counts_once
+SUBFAILED(convert='session_to_otlp_genai') tests/test_jsonl_import.py::TestImportedModelUsage::test_a_split_message_counts_once
+SUBFAILED(convert='session_to_otlp') tests/test_jsonl_import.py::TestImportedModelUsage::test_a_synthetic_api_error_message_has_no_span
+SUBFAILED(convert='session_to_otlp_genai') tests/test_jsonl_import.py::TestImportedModelUsage::test_a_synthetic_api_error_message_has_no_span
+SUBFAILED(convert='session_to_otlp') tests/test_jsonl_import.py::TestImportedModelUsage::test_both_otlp_formats_export_a_chat_span_with_the_recorded_usage
+SUBFAILED(convert='session_to_otlp_genai') tests/test_jsonl_import.py::TestImportedModelUsage::test_both_otlp_formats_export_a_chat_span_with_the_recorded_usage
+FAILED tests/test_jsonl_import.py::TestImportedModelUsage::test_import_stores_the_message_id_and_stop_reason
+SUBFAILED(convert='session_to_otlp') tests/test_otlp_genai.py::TestImportedModelResponses::test_a_message_recorded_twice_is_one_span
+SUBFAILED(convert='session_to_otlp_genai') tests/test_otlp_genai.py::TestImportedModelResponses::test_a_message_recorded_twice_is_one_span
+SUBFAILED(convert='session_to_otlp') tests/test_otlp_genai.py::TestImportedModelResponses::test_span_starts_at_the_latest_input_of_its_own_stream
+SUBFAILED(convert='session_to_otlp_genai') tests/test_otlp_genai.py::TestImportedModelResponses::test_span_starts_at_the_latest_input_of_its_own_stream
+SUBFAILED(convert='session_to_otlp') tests/test_otlp_genai.py::TestImportedModelResponses::test_span_without_earlier_input_has_zero_length
+SUBFAILED(convert='session_to_otlp_genai') tests/test_otlp_genai.py::TestImportedModelResponses::test_span_without_earlier_input_has_zero_length
+14 failed, 204 passed, 544 subtests passed in 1.69s

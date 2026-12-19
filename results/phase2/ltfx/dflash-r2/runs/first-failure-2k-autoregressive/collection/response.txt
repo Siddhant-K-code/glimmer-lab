@@ -1,0 +1,2 @@
+inventory
+Inventory reported an ERROR at 12:00:04, appearing before the checkout and gateway errors in the time-ordered log.

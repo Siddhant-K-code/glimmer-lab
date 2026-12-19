@@ -1,0 +1,4131 @@
+{
+  "schema_version": "1",
+  "run_id": "train-meet-2k-autoregressive",
+  "collected_at": "2026-12-19T13:07:46.121616Z",
+  "plan": {
+    "schema_version": "1",
+    "provider": "vllm-box",
+    "method": "POST",
+    "endpoint_origin": "http://127.0.0.1:18000",
+    "endpoint_path": "/v1/chat/completions",
+    "endpoint_query_keys": [],
+    "model_id": "muse-glimmer-1.5",
+    "model_revision": null,
+    "credential_env_var": "NO_KEY",
+    "credential_header_name": "Authorization",
+    "header_names": [
+      "Accept",
+      "Authorization",
+      "Content-Type"
+    ],
+    "messages": [
+      {
+        "role": "user",
+        "characters": 8323,
+        "content_sha256": "sha256:488f698fc198465f1f715d8e5e00d8de99fde7424964ea4338ef772cf94d98c1"
+      }
+    ],
+    "request_parameters": {
+      "logprobs": true,
+      "max_tokens": 2048,
+      "model": "muse-glimmer-1.5",
+      "stream": true,
+      "temperature": 0.0,
+      "top_logprobs": 20
+    },
+    "provider_extensions": {
+      "reasoning_effort": "low"
+    },
+    "finish_reasons": {
+      "failure": [
+        "model_context_window_exceeded",
+        "network_error"
+      ],
+      "terminal": [
+        "content_filter",
+        "function_call",
+        "length",
+        "sensitive",
+        "stop",
+        "tool_calls"
+      ]
+    },
+    "request_timeout_seconds": 600.0,
+    "retained_event_limit": 20000,
+    "command": [
+      "llmtracefx-optimizer",
+      "workloads",
+      "run-api",
+      "--matrix",
+      "/home/riftuser/lab/ltfx/matrix-pack/manifest.json",
+      "--run-id",
+      "train-meet-2k-autoregressive",
+      "--provider",
+      "vllm-box",
+      "--endpoint",
+      "http://127.0.0.1:18000/v1/chat/completions",
+      "--model-id",
+      "muse-glimmer-1.5",
+      "--api-key-env",
+      "NO_KEY",
+      "--request-timeout",
+      "600.0",
+      "--max-stream-events",
+      "10000",
+      "--temperature",
+      "0.0",
+      "--top-logprobs",
+      "20",
+      "--reasoning-effort",
+      "low"
+    ],
+    "config_hash": "sha256:735df6b0034a5796426f4cf6a38b1eaa5fdbb394d68e516233dbe039a9bbec29",
+    "workload_hash": "sha256:488f698fc198465f1f715d8e5e00d8de99fde7424964ea4338ef772cf94d98c1"
+  },
+  "success": true,
+  "response_id": "chatcmpl-87fc7c74bab6e50b",
+  "provider_request_id": null,
+  "response_model": "muse-glimmer-1.5",
+  "system_fingerprint": "vllm-0.35.0-1aa7a494",
+  "response_provider": null,
+  "finish_reason": "stop",
+  "finish_reason_classification": "terminal",
+  "finish_reason_code": "stop",
+  "usage": {
+    "reported": false,
+    "provenance": "provider_reported",
+    "prompt_tokens": null,
+    "completion_tokens": null,
+    "total_tokens": null,
+    "cached_prompt_tokens": null,
+    "reasoning_tokens": null,
+    "cache_write_tokens": null,
+    "cost_usd": null,
+    "malformed_fields": []
+  },
+  "timeline": {
+    "clock": "monotonic_client_perf_counter",
+    "provenance": "measured_wall_clock",
+    "response_headers_offset_ms": 16.41927999935433,
+    "first_body_chunk_offset_ms": 133.56020099945454,
+    "first_content_token_offset_ms": 439.74587799948495,
+    "last_event_offset_ms": 548.5607999999047,
+    "completed_offset_ms": 548.6678529996425,
+    "events": [
+      {
+        "index": 0,
+        "offset_ms": 133.56020099945454,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 1,
+        "offset_ms": 134.25862599979155,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 2,
+        "offset_ms": 154.5520489999035,
+        "kind": "reasoning",
+        "characters": 16
+      },
+      {
+        "index": 3,
+        "offset_ms": 171.4602649999506,
+        "kind": "reasoning",
+        "characters": 49
+      },
+      {
+        "index": 4,
+        "offset_ms": 186.35519700001169,
+        "kind": "reasoning",
+        "characters": 23
+      },
+      {
+        "index": 5,
+        "offset_ms": 201.17276099972514,
+        "kind": "reasoning",
+        "characters": 24
+      },
+      {
+        "index": 6,
+        "offset_ms": 217.88350299993908,
+        "kind": "reasoning",
+        "characters": 62
+      },
+      {
+        "index": 7,
+        "offset_ms": 233.2322149995889,
+        "kind": "reasoning",
+        "characters": 21
+      },
+      {
+        "index": 8,
+        "offset_ms": 247.89965499985556,
+        "kind": "reasoning",
+        "characters": 2
+      },
+      {
+        "index": 9,
+        "offset_ms": 265.3344789996481,
+        "kind": "reasoning",
+        "characters": 20
+      },
+      {
+        "index": 10,
+        "offset_ms": 279.7872719993393,
+        "kind": "reasoning",
+        "characters": 4
+      },
+      {
+        "index": 11,
+        "offset_ms": 296.1976560000039,
+        "kind": "reasoning",
+        "characters": 7
+      },
+      {
+        "index": 12,
+        "offset_ms": 311.433242000021,
+        "kind": "reasoning",
+        "characters": 1
+      },
+      {
+        "index": 13,
+        "offset_ms": 327.55971799997496,
+        "kind": "reasoning",
+        "characters": 5
+      },
+      {
+        "index": 14,
+        "offset_ms": 343.34098899944365,
+        "kind": "reasoning",
+        "characters": 14
+      },
+      {
+        "index": 15,
+        "offset_ms": 359.07838599996467,
+        "kind": "reasoning",
+        "characters": 12
+      },
+      {
+        "index": 16,
+        "offset_ms": 375.38876999951754,
+        "kind": "reasoning",
+        "characters": 42
+      },
+      {
+        "index": 17,
+        "offset_ms": 390.1657870001145,
+        "kind": "reasoning",
+        "characters": 2
+      },
+      {
+        "index": 18,
+        "offset_ms": 406.3217779994375,
+        "kind": "reasoning",
+        "characters": 7
+      },
+      {
+        "index": 19,
+        "offset_ms": 421.87734199978877,
+        "kind": "reasoning",
+        "characters": 4
+      },
+      {
+        "index": 20,
+        "offset_ms": 439.74587799948495,
+        "kind": "content",
+        "characters": 9
+      },
+      {
+        "index": 21,
+        "offset_ms": 454.23102199947607,
+        "kind": "content",
+        "characters": 21
+      },
+      {
+        "index": 22,
+        "offset_ms": 471.0191419999319,
+        "kind": "content",
+        "characters": 31
+      },
+      {
+        "index": 23,
+        "offset_ms": 485.9074199994211,
+        "kind": "content",
+        "characters": 10
+      },
+      {
+        "index": 24,
+        "offset_ms": 501.4063660000829,
+        "kind": "content",
+        "characters": 2
+      },
+      {
+        "index": 25,
+        "offset_ms": 517.5913819994094,
+        "kind": "content",
+        "characters": 14
+      },
+      {
+        "index": 26,
+        "offset_ms": 533.8247199997568,
+        "kind": "content",
+        "characters": 7
+      },
+      {
+        "index": 27,
+        "offset_ms": 548.343126999498,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 28,
+        "offset_ms": 548.5607999999047,
+        "kind": "done",
+        "characters": 6
+      }
+    ],
+    "total_event_count": 29,
+    "retained_event_count": 29,
+    "dropped_event_count": 0,
+    "events_truncated": false,
+    "retained_event_limit": 20000
+  },
+  "statistics": {
+    "content_delta_count": 7,
+    "content_characters": 94,
+    "reasoning_delta_count": 18,
+    "reasoning_characters": 315,
+    "metadata_event_count": 3,
+    "comment_count": 0,
+    "inter_content_delta": {
+      "count": 6,
+      "mean_ms": 15.679807000045306,
+      "min_ms": 14.485143999991124,
+      "median_ms": 15.84198099999412,
+      "p95_ms": 16.78812000045582,
+      "max_ms": 16.78812000045582
+    },
+    "content_window_ms": 94.07884200027183,
+    "content_window_definition": "first content delta arrival to last content delta arrival, client-observed; excludes request, headers, leading metadata and the trailing usage/finish-reason/[DONE] events",
+    "content_delta_rate_per_second": 63.77629520549013,
+    "content_delta_rate_provenance": "derived",
+    "generation_window_ms": 379.2726709998533,
+    "generation_window_definition": "first generated event arrival, reasoning or content, to the last, client-observed; equals content_window_ms when no reasoning delta was streamed",
+    "provider_completion_tokens_per_second": null,
+    "provider_completion_tokens_per_second_note": "provider-reported completion tokens divided by generation_window_ms; mixed provenance. completion_tokens includes reasoning tokens where the provider counts them, so the wider generation window is the matching denominator. The window starts at the first generated delta, so that delta's own generation time is excluded, and when the delta count is far below completion_tokens the window endpoints are delta boundaries rather than token boundaries. Treat this as a coarse estimate, not a measured per-token rate.",
+    "provider_completion_tokens_per_second_unavailable_reason": "the provider reported no completion token count, so there is no provider token count to divide by the observed generation window",
+    "provider_visible_completion_tokens_per_second": null,
+    "provider_visible_completion_tokens_per_second_note": "(completion tokens minus provider-reported reasoning tokens) divided by content_window_ms; mixed provenance. It is null whenever the provider did not report a reasoning token count, because a missing count is not zero and assuming it were would inflate the visible rate."
+  },
+  "rate_limit_headers": {},
+  "route_headers": {},
+  "stream_terminated_with_done": true,
+  "stream_had_unterminated_event": false,
+  "reasoning_content_returned": true,
+  "reasoning_text_persisted": false,
+  "failure": null,
+  "stream_conformance": {
+    "status": "pass",
+    "rules_checked": [
+      "reasoning-in-content",
+      "buffered-stream"
+    ],
+    "findings": []
+  },
+  "logprobs": {
+    "top_logprobs": 20,
+    "positions_seen": 44,
+    "positions_recorded": 44,
+    "reasoning_positions_skipped": 106,
+    "error": null,
+    "positions": [
+      [
+        "<|eom|>",
+        -0.05073746293783188,
+        [
+          [
+            "<|eom|>",
+            -0.05073746293783188
+          ],
+          [
+            " Ensure",
+            -3.0507373809814453
+          ],
+          [
+            " Need",
+            -7.425737380981445
+          ],
+          [
+            " Must",
+            -7.613237380981445
+          ],
+          [
+            " One",
+            -8.363237380981445
+          ],
+          [
+            " Sentence",
+            -8.925737380981445
+          ],
+          [
+            " ensure",
+            -8.988237380981445
+          ],
+          [
+            " First",
+            -9.300737380981445
+          ],
+          [
+            " Make",
+            -9.488237380981445
+          ],
+          [
+            " Keep",
+            -9.925737380981445
+          ],
+          [
+            " That",
+            -9.925737380981445
+          ],
+          [
+            " ?",
+            -10.050737380981445
+          ],
+          [
+            " ?\n\n",
+            -10.363237380981445
+          ],
+          [
+            "?",
+            -10.425737380981445
+          ],
+          [
+            " sentence",
+            -10.425737380981445
+          ],
+          [
+            " one",
+            -10.738237380981445
+          ],
+          [
+            " first",
+            -10.738237380981445
+          ],
+          [
+            " Single",
+            -10.925737380981445
+          ],
+          [
+            " That's",
+            -10.988237380981445
+          ],
+          [
+            " Or",
+            -11.581987380981445
+          ]
+        ]
+      ],
+      [
+        "<|start|>",
+        -3.576278118089249e-07,
+        [
+          [
+            "<|start|>",
+            -3.576278118089249e-07
+          ],
+          [
+            "assistant",
+            -14.96875
+          ],
+          [
+            "<|message|>",
+            -21.0
+          ],
+          [
+            "ell",
+            -22.8125
+          ],
+          [
+            " ",
+            -23.5625
+          ],
+          [
+            "=self",
+            -23.65625
+          ],
+          [
+            "amat",
+            -23.8125
+          ],
+          [
+            "a",
+            -23.84375
+          ],
+          [
+            "Assistant",
+            -24.0625
+          ],
+          [
+            "ant",
+            -24.1875
+          ],
+          [
+            " to",
+            -24.25
+          ],
+          [
+            "ron",
+            -24.28125
+          ],
+          [
+            " tothe",
+            -24.375
+          ],
+          [
+            "678",
+            -24.375
+          ],
+          [
+            " assistant",
+            -24.46875
+          ],
+          [
+            " Nguyen",
+            -24.625
+          ],
+          [
+            "ait",
+            -24.6875
+          ],
+          [
+            "ary",
+            -24.75
+          ],
+          [
+            "ap",
+            -24.75
+          ],
+          [
+            "u",
+            -24.78125
+          ]
+        ]
+      ],
+      [
+        "assistant",
+        0.0,
+        [
+          [
+            "assistant",
+            0.0
+          ],
+          [
+            " assistant",
+            -19.0078125
+          ],
+          [
+            "ire",
+            -19.375
+          ],
+          [
+            "read",
+            -20.28125
+          ],
+          [
+            "old",
+            -20.34375
+          ],
+          [
+            "any",
+            -20.421875
+          ],
+          [
+            " Assistant",
+            -20.59375
+          ],
+          [
+            "anion",
+            -20.640625
+          ],
+          [
+            "action",
+            -20.6875
+          ],
+          [
+            "image",
+            -20.890625
+          ],
+          [
+            "date",
+            -20.953125
+          ],
+          [
+            "use",
+            -21.0
+          ],
+          [
+            "ellant",
+            -21.046875
+          ],
+          [
+            "reci",
+            -21.046875
+          ],
+          [
+            "romise",
+            -21.265625
+          ],
+          [
+            "Assistant",
+            -21.40625
+          ],
+          [
+            "end",
+            -21.40625
+          ],
+          [
+            "file",
+            -21.5
+          ],
+          [
+            "<|start|>",
+            -21.5625
+          ],
+          [
+            "ense",
+            -21.59375
+          ]
+        ]
+      ],
+      [
+        " to",
+        0.0,
+        [
+          [
+            " to",
+            0.0
+          ],
+          [
+            "assistant",
+            -16.875
+          ],
+          [
+            " tothe",
+            -16.90625
+          ],
+          [
+            "ACE",
+            -20.28125
+          ],
+          [
+            "<|start|>",
+            -20.5234375
+          ],
+          [
+            " al",
+            -21.78125
+          ],
+          [
+            " tore",
+            -22.453125
+          ],
+          [
+            " name",
+            -22.53125
+          ],
+          [
+            " s\u0103",
+            -22.609375
+          ],
+          [
+            " \u03bd\u03b1",
+            -22.8125
+          ],
+          [
+            "\u81f3",
+            -23.09375
+          ],
+          [
+            "=self",
+            -23.25
+          ],
+          [
+            " self",
+            -23.328125
+          ],
+          [
+            ":",
+            -23.46875
+          ],
+          [
+            " \u0625\u0644\u0649",
+            -23.46875
+          ],
+          [
+            "\":\"",
+            -23.84375
+          ],
+          [
+            "<|message|>",
+            -23.90625
+          ],
+          [
+            " first",
+            -24.0
+          ],
+          [
+            " d",
+            -24.0
+          ],
+          [
+            " die",
+            -24.0625
+          ]
+        ]
+      ],
+      [
+        "=user",
+        -2.3841855067985307e-07,
+        [
+          [
+            "=user",
+            -2.3841855067985307e-07
+          ],
+          [
+            ":user",
+            -16.28125
+          ],
+          [
+            "<|start|>",
+            -17.109375
+          ],
+          [
+            " user",
+            -17.861328125
+          ],
+          [
+            "=",
+            -18.3125
+          ],
+          [
+            "/user",
+            -18.572265625
+          ],
+          [
+            "=self",
+            -19.3359375
+          ],
+          [
+            "(user",
+            -19.3671875
+          ],
+          [
+            "assistant",
+            -19.6171875
+          ],
+          [
+            "$user",
+            -20.21875
+          ],
+          [
+            "",
+            -20.25
+          ],
+          [
+            ".user",
+            -20.453125
+          ],
+          [
+            "",
+            -20.875
+          ],
+          [
+            "[user",
+            -20.96875
+          ],
+          [
+            ",user",
+            -21.0
+          ],
+          [
+            "\tuser",
+            -21.796875
+          ],
+          [
+            "<|message|>",
+            -21.84375
+          ],
+          [
+            "",
+            -22.21875
+          ],
+          [
+            "=u",
+            -22.25
+          ],
+          [
+            "",
+            -22.53125
+          ]
+        ]
+      ],
+      [
+        "<|message|>",
+        -3.576278118089249e-07,
+        [
+          [
+            "<|message|>",
+            -3.576278118089249e-07
+          ],
+          [
+            "612",
+            -18.390625
+          ],
+          [
+            "547",
+            -18.75
+          ],
+          [
+            "608",
+            -19.3125
+          ],
+          [
+            " quickly",
+            -19.625
+          ],
+          [
+            "61",
+            -19.6875
+          ],
+          [
+            " Excellence",
+            -20.15625
+          ],
+          [
+            "251",
+            -20.15625
+          ],
+          [
+            "azi",
+            -20.28125
+          ],
+          [
+            "103",
+            -20.28125
+          ],
+          [
+            "bed",
+            -20.28125
+          ],
+          [
+            "p",
+            -20.4375
+          ],
+          [
+            "ikh",
+            -20.5625
+          ],
+          [
+            "ik",
+            -20.65625
+          ],
+          [
+            " Khan",
+            -20.65625
+          ],
+          [
+            "old",
+            -20.71875
+          ],
+          [
+            "ore",
+            -20.78125
+          ],
+          [
+            "cd",
+            -20.84375
+          ],
+          [
+            "\u65e0",
+            -20.84375
+          ],
+          [
+            "272",
+            -20.84375
+          ]
+        ]
+      ],
+      [
+        "11",
+        -4.768370445162873e-07,
+        [
+          [
+            "11",
+            -4.768370445162873e-07
+          ],
+          [
+            "**",
+            -15.3671875
+          ],
+          [
+            " ",
+            -16.34375
+          ],
+          [
+            "12",
+            -16.75390625
+          ],
+          [
+            "09",
+            -17.564453125
+          ],
+          [
+            "HH",
+            -17.728515625
+          ],
+          [
+            "10",
+            -18.078125
+          ],
+          [
+            "13",
+            -18.4609375
+          ],
+          [
+            "##",
+            -18.5625
+          ],
+          [
+            "14",
+            -19.65625
+          ],
+          [
+            "15",
+            -19.84375
+          ],
+          [
+            "<",
+            -19.90625
+          ],
+          [
+            "###",
+            -20.0
+          ],
+          [
+            "<|message|>",
+            -20.0
+          ],
+          [
+            "23",
+            -20.140625
+          ],
+          [
+            "[",
+            -20.21875
+          ],
+          [
+            "H",
+            -20.28125
+          ],
+          [
+            "The",
+            -20.28125
+          ],
+          [
+            "T",
+            -20.296875
+          ],
+          [
+            "Time",
+            -20.390625
+          ]
+        ]
+      ],
+      [
+        ":",
+        0.0,
+        [
+          [
+            ":",
+            0.0
+          ],
+          [
+            "<|start|>",
+            -18.90625
+          ],
+          [
+            ".",
+            -19.09375
+          ],
+          [
+            "<|message|>",
+            -19.21875
+          ],
+          [
+            " ",
+            -20.34375
+          ],
+          [
+            "\n",
+            -20.4375
+          ],
+          [
+            "\uff1a",
+            -20.5
+          ],
+          [
+            "&#",
+            -20.96875
+          ],
+          [
+            "\n\n",
+            -21.15625
+          ],
+          [
+            " :",
+            -21.1875
+          ],
+          [
+            ",",
+            -21.5
+          ],
+          [
+            "_",
+            -21.78125
+          ],
+          [
+            "\\:",
+            -21.8125
+          ],
+          [
+            "-",
+            -22.1875
+          ],
+          [
+            ":**",
+            -22.25
+          ],
+          [
+            ":C",
+            -22.25
+          ],
+          [
+            "h",
+            -22.28125
+          ],
+          [
+            "\\u",
+            -22.375
+          ],
+          [
+            "<|eom|>",
+            -22.5
+          ],
+          [
+            ";",
+            -22.53125
+          ]
+        ]
+      ],
+      [
+        "30",
+        -1.1920928244535389e-07,
+        [
+          [
+            "30",
+            -1.1920928244535389e-07
+          ],
+          [
+            "50",
+            -16.765625
+          ],
+          [
+            "32",
+            -17.734375
+          ],
+          [
+            "35",
+            -18.359375
+          ],
+          [
+            "31",
+            -18.4375
+          ],
+          [
+            "45",
+            -18.65625
+          ],
+          [
+            "20",
+            -19.15625
+          ],
+          [
+            "33",
+            -19.1875
+          ],
+          [
+            "40",
+            -19.265625
+          ],
+          [
+            "00",
+            -19.34375
+          ],
+          [
+            "38",
+            -19.53125
+          ],
+          [
+            "29",
+            -19.78125
+          ],
+          [
+            "37",
+            -19.875
+          ],
+          [
+            "34",
+            -20.03125
+          ],
+          [
+            " ",
+            -20.09375
+          ],
+          [
+            "15",
+            -20.15625
+          ],
+          [
+            "<|message|>",
+            -20.1875
+          ],
+          [
+            "36",
+            -20.21875
+          ],
+          [
+            "CO",
+            -20.21875
+          ],
+          [
+            "28",
+            -20.375
+          ]
+        ]
+      ],
+      [
+        "\n",
+        -0.07915399968624115,
+        [
+          [
+            "\n",
+            -0.07915399968624115
+          ],
+          [
+            "\n\n",
+            -2.5791540145874023
+          ],
+          [
+            "  \n",
+            -9.391654014587402
+          ],
+          [
+            " The",
+            -9.704154014587402
+          ],
+          [
+            " Their",
+            -10.391654014587402
+          ],
+          [
+            " Combined",
+            -10.579154014587402
+          ],
+          [
+            " They",
+            -10.766654014587402
+          ],
+          [
+            " \n",
+            -10.954154014587402
+          ],
+          [
+            "\n \n",
+            -12.547904014587402
+          ],
+          [
+            " \n\n",
+            -12.579154014587402
+          ],
+          [
+            " \u2014",
+            -12.735404014587402
+          ],
+          [
+            " Together",
+            -12.922904014587402
+          ],
+          [
+            "<|eot|>",
+            -13.016654014587402
+          ],
+          [
+            ".",
+            -13.141654014587402
+          ],
+          [
+            "\n   \n",
+            -13.454154014587402
+          ],
+          [
+            "\n  \n",
+            -14.016654014587402
+          ],
+          [
+            " At",
+            -14.047904014587402
+          ],
+          [
+            "  \n\n",
+            -14.141654014587402
+          ],
+          [
+            "\\n",
+            -14.266654014587402
+          ],
+          [
+            " With",
+            -14.579154014587402
+          ]
+        ]
+      ],
+      [
+        "The",
+        -0.22659094631671906,
+        [
+          [
+            "The",
+            -0.22659094631671906
+          ],
+          [
+            "Their",
+            -2.226590871810913
+          ],
+          [
+            "They",
+            -2.476590871810913
+          ],
+          [
+            "With",
+            -5.351591110229492
+          ],
+          [
+            "At",
+            -5.976591110229492
+          ],
+          [
+            "Combined",
+            -6.101591110229492
+          ],
+          [
+            "Together",
+            -6.726591110229492
+          ],
+          [
+            "Relative",
+            -9.757841110229492
+          ],
+          [
+            "Combining",
+            -11.289091110229492
+          ],
+          [
+            "Closing",
+            -11.320341110229492
+          ],
+          [
+            "Since",
+            -11.695341110229492
+          ],
+          [
+            "Travel",
+            -12.570341110229492
+          ],
+          [
+            "Because",
+            -13.007841110229492
+          ],
+          [
+            "T",
+            -13.257841110229492
+          ],
+          [
+            "Meeting",
+            -13.398466110229492
+          ],
+          [
+            "Adding",
+            -13.570341110229492
+          ],
+          [
+            "A",
+            -13.664091110229492
+          ],
+          [
+            "Explanation",
+            -13.695341110229492
+          ],
+          [
+            "This",
+            -13.710966110229492
+          ],
+          [
+            " explanation",
+            -14.070341110229492
+          ]
+        ]
+      ],
+      [
+        " combined",
+        -0.40928488969802856,
+        [
+          [
+            " combined",
+            -0.40928488969802856
+          ],
+          [
+            " trains",
+            -1.1592848300933838
+          ],
+          [
+            " closing",
+            -4.159285068511963
+          ],
+          [
+            " relative",
+            -5.034285068511963
+          ],
+          [
+            "ir",
+            -11.065534591674805
+          ],
+          [
+            " two",
+            -11.721784591674805
+          ],
+          [
+            " Trains",
+            -12.706159591674805
+          ],
+          [
+            "combined",
+            -12.940534591674805
+          ],
+          [
+            " train",
+            -14.096784591674805
+          ],
+          [
+            " approaching",
+            -14.128034591674805
+          ],
+          [
+            " ",
+            -14.331159591674805
+          ],
+          [
+            " total",
+            -14.628034591674805
+          ],
+          [
+            " Combined",
+            -14.690534591674805
+          ],
+          [
+            " closure",
+            -14.706159591674805
+          ],
+          [
+            " meeting",
+            -14.753034591674805
+          ],
+          [
+            "Combined",
+            -15.440534591674805
+          ],
+          [
+            " Closing",
+            -15.448347091674805
+          ],
+          [
+            "Closing",
+            -15.745222091674805
+          ],
+          [
+            " trainees",
+            -15.838972091674805
+          ],
+          [
+            " time",
+            -16.155378341674805
+          ]
+        ]
+      ],
+      [
+        " speed",
+        -0.1832817643880844,
+        [
+          [
+            " speed",
+            -0.1832817643880844
+          ],
+          [
+            " closing",
+            -1.8082817792892456
+          ],
+          [
+            " approach",
+            -5.808281898498535
+          ],
+          [
+            " relative",
+            -7.777031898498535
+          ],
+          [
+            " rate",
+            -9.558281898498535
+          ],
+          [
+            " approaching",
+            -10.995781898498535
+          ],
+          [
+            "Closing",
+            -11.886406898498535
+          ],
+          [
+            " speeds",
+            -12.261406898498535
+          ],
+          [
+            "closing",
+            -12.417656898498535
+          ],
+          [
+            " closure",
+            -12.995781898498535
+          ],
+          [
+            "speed",
+            -13.667656898498535
+          ],
+          [
+            " Closing",
+            -13.808281898498535
+          ],
+          [
+            "Speed",
+            -14.261406898498535
+          ],
+          [
+            " ",
+            -15.792656898498535
+          ],
+          [
+            "peed",
+            -15.964531898498535
+          ],
+          [
+            "_speed",
+            -15.964531898498535
+          ],
+          [
+            " Speed",
+            -16.14421844482422
+          ],
+          [
+            " distance",
+            -16.37078094482422
+          ],
+          [
+            " travel",
+            -16.50359344482422
+          ],
+          [
+            " approaches",
+            -16.73015594482422
+          ]
+        ]
+      ],
+      [
+        " is",
+        -0.006463337689638138,
+        [
+          [
+            " is",
+            -0.006463337689638138
+          ],
+          [
+            " toward",
+            -5.631463527679443
+          ],
+          [
+            " of",
+            -6.006463527679443
+          ],
+          [
+            " closing",
+            -8.006463050842285
+          ],
+          [
+            " towards",
+            -10.100213050842285
+          ],
+          [
+            " approaching",
+            -10.756463050842285
+          ],
+          [
+            " closes",
+            -14.787713050842285
+          ],
+          [
+            " relative",
+            -15.670525550842285
+          ],
+          [
+            " covering",
+            -16.0377140045166
+          ],
+          [
+            " ",
+            -16.0845890045166
+          ],
+          [
+            " gives",
+            -16.7564640045166
+          ],
+          [
+            "Closing",
+            -16.8814640045166
+          ],
+          [
+            " approach",
+            -16.9713077545166
+          ],
+          [
+            " approaches",
+            -17.0572452545166
+          ],
+          [
+            " was",
+            -17.1314640045166
+          ],
+          [
+            "closing",
+            -17.1529483795166
+          ],
+          [
+            " while",
+            -17.4752140045166
+          ],
+          [
+            " at",
+            -17.5132999420166
+          ],
+          [
+            "is",
+            -18.1041202545166
+          ],
+          [
+            "tow",
+            -18.1666202545166
+          ]
+        ]
+      ],
+      [
+        " ",
+        -0.0002903516869992018,
+        [
+          [
+            " ",
+            -0.0002903516869992018
+          ],
+          [
+            " $",
+            -8.187789916992188
+          ],
+          [
+            " \\(",
+            -11.312789916992188
+          ],
+          [
+            "<|eot|>",
+            -18.332321166992188
+          ],
+          [
+            "<|eom|>",
+            -18.475875854492188
+          ],
+          [
+            " $$",
+            -18.637008666992188
+          ],
+          [
+            " (",
+            -18.851852416992188
+          ],
+          [
+            "120",
+            -18.918258666992188
+          ],
+          [
+            " initially",
+            -20.375289916992188
+          ],
+          [
+            " $\\",
+            -20.375289916992188
+          ],
+          [
+            " the",
+            -20.531539916992188
+          ],
+          [
+            " **",
+            -20.687789916992188
+          ],
+          [
+            " `",
+            -21.187789916992188
+          ],
+          [
+            " $(",
+            -21.203414916992188
+          ],
+          [
+            "\u00a0",
+            -21.390914916992188
+          ],
+          [
+            " speed",
+            -21.531539916992188
+          ],
+          [
+            " at",
+            -21.562789916992188
+          ],
+          [
+            " toward",
+            -21.703414916992188
+          ],
+          [
+            " a",
+            -21.875289916992188
+          ],
+          [
+            " to",
+            -21.922164916992188
+          ]
+        ]
+      ],
+      [
+        "70",
+        -0.6931606531143188,
+        [
+          [
+            "70",
+            -0.6931606531143188
+          ],
+          [
+            "120",
+            -0.6931606531143188
+          ],
+          [
+            "110",
+            -11.599411010742188
+          ],
+          [
+            "130",
+            -13.161911010742188
+          ],
+          [
+            "140",
+            -13.568161010742188
+          ],
+          [
+            "170",
+            -14.911911010742188
+          ],
+          [
+            "100",
+            -15.115036010742188
+          ],
+          [
+            "50",
+            -16.099411010742188
+          ],
+          [
+            "60",
+            -16.130661010742188
+          ],
+          [
+            " ",
+            -16.583786010742188
+          ],
+          [
+            "070",
+            -16.708786010742188
+          ],
+          [
+            "150",
+            -16.865036010742188
+          ],
+          [
+            "80",
+            -17.075973510742188
+          ],
+          [
+            "180",
+            -17.138473510742188
+          ],
+          [
+            "90",
+            -17.396286010742188
+          ],
+          [
+            "220",
+            -17.396286010742188
+          ],
+          [
+            "160",
+            -17.685348510742188
+          ],
+          [
+            " Lyon",
+            -18.279098510742188
+          ],
+          [
+            "119",
+            -18.714645385742188
+          ],
+          [
+            "20",
+            -18.719528198242188
+          ]
+        ]
+      ],
+      [
+        " +",
+        -0.0013256819220259786,
+        [
+          [
+            " +",
+            -0.0013256819220259786
+          ],
+          [
+            "+",
+            -6.688825607299805
+          ],
+          [
+            " km",
+            -9.438825607299805
+          ],
+          [
+            "<|eom|>",
+            -14.766950607299805
+          ],
+          [
+            "<|eot|>",
+            -16.333356857299805
+          ],
+          [
+            "\u202f",
+            -17.189802169799805
+          ],
+          [
+            " plus",
+            -18.735700607299805
+          ],
+          [
+            "\u00a0",
+            -18.977888107299805
+          ],
+          [
+            "km",
+            -19.157575607299805
+          ],
+          [
+            "<|message|>",
+            -19.423200607299805
+          ],
+          [
+            "\u00a0km",
+            -20.048200607299805
+          ],
+          [
+            "\uff0b",
+            -20.063825607299805
+          ],
+          [
+            "/",
+            -20.126325607299805
+          ],
+          [
+            " mph",
+            -20.407575607299805
+          ],
+          [
+            " ",
+            -20.516950607299805
+          ],
+          [
+            " $",
+            -20.532575607299805
+          ],
+          [
+            " \u00f7",
+            -20.673200607299805
+          ],
+          [
+            " \u00b1",
+            -20.782575607299805
+          ],
+          [
+            " $\\",
+            -21.063825607299805
+          ],
+          [
+            " \\",
+            -21.345075607299805
+          ]
+        ]
+      ],
+      [
+        " ",
+        0.0,
+        [
+          [
+            " ",
+            0.0
+          ],
+          [
+            " $",
+            -19.8125
+          ],
+          [
+            "50",
+            -19.96875
+          ],
+          [
+            "\u00a0",
+            -21.984375
+          ],
+          [
+            "<|eom|>",
+            -22.25
+          ],
+          [
+            " km",
+            -22.515625
+          ],
+          [
+            "<|start|>",
+            -22.96875
+          ],
+          [
+            "<|message|>",
+            -23.28125
+          ],
+          [
+            "<|eot|>",
+            -23.28125
+          ],
+          [
+            " \\(",
+            -23.28125
+          ],
+          [
+            " **",
+            -23.5
+          ],
+          [
+            " \\",
+            -23.90625
+          ],
+          [
+            " KM",
+            -24.375
+          ],
+          [
+            " [",
+            -24.40625
+          ],
+          [
+            " (",
+            -24.4375
+          ],
+          [
+            " Math",
+            -24.5
+          ],
+          [
+            " a",
+            -24.5
+          ],
+          [
+            "nbsp",
+            -24.5
+          ],
+          [
+            " &",
+            -24.53125
+          ],
+          [
+            "amp",
+            -24.5625
+          ]
+        ]
+      ],
+      [
+        "50",
+        0.0,
+        [
+          [
+            "50",
+            0.0
+          ],
+          [
+            " ",
+            -17.375
+          ],
+          [
+            "30",
+            -17.421875
+          ],
+          [
+            "5",
+            -18.953125
+          ],
+          [
+            "120",
+            -19.125
+          ],
+          [
+            "40",
+            -19.34375
+          ],
+          [
+            "60",
+            -19.5625
+          ],
+          [
+            "45",
+            -19.625
+          ],
+          [
+            "<|message|>",
+            -19.875
+          ],
+          [
+            "55",
+            -20.03125
+          ],
+          [
+            "100",
+            -20.125
+          ],
+          [
+            "70",
+            -20.125
+          ],
+          [
+            "<|eot|>",
+            -20.34375
+          ],
+          [
+            "150",
+            -20.75
+          ],
+          [
+            "80",
+            -20.875
+          ],
+          [
+            "110",
+            -20.875
+          ],
+          [
+            "52",
+            -20.96875
+          ],
+          [
+            "20",
+            -20.96875
+          ],
+          [
+            "49",
+            -21.34375
+          ],
+          [
+            "48",
+            -21.34375
+          ]
+        ]
+      ],
+      [
+        " =",
+        -1.1920928244535389e-07,
+        [
+          [
+            " =",
+            -1.1920928244535389e-07
+          ],
+          [
+            " km",
+            -16.6171875
+          ],
+          [
+            " +",
+            -18.2109375
+          ],
+          [
+            "<|eom|>",
+            -18.734375
+          ],
+          [
+            "<|eot|>",
+            -18.890625
+          ],
+          [
+            "=",
+            -19.0625
+          ],
+          [
+            "<|message|>",
+            -20.234375
+          ],
+          [
+            " ",
+            -21.6875
+          ],
+          [
+            ",",
+            -21.75
+          ],
+          [
+            " /",
+            -21.9375
+          ],
+          [
+            ".",
+            -22.03125
+          ],
+          [
+            " hours",
+            -22.21875
+          ],
+          [
+            " (",
+            -22.28125
+          ],
+          [
+            "<|start|>",
+            -22.5
+          ],
+          [
+            " Km",
+            -22.5625
+          ],
+          [
+            " &",
+            -22.6875
+          ],
+          [
+            " $",
+            -22.71875
+          ],
+          [
+            " \u00f7",
+            -22.8125
+          ],
+          [
+            " minutes",
+            -22.875
+          ],
+          [
+            " \u2212",
+            -22.9375
+          ]
+        ]
+      ],
+      [
+        " ",
+        0.0,
+        [
+          [
+            " ",
+            0.0
+          ],
+          [
+            "120",
+            -19.77734375
+          ],
+          [
+            " $",
+            -19.7890625
+          ],
+          [
+            " **",
+            -21.90625
+          ],
+          [
+            " \\(",
+            -22.71875
+          ],
+          [
+            "<|eot|>",
+            -22.75
+          ],
+          [
+            "\u00a0",
+            -22.75
+          ],
+          [
+            " km",
+            -22.90625
+          ],
+          [
+            "<|eom|>",
+            -22.9375
+          ],
+          [
+            "<|start|>",
+            -23.125
+          ],
+          [
+            " (",
+            -23.1875
+          ],
+          [
+            " \\",
+            -23.40625
+          ],
+          [
+            "<|message|>",
+            -23.65625
+          ],
+          [
+            " \u00a3",
+            -23.8125
+          ],
+          [
+            " [",
+            -23.875
+          ],
+          [
+            " \\$",
+            -24.0
+          ],
+          [
+            " \"",
+            -24.0625
+          ],
+          [
+            " \u200e",
+            -24.0625
+          ],
+          [
+            " {",
+            -24.28125
+          ],
+          [
+            " Math",
+            -24.3125
+          ]
+        ]
+      ],
+      [
+        "120",
+        0.0,
+        [
+          [
+            "120",
+            0.0
+          ],
+          [
+            "130",
+            -17.34375
+          ],
+          [
+            "300",
+            -18.203125
+          ],
+          [
+            "110",
+            -19.046875
+          ],
+          [
+            "150",
+            -19.40625
+          ],
+          [
+            "320",
+            -19.5625
+          ],
+          [
+            "2",
+            -20.03125
+          ],
+          [
+            " ",
+            -20.03125
+          ],
+          [
+            "220",
+            -20.09375
+          ],
+          [
+            "100",
+            -20.1875
+          ],
+          [
+            "140",
+            -20.25
+          ],
+          [
+            "620",
+            -20.75
+          ],
+          [
+            "170",
+            -20.75
+          ],
+          [
+            "180",
+            -20.84375
+          ],
+          [
+            "125",
+            -21.15625
+          ],
+          [
+            "720",
+            -21.1875
+          ],
+          [
+            "270",
+            -21.28125
+          ],
+          [
+            "1",
+            -21.34375
+          ],
+          [
+            "240",
+            -21.34375
+          ],
+          [
+            "12",
+            -21.4375
+          ]
+        ]
+      ],
+      [
+        " km",
+        0.0,
+        [
+          [
+            " km",
+            0.0
+          ],
+          [
+            "\u00a0km",
+            -17.875
+          ],
+          [
+            "<|eot|>",
+            -18.1875
+          ],
+          [
+            "km",
+            -18.21875
+          ],
+          [
+            "<|message|>",
+            -18.375
+          ],
+          [
+            " \u043a\u043c",
+            -18.8125
+          ],
+          [
+            "_km",
+            -19.203125
+          ],
+          [
+            " kmh",
+            -19.21875
+          ],
+          [
+            " mph",
+            -19.6875
+          ],
+          [
+            " KM",
+            -19.953125
+          ],
+          [
+            " Km",
+            -19.96875
+          ],
+          [
+            " kph",
+            -20.28125
+          ],
+          [
+            " kilometres",
+            -21.21875
+          ],
+          [
+            " kt",
+            -21.4375
+          ],
+          [
+            " kilometers",
+            -21.5
+          ],
+          [
+            " \\",
+            -21.53125
+          ],
+          [
+            "<|eom|>",
+            -21.75
+          ],
+          [
+            "\u202f",
+            -21.75
+          ],
+          [
+            ",",
+            -21.8125
+          ],
+          [
+            " k",
+            -21.84375
+          ]
+        ]
+      ],
+      [
+        "/h",
+        -3.576278118089249e-07,
+        [
+          [
+            "/h",
+            -3.576278118089249e-07
+          ],
+          [
+            " per",
+            -16.0859375
+          ],
+          [
+            "/hour",
+            -16.578125
+          ],
+          [
+            "/H",
+            -17.59375
+          ],
+          [
+            "/s",
+            -17.671875
+          ],
+          [
+            "<|message|>",
+            -18.0
+          ],
+          [
+            "/",
+            -18.046875
+          ],
+          [
+            "/min",
+            -18.15625
+          ],
+          [
+            ",",
+            -18.5
+          ],
+          [
+            " h",
+            -18.75
+          ],
+          [
+            " in",
+            -18.828125
+          ],
+          [
+            "<|eot|>",
+            -18.875
+          ],
+          [
+            "/hr",
+            -18.90625
+          ],
+          [
+            "ph",
+            -19.125
+          ],
+          [
+            " /",
+            -19.75
+          ],
+          [
+            "\\/",
+            -19.96875
+          ],
+          [
+            "/ha",
+            -20.125
+          ],
+          [
+            "\\",
+            -20.25
+          ],
+          [
+            "<|eom|>",
+            -20.28125
+          ],
+          [
+            "/j",
+            -20.28125
+          ]
+        ]
+      ],
+      [
+        ",",
+        0.0,
+        [
+          [
+            ",",
+            0.0
+          ],
+          [
+            " so",
+            -17.78125
+          ],
+          [
+            " toward",
+            -18.40625
+          ],
+          [
+            "<|eot|>",
+            -19.052734375
+          ],
+          [
+            " covering",
+            -19.3046875
+          ],
+          [
+            " ,",
+            -19.546875
+          ],
+          [
+            " for",
+            -19.9453125
+          ],
+          [
+            " and",
+            -19.96875
+          ],
+          [
+            " closing",
+            -20.0546875
+          ],
+          [
+            ".",
+            -20.4453125
+          ],
+          [
+            " (",
+            -20.5546875
+          ],
+          [
+            " towards",
+            -20.6015625
+          ],
+          [
+            " to",
+            -20.875
+          ],
+          [
+            ".,",
+            -21.390625
+          ],
+          [
+            "<|eom|>",
+            -21.453125
+          ],
+          [
+            " combined",
+            -21.65625
+          ],
+          [
+            " east",
+            -21.78125
+          ],
+          [
+            "Closing",
+            -21.8125
+          ],
+          [
+            " taking",
+            -21.96875
+          ],
+          [
+            " over",
+            -22.15625
+          ]
+        ]
+      ],
+      [
+        " so",
+        -0.0004451475979294628,
+        [
+          [
+            " so",
+            -0.0004451475979294628
+          ],
+          [
+            " covering",
+            -7.750445365905762
+          ],
+          [
+            " taking",
+            -11.875445365905762
+          ],
+          [
+            " closing",
+            -12.562945365905762
+          ],
+          [
+            " requiring",
+            -12.875445365905762
+          ],
+          [
+            " giving",
+            -13.594195365905762
+          ],
+          [
+            " and",
+            -15.219195365905762
+          ],
+          [
+            " reaching",
+            -16.437944412231445
+          ],
+          [
+            " which",
+            -17.125444412231445
+          ],
+          [
+            " reducing",
+            -18.297319412231445
+          ],
+          [
+            " making",
+            -18.322710037231445
+          ],
+          [
+            "so",
+            -18.875444412231445
+          ],
+          [
+            " cover",
+            -18.930131912231445
+          ],
+          [
+            " meeting",
+            -18.930131912231445
+          ],
+          [
+            " \u0442\u0430\u043a",
+            -19.344194412231445
+          ],
+          [
+            "Closing",
+            -19.422319412231445
+          ],
+          [
+            " dividing",
+            -19.844194412231445
+          ],
+          [
+            "<|eom|>",
+            -20.000444412231445
+          ],
+          [
+            "closing",
+            -20.094194412231445
+          ],
+          [
+            "-cover",
+            -20.125444412231445
+          ]
+        ]
+      ],
+      [
+        " they",
+        -0.6125560402870178,
+        [
+          [
+            " they",
+            -0.6125560402870178
+          ],
+          [
+            " ",
+            -1.237555980682373
+          ],
+          [
+            " the",
+            -2.737555980682373
+          ],
+          [
+            " covering",
+            -3.175055980682373
+          ],
+          [
+            " meeting",
+            -3.175055980682373
+          ],
+          [
+            " closing",
+            -4.237555980682373
+          ],
+          [
+            " it",
+            -5.300055980682373
+          ],
+          [
+            " traveling",
+            -8.737556457519531
+          ],
+          [
+            " $",
+            -11.675056457519531
+          ],
+          [
+            " reaching",
+            -11.831306457519531
+          ],
+          [
+            " taking",
+            -12.112556457519531
+          ],
+          [
+            " travel",
+            -12.612556457519531
+          ],
+          [
+            " travelling",
+            -12.784431457519531
+          ],
+          [
+            " together",
+            -13.159431457519531
+          ],
+          [
+            " time",
+            -13.393806457519531
+          ],
+          [
+            " crossing",
+            -13.628181457519531
+          ],
+          [
+            " catching",
+            -13.862556457519531
+          ],
+          [
+            " dividing",
+            -14.409431457519531
+          ],
+          [
+            " their",
+            -14.456306457519531
+          ],
+          [
+            " traversing",
+            -14.729743957519531
+          ]
+        ]
+      ],
+      [
+        " cover",
+        -0.11580506712198257,
+        [
+          [
+            " cover",
+            -0.11580506712198257
+          ],
+          [
+            " meet",
+            -2.365805149078369
+          ],
+          [
+            " close",
+            -4.490805149078369
+          ],
+          [
+            " need",
+            -5.990805149078369
+          ],
+          [
+            " take",
+            -6.865805149078369
+          ],
+          [
+            " travel",
+            -7.240805149078369
+          ],
+          [
+            " Cover",
+            -13.834554672241211
+          ],
+          [
+            " traverse",
+            -14.232992172241211
+          ],
+          [
+            " will",
+            -14.264242172241211
+          ],
+          [
+            " require",
+            -14.518148422241211
+          ],
+          [
+            " reach",
+            -14.584554672241211
+          ],
+          [
+            " must",
+            -15.563070297241211
+          ],
+          [
+            " reduce",
+            -15.748617172241211
+          ],
+          [
+            "meet",
+            -16.38142967224121
+          ],
+          [
+            "cover",
+            -16.38142967224121
+          ],
+          [
+            " meeting",
+            -16.52205467224121
+          ],
+          [
+            "Cover",
+            -16.60799217224121
+          ],
+          [
+            " closing",
+            -16.63142967224121
+          ],
+          [
+            "_cover",
+            -16.89705467224121
+          ],
+          [
+            " covering",
+            -16.92830467224121
+          ]
+        ]
+      ],
+      [
+        " ",
+        -0.024726316332817078,
+        [
+          [
+            " ",
+            -0.024726316332817078
+          ],
+          [
+            " the",
+            -3.712226390838623
+          ],
+          [
+            " their",
+            -17.00910186767578
+          ],
+          [
+            " $",
+            -18.53644561767578
+          ],
+          [
+            " a",
+            -19.00519561767578
+          ],
+          [
+            "300",
+            -19.32941436767578
+          ],
+          [
+            " distance",
+            -19.57160186767578
+          ],
+          [
+            " together",
+            -20.41535186767578
+          ],
+          [
+            "the",
+            -20.61847686767578
+          ],
+          [
+            " separation",
+            -20.68097686767578
+          ],
+          [
+            "<|eot|>",
+            -20.71222686767578
+          ],
+          [
+            " between",
+            -20.71222686767578
+          ],
+          [
+            " in",
+            -20.77472686767578
+          ],
+          [
+            " (",
+            -20.91535186767578
+          ],
+          [
+            " at",
+            -21.14972686767578
+          ],
+          [
+            " all",
+            -21.14972686767578
+          ],
+          [
+            "ing",
+            -21.18097686767578
+          ],
+          [
+            "<|eom|>",
+            -21.18097686767578
+          ],
+          [
+            " closing",
+            -21.22785186767578
+          ],
+          [
+            ".",
+            -21.29035186767578
+          ]
+        ]
+      ],
+      [
+        "300",
+        -1.1920928244535389e-07,
+        [
+          [
+            "300",
+            -1.1920928244535389e-07
+          ],
+          [
+            " ",
+            -17.078125
+          ],
+          [
+            "120",
+            -17.2578125
+          ],
+          [
+            "30",
+            -18.609375
+          ],
+          [
+            "200",
+            -18.625
+          ],
+          [
+            "280",
+            -18.65625
+          ],
+          [
+            "100",
+            -18.734375
+          ],
+          [
+            "3",
+            -18.984375
+          ],
+          [
+            "250",
+            -19.234375
+          ],
+          [
+            "500",
+            -19.296875
+          ],
+          [
+            "240",
+            -19.296875
+          ],
+          [
+            "150",
+            -19.296875
+          ],
+          [
+            "1",
+            -19.5625
+          ],
+          [
+            "2",
+            -19.625
+          ],
+          [
+            "600",
+            -19.65625
+          ],
+          [
+            "310",
+            -19.8125
+          ],
+          [
+            "900",
+            -19.84375
+          ],
+          [
+            "360",
+            -19.9375
+          ],
+          [
+            "320",
+            -19.9375
+          ],
+          [
+            "299",
+            -19.96875
+          ]
+        ]
+      ],
+      [
+        " km",
+        -2.3841855067985307e-07,
+        [
+          [
+            " km",
+            -2.3841855067985307e-07
+          ],
+          [
+            " \u00f7",
+            -15.8046875
+          ],
+          [
+            " /",
+            -17.5
+          ],
+          [
+            "km",
+            -17.640625
+          ],
+          [
+            "/",
+            -17.9296875
+          ],
+          [
+            " miles",
+            -18.53125
+          ],
+          [
+            "<|eot|>",
+            -18.609375
+          ],
+          [
+            " \u043a\u043c",
+            -18.84375
+          ],
+          [
+            " kg",
+            -18.90625
+          ],
+          [
+            " kilometres",
+            -18.96875
+          ],
+          [
+            " distance",
+            -19.0
+          ],
+          [
+            "<|message|>",
+            -19.09375
+          ],
+          [
+            " \\",
+            -19.359375
+          ],
+          [
+            " cm",
+            -19.515625
+          ],
+          [
+            "_km",
+            -19.53125
+          ],
+          [
+            "<|eom|>",
+            -19.65625
+          ],
+          [
+            " Km",
+            -19.6875
+          ],
+          [
+            " k",
+            -19.765625
+          ],
+          [
+            " kilometers",
+            -19.765625
+          ],
+          [
+            "\u00a0km",
+            -20.0
+          ]
+        ]
+      ],
+      [
+        " in",
+        -9.417489309271332e-06,
+        [
+          [
+            " in",
+            -9.417489309271332e-06
+          ],
+          [
+            " together",
+            -11.656259536743164
+          ],
+          [
+            " apart",
+            -15.156259536743164
+          ],
+          [
+            " /",
+            -15.937509536743164
+          ],
+          [
+            " and",
+            -16.437509536743164
+          ],
+          [
+            " after",
+            -16.617197036743164
+          ],
+          [
+            " at",
+            -16.796884536743164
+          ],
+          [
+            " relative",
+            -17.132822036743164
+          ],
+          [
+            " of",
+            -17.132822036743164
+          ],
+          [
+            "/",
+            -17.148447036743164
+          ],
+          [
+            " (",
+            -17.765634536743164
+          ],
+          [
+            " closing",
+            -17.820322036743164
+          ],
+          [
+            " jointly",
+            -17.875009536743164
+          ],
+          [
+            ",",
+            -18.145029067993164
+          ],
+          [
+            " separation",
+            -18.266244888305664
+          ],
+          [
+            " to",
+            -18.454111099243164
+          ],
+          [
+            " ",
+            -18.495126724243164
+          ],
+          [
+            " meeting",
+            -18.611337661743164
+          ],
+          [
+            " approaching",
+            -18.972665786743164
+          ],
+          [
+            ".",
+            -19.000009536743164
+          ]
+        ]
+      ],
+      [
+        " ",
+        -5.960462772236497e-07,
+        [
+          [
+            " ",
+            -5.960462772236497e-07
+          ],
+          [
+            " $",
+            -14.250000953674316
+          ],
+          [
+            " \\(",
+            -16.953125
+          ],
+          [
+            " exactly",
+            -17.296875
+          ],
+          [
+            "<|eom|>",
+            -19.3671875
+          ],
+          [
+            " the",
+            -19.54296875
+          ],
+          [
+            " a",
+            -19.7734375
+          ],
+          [
+            " two",
+            -19.90234375
+          ],
+          [
+            " about",
+            -20.546875
+          ],
+          [
+            " in",
+            -20.75
+          ],
+          [
+            " (",
+            -20.796875
+          ],
+          [
+            "<|eot|>",
+            -20.9609375
+          ],
+          [
+            " **",
+            -21.125
+          ],
+          [
+            " half",
+            -21.171875
+          ],
+          [
+            " only",
+            -21.515625
+          ],
+          [
+            " hours",
+            -21.515625
+          ],
+          [
+            " at",
+            -21.671875
+          ],
+          [
+            " of",
+            -21.796875
+          ],
+          [
+            " one",
+            -21.890625
+          ],
+          [
+            " and",
+            -21.90625
+          ]
+        ]
+      ],
+      [
+        "2",
+        -0.14267860352993011,
+        [
+          [
+            "2",
+            -0.14267860352993011
+          ],
+          [
+            "300",
+            -2.0176784992218018
+          ],
+          [
+            "150",
+            -13.080178260803223
+          ],
+          [
+            "3",
+            -14.361428260803223
+          ],
+          [
+            "30",
+            -15.017678260803223
+          ],
+          [
+            "120",
+            -16.04892921447754
+          ],
+          [
+            "250",
+            -16.08017921447754
+          ],
+          [
+            "180",
+            -16.28330421447754
+          ],
+          [
+            " ",
+            -16.65830421447754
+          ],
+          [
+            "330",
+            -17.13486671447754
+          ],
+          [
+            "1",
+            -17.15049171447754
+          ],
+          [
+            "20",
+            -17.61142921447754
+          ],
+          [
+            "200",
+            -17.78330421447754
+          ],
+          [
+            "600",
+            -18.10361671447754
+          ],
+          [
+            "15",
+            -18.15439796447754
+          ],
+          [
+            "350",
+            -18.26767921447754
+          ],
+          [
+            "360",
+            -18.31455421447754
+          ],
+          [
+            "320",
+            -18.58603858947754
+          ],
+          [
+            "5",
+            -18.59775733947754
+          ],
+          [
+            "10",
+            -18.73642921447754
+          ]
+        ]
+      ],
+      [
+        ".",
+        -0.000205018965061754,
+        [
+          [
+            ".",
+            -0.000205018965061754
+          ],
+          [
+            " hours",
+            -8.500205039978027
+          ],
+          [
+            "\u00bd",
+            -13.750205039978027
+          ],
+          [
+            " ",
+            -16.07832908630371
+          ],
+          [
+            "h",
+            -16.07832908630371
+          ],
+          [
+            " h",
+            -16.34395408630371
+          ],
+          [
+            " minutes",
+            -17.10176658630371
+          ],
+          [
+            ":",
+            -17.24239158630371
+          ],
+          [
+            " and",
+            -17.30489158630371
+          ],
+          [
+            " hour",
+            -17.42989158630371
+          ],
+          [
+            ",",
+            -18.74239158630371
+          ],
+          [
+            " years",
+            -18.77364158630371
+          ],
+          [
+            "\u5c0f\u65f6",
+            -19.11348533630371
+          ],
+          [
+            " km",
+            -19.37520408630371
+          ],
+          [
+            "<|start|>",
+            -19.51582908630371
+          ],
+          [
+            " full",
+            -19.64082908630371
+          ],
+          [
+            "<|eom|>",
+            -19.75020408630371
+          ],
+          [
+            "$\\",
+            -19.75020408630371
+          ],
+          [
+            " feet",
+            -19.82051658630371
+          ],
+          [
+            " horas",
+            -20.04707908630371
+          ]
+        ]
+      ],
+      [
+        "5",
+        0.0,
+        [
+          [
+            "5",
+            0.0
+          ],
+          [
+            "50",
+            -16.8203125
+          ],
+          [
+            "25",
+            -18.65234375
+          ],
+          [
+            " ",
+            -20.0
+          ],
+          [
+            "<|message|>",
+            -20.265625
+          ],
+          [
+            " hours",
+            -20.265625
+          ],
+          [
+            "<|eom|>",
+            -20.5
+          ],
+          [
+            "<|eot|>",
+            -20.640625
+          ],
+          [
+            "75",
+            -21.015625
+          ],
+          [
+            "33",
+            -21.578125
+          ],
+          [
+            "55",
+            -21.75
+          ],
+          [
+            "45",
+            -21.875
+          ],
+          [
+            "\u2075",
+            -21.90625
+          ],
+          [
+            "30",
+            -22.0625
+          ],
+          [
+            "51",
+            -22.15625
+          ],
+          [
+            "49",
+            -22.15625
+          ],
+          [
+            "47",
+            -22.15625
+          ],
+          [
+            " Hours",
+            -22.15625
+          ],
+          [
+            "43",
+            -22.1875
+          ],
+          [
+            "53",
+            -22.3125
+          ]
+        ]
+      ],
+      [
+        " hours",
+        0.0,
+        [
+          [
+            " hours",
+            0.0
+          ],
+          [
+            " h",
+            -17.307373046875
+          ],
+          [
+            " Hours",
+            -17.85546875
+          ],
+          [
+            "<|eot|>",
+            -18.4609375
+          ],
+          [
+            " minutes",
+            -18.7421875
+          ],
+          [
+            "hours",
+            -19.375
+          ],
+          [
+            "_hours",
+            -19.421875
+          ],
+          [
+            "Hours",
+            -19.875
+          ],
+          [
+            "\u5c0f\u65f6",
+            -19.921875
+          ],
+          [
+            " hour",
+            -19.921875
+          ],
+          [
+            " horas",
+            -19.96875
+          ],
+          [
+            " years",
+            -20.34375
+          ],
+          [
+            ",",
+            -20.6875
+          ],
+          [
+            " seconds",
+            -21.34375
+          ],
+          [
+            " Stunden",
+            -21.5
+          ],
+          [
+            "h",
+            -21.59375
+          ],
+          [
+            " km",
+            -21.875
+          ],
+          [
+            " timmar",
+            -22.125
+          ],
+          [
+            "\u202f",
+            -22.21875
+          ],
+          [
+            " hous",
+            -22.25
+          ]
+        ]
+      ],
+      [
+        " after",
+        -0.684188187122345,
+        [
+          [
+            " after",
+            -0.684188187122345
+          ],
+          [
+            ",",
+            -0.809188187122345
+          ],
+          [
+            " from",
+            -3.4341881275177
+          ],
+          [
+            ".",
+            -4.059188365936279
+          ],
+          [
+            " starting",
+            -7.309188365936279
+          ],
+          [
+            " and",
+            -9.340437889099121
+          ],
+          [
+            " (",
+            -12.559187889099121
+          ],
+          [
+            "<|eot|>",
+            -12.981062889099121
+          ],
+          [
+            " to",
+            -13.965437889099121
+          ],
+          [
+            "Starting",
+            -14.059187889099121
+          ],
+          [
+            "after",
+            -14.652937889099121
+          ],
+          [
+            " by",
+            -15.027937889099121
+          ],
+          [
+            " for",
+            -15.512312889099121
+          ],
+          [
+            ":",
+            -15.926375389099121
+          ],
+          [
+            " departing",
+            -16.379501342773438
+          ],
+          [
+            ";",
+            -16.579696655273438
+          ],
+          [
+            " Starting",
+            -16.625595092773438
+          ],
+          [
+            ".\n\n",
+            -16.672470092773438
+          ],
+          [
+            " arriving",
+            -16.702743530273438
+          ],
+          [
+            ".\n",
+            -16.904403686523438
+          ]
+        ]
+      ],
+      [
+        " ",
+        -0.000533795915544033,
+        [
+          [
+            " ",
+            -0.000533795915544033
+          ],
+          [
+            " starting",
+            -7.813033580780029
+          ],
+          [
+            " departing",
+            -9.375534057617188
+          ],
+          [
+            " the",
+            -10.125534057617188
+          ],
+          [
+            " their",
+            -12.906784057617188
+          ],
+          [
+            " leaving",
+            -13.250534057617188
+          ],
+          [
+            " departure",
+            -16.203659057617188
+          ],
+          [
+            " a",
+            -17.813034057617188
+          ],
+          [
+            "09",
+            -18.895065307617188
+          ],
+          [
+            " beginning",
+            -19.102096557617188
+          ],
+          [
+            " meeting",
+            -19.844284057617188
+          ],
+          [
+            "depart",
+            -19.875534057617188
+          ],
+          [
+            " start",
+            -19.891159057617188
+          ],
+          [
+            " stopping",
+            -20.219284057617188
+          ],
+          [
+            "starting",
+            -20.281784057617188
+          ],
+          [
+            "the",
+            -20.453659057617188
+          ],
+          [
+            " arriving",
+            -20.500534057617188
+          ],
+          [
+            " joining",
+            -20.734909057617188
+          ],
+          [
+            " setting",
+            -20.813034057617188
+          ],
+          [
+            " an",
+            -21.109909057617188
+          ]
+        ]
+      ],
+      [
+        "09",
+        -6.198863957251888e-06,
+        [
+          [
+            "09",
+            -6.198863957251888e-06
+          ],
+          [
+            "9",
+            -12.000005722045898
+          ],
+          [
+            "08",
+            -18.5937557220459
+          ],
+          [
+            "11",
+            -18.8281307220459
+          ],
+          [
+            "090",
+            -19.9375057220459
+          ],
+          [
+            "07",
+            -19.9687557220459
+          ],
+          [
+            "<|eot|>",
+            -20.0156307220459
+          ],
+          [
+            " ",
+            -20.5312557220459
+          ],
+          [
+            "10",
+            -20.8437557220459
+          ],
+          [
+            "12",
+            -20.9687557220459
+          ],
+          [
+            "109",
+            -21.0937557220459
+          ],
+          [
+            "",
+            -21.4062557220459
+          ],
+          [
+            "06",
+            -21.5312557220459
+          ],
+          [
+            "<|eom|>",
+            -21.5312557220459
+          ],
+          [
+            "21",
+            -22.0937557220459
+          ],
+          [
+            "13",
+            -22.1875057220459
+          ],
+          [
+            "05",
+            -22.4062557220459
+          ],
+          [
+            "00",
+            -22.5000057220459
+          ],
+          [
+            "19",
+            -22.5000057220459
+          ],
+          [
+            "90",
+            -22.5000057220459
+          ]
+        ]
+      ],
+      [
+        ":",
+        0.0,
+        [
+          [
+            ":",
+            0.0
+          ],
+          [
+            ".",
+            -18.1875
+          ],
+          [
+            "<|message|>",
+            -18.859375
+          ],
+          [
+            "<|start|>",
+            -19.5625
+          ],
+          [
+            "<|eot|>",
+            -19.96875
+          ],
+          [
+            "\u0000",
+            -20.46875
+          ],
+          [
+            ",",
+            -20.6875
+          ],
+          [
+            "00",
+            -20.6875
+          ],
+          [
+            "{:",
+            -21.09375
+          ],
+          [
+            "&#",
+            -21.1875
+          ],
+          [
+            "\u0589",
+            -21.1875
+          ],
+          [
+            " ",
+            -21.375
+          ],
+          [
+            " :",
+            -21.6875
+          ],
+          [
+            "",
+            -21.9375
+          ],
+          [
+            "\u02d0",
+            -22.0
+          ],
+          [
+            "\\:",
+            -22.09375
+          ],
+          [
+            "_",
+            -22.25
+          ],
+          [
+            "\\\\",
+            -22.4375
+          ],
+          [
+            " hours",
+            -22.53125
+          ],
+          [
+            "%",
+            -22.53125
+          ]
+        ]
+      ],
+      [
+        "00",
+        0.0,
+        [
+          [
+            "00",
+            0.0
+          ],
+          [
+            "30",
+            -16.9921875
+          ],
+          [
+            "<|eot|>",
+            -18.7578125
+          ],
+          [
+            "OO",
+            -19.640625
+          ],
+          [
+            " ",
+            -19.875
+          ],
+          [
+            "10",
+            -21.21875
+          ],
+          [
+            "01",
+            -21.25
+          ],
+          [
+            "20",
+            -21.4375
+          ],
+          [
+            "\u06f0\u06f0",
+            -21.625
+          ],
+          [
+            "05",
+            -21.78125
+          ],
+          [
+            "03",
+            -21.84375
+          ],
+          [
+            "15",
+            -21.90625
+          ],
+          [
+            "0",
+            -21.9375
+          ],
+          [
+            "XX",
+            -22.09375
+          ],
+          [
+            "<|eom|>",
+            -22.09375
+          ],
+          [
+            "45",
+            -22.09375
+          ],
+          [
+            "40",
+            -22.125
+          ],
+          [
+            "oo",
+            -22.25
+          ],
+          [
+            "55",
+            -22.40625
+          ],
+          [
+            "000",
+            -22.4375
+          ]
+        ]
+      ],
+      [
+        ".",
+        -0.0005160430446267128,
+        [
+          [
+            ".",
+            -0.0005160430446267128
+          ],
+          [
+            ",",
+            -7.625515937805176
+          ],
+          [
+            "<|eot|>",
+            -10.625515937805176
+          ],
+          [
+            " at",
+            -13.219265937805176
+          ],
+          [
+            " and",
+            -13.656765937805176
+          ],
+          [
+            ".\n",
+            -14.563015937805176
+          ],
+          [
+            " to",
+            -15.703640937805176
+          ],
+          [
+            ".\n\n",
+            -16.000516891479492
+          ],
+          [
+            ".\"",
+            -16.906766891479492
+          ],
+          [
+            " (",
+            -17.445829391479492
+          ],
+          [
+            " meeting",
+            -17.469266891479492
+          ],
+          [
+            " for",
+            -17.578641891479492
+          ],
+          [
+            ".**",
+            -18.094266891479492
+          ],
+          [
+            " meet",
+            -18.195829391479492
+          ],
+          [
+            " departure",
+            -18.313016891479492
+          ],
+          [
+            ".]",
+            -18.383329391479492
+          ],
+          [
+            " .",
+            -18.422391891479492
+          ],
+          [
+            ".*",
+            -18.574735641479492
+          ],
+          [
+            ".$$",
+            -18.578641891479492
+          ],
+          [
+            ".\n\n\n",
+            -18.660673141479492
+          ]
+        ]
+      ],
+      [
+        "<|eot|>",
+        0.0,
+        [
+          [
+            "<|eot|>",
+            0.0
+          ],
+          [
+            "",
+            -18.93017578125
+          ],
+          [
+            " ```",
+            -19.486328125
+          ],
+          [
+            "```",
+            -20.078125
+          ],
+          [
+            " $$",
+            -21.875
+          ],
+          [
+            "***",
+            -21.953125
+          ],
+          [
+            " Wait",
+            -21.96875
+          ],
+          [
+            "<|message|>",
+            -22.140625
+          ],
+          [
+            " ##",
+            -22.53125
+          ],
+          [
+            " \n",
+            -22.71875
+          ],
+          [
+            "\u3010",
+            -22.75
+          ],
+          [
+            " ",
+            -23.03125
+          ],
+          [
+            "  ",
+            -23.25
+          ],
+          [
+            "0",
+            -23.3125
+          ],
+          [
+            "847",
+            -23.40625
+          ],
+          [
+            "  \n",
+            -23.40625
+          ],
+          [
+            "",
+            -23.40625
+          ],
+          [
+            "$$",
+            -23.40625
+          ],
+          [
+            "123",
+            -23.5625
+          ],
+          [
+            " \u2713",
+            -23.625
+          ]
+        ]
+      ]
+    ]
+  }
+}

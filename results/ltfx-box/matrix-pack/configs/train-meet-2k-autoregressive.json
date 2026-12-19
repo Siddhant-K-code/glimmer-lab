@@ -1,0 +1,22 @@
+{
+  "run_id": "train-meet-2k-autoregressive",
+  "command": [
+    "llmtracefx-optimizer",
+    "collect-mlx",
+    "--run-id",
+    "train-meet-2k-autoregressive",
+    "--model-path",
+    "<TARGET_MODEL_PATH>",
+    "--model-id",
+    "muse-glimmer-1.5",
+    "--prompt-file",
+    "/home/riftuser/lab/ltfx/matrix-pack/prompts/train-meet-2k.txt",
+    "--output-dir",
+    "/home/riftuser/lab/ltfx/matrix-pack/runs/train-meet-2k-autoregressive",
+    "--max-tokens",
+    "2048"
+  ],
+  "results_dir": "/home/riftuser/lab/ltfx/matrix-pack/runner/train-meet-2k-autoregressive",
+  "warmup_repetitions": 0,
+  "measured_repetitions": 1
+}

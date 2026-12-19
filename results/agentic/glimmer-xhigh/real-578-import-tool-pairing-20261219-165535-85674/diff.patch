@@ -1,0 +1,640 @@
+diff --git a/repro_import.py b/repro_import.py
+new file mode 100644
+index 0000000..d647b75
+--- /dev/null
++++ b/repro_import.py
+@@ -0,0 +1,20 @@
++import json, tempfile, os, sys
++sys.path.insert(0, "src")
++sys.path.insert(0, "tests")
++import _no_telemetry
++from agent_trace.store import TraceStore
++from agent_trace.jsonl_import import import_jsonl
++from agent_trace.otlp import session_to_otlp_genai
++tmp=tempfile.mkdtemp(); store=TraceStore(tmp)
++lines=[
++ {"type":"user","sessionId":"repro1","timestamp":"2026-01-01T00:00:00Z","uuid":"u1","message":{"role":"user","content":"find py"}},
++ {"type":"assistant","sessionId":"repro1","timestamp":"2026-01-01T00:00:01Z","uuid":"a1","message":{"id":"m1","role":"assistant","model":"claude-sonnet-4","content":[{"type":"tool_use","id":"toolu_1","name":"Glob","input":{"pattern":"x.py"}}],"usage":{"input_tokens":10,"output_tokens":5}}},
++ {"type":"user","sessionId":"repro1","timestamp":"2026-01-01T00:00:03Z","uuid":"u2","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_1","content":"a.py"}]}},
++ {"type":"assistant","sessionId":"repro1","timestamp":"2026-01-01T00:00:04Z","uuid":"a2","message":{"id":"m2","role":"assistant","model":"claude-sonnet-4","content":[{"type":"text","text":"one file"}],"usage":{"input_tokens":10,"output_tokens":5}}},
++]
++p=os.path.join(tmp,"s.jsonl"); open(p,"w").write("\n".join(json.dumps(x) for x in lines)+"\n")
++sid=import_jsonl(p, store=store)
++for e in store.load_events(sid): print(e.event_type, e.event_id, e.parent_id, e.duration_ms, e.data)
++payload=session_to_otlp_genai(store.load_meta(sid), store.load_events(sid))
++for s in payload["resourceSpans"][0]["scopeSpans"][0]["spans"]:
++    print(s["name"], s["startTimeUnixNano"], s["endTimeUnixNano"], {a["key"]:a["value"] for a in s["attributes"] if a["key"] in ("gen_ai.tool.name","gen_ai.tool.call.id","gen_ai.tool.call.result")})
+diff --git a/src/agent_trace/jsonl_import.py b/src/agent_trace/jsonl_import.py
+index af8124a..122a14c 100755
+--- a/src/agent_trace/jsonl_import.py
++++ b/src/agent_trace/jsonl_import.py
+@@ -22,6 +22,7 @@ from pathlib import Path
+ from typing import Any, Iterator
+ 
+ from .models import EventType, SessionMeta, TraceEvent, usable_number, usable_time
++from .pairing import link_response
+ from .redact import redact_data
+ from .store import TraceStore, resolve_trace_dir, validate_session_id
+ from .transcript_import import transcript_format
+@@ -495,6 +496,11 @@ def _import_jsonl(
+     redacted_events: list[TraceEvent] = []
+     pending_compaction: set[str] = set()
+     pending_context: dict[str, str] = {}
++    # Tool calls not yet answered, keyed by the transcript ``tool_use`` ID.
++    # A ``tool_result`` pops its call here so it pairs once, with the
++    # ``parent_id`` and duration the recorders set (see pairing.link_response);
++    # a result whose ID matches no call stays unpaired.
++    pending_tool_calls: dict[str, TraceEvent] = {}
+ 
+     # Claude Code writes one line per content block of a response, and each
+     # line repeats the response's usage. Count it once, on the last line.
+@@ -573,17 +579,34 @@ def _import_jsonl(
+                 for tr in tool_results:
+                     _c, hit = _redact_text(tr["content"], store.redact)
+                     preview = (_c[:2000] + "..." if len(_c) > 2000 else _c) if _c else ""
++                    call = (
++                        pending_tool_calls.pop(tr["tool_use_id"], None)
++                        if isinstance(tr["tool_use_id"], str) and tr["tool_use_id"]
++                        else None
++                    )
++                    result_data: dict[str, Any] = {
++                        "tool_use_id": tr["tool_use_id"],
++                        "content_preview": preview,
++                        **({"is_error": True} if tr["is_error"] else {}),
++                        **provenance,
++                    }
++                    if preview:
++                        # ``result`` is the key the exporters read, as the
++                        # hooks store it; ``content_preview`` stays for
++                        # readers that already use it.
++                        result_data["result"] = preview
++                    if call is not None:
++                        call_name = call.data.get("tool_name")
++                        if isinstance(call_name, str) and call_name:
++                            result_data["tool_name"] = call_name
+                     event = TraceEvent(
+                         event_type=EventType.TOOL_RESULT,
+                         timestamp=ts,
+                         session_id=meta.session_id,
+-                        data={
+-                            "tool_use_id": tr["tool_use_id"],
+-                            "content_preview": preview,
+-                            **({"is_error": True} if tr["is_error"] else {}),
+-                            **provenance,
+-                        },
++                        data=result_data,
+                     )
++                    if call is not None:
++                        link_response(event, call.event_id, call.timestamp)
+                     if hit:
+                         redacted_events.append(event)
+                     events.append(event)
+@@ -658,6 +681,11 @@ def _import_jsonl(
+                         "request_id": tc["id"],
+                         **provenance,
+                     }
++                    if isinstance(tc["id"], str) and tc["id"]:
++                        # The provider's tool-call ID, as the hooks record it;
++                        # a later ``tool_result`` pairs by it. ``request_id``
++                        # keeps the same value for readers that use it.
++                        tool_data["tool_use_id"] = tc["id"]
+                     caller = tc.get("caller", {})
+                     if isinstance(caller, dict) and caller.get("type"):
+                         tool_data["caller_type"] = caller["type"]
+@@ -675,6 +703,8 @@ def _import_jsonl(
+                     )
+                     events.append(event)
+                     meta.tool_calls += 1
++                    if isinstance(tc["id"], str) and tc["id"]:
++                        pending_tool_calls[tc["id"]] = event
+ 
+             # Log assistant text whenever present, including messages that also
+             # contain tool calls (Claude Code often emits reasoning text alongside
+diff --git a/src/agent_trace/otlp.py b/src/agent_trace/otlp.py
+index 0d8c26e..8b839a8 100644
+--- a/src/agent_trace/otlp.py
++++ b/src/agent_trace/otlp.py
+@@ -678,6 +678,46 @@ def _tool_error_type(event: TraceEvent) -> str:
+     )
+ 
+ 
++def _tool_call_id(
++    call_event: TraceEvent | None, event: TraceEvent | None = None,
++) -> str:
++    """Return the provider tool-call ID, else the agent-strace event ID.
++
++    Hooks and ``import`` record the provider's ID as ``tool_use_id`` on the
++    call and its result, so a tool span names the ID the model and the
++    transcript use. Sessions without one keep the event ID, as before.
++    """
++    for candidate in (call_event, event):
++        if candidate is not None and isinstance(candidate.data, Mapping):
++            value = candidate.data.get("tool_use_id")
++            if isinstance(value, str) and value:
++                return value
++    fallback = call_event if call_event is not None else event
++    return event_id_of(fallback) if fallback is not None else ""
++
++
++def _tool_result_text(event: TraceEvent) -> Any:
++    """Return a tool result's text, from ``result`` or ``content_preview``.
++
++    ``result`` is the key the hooks store. ``import`` stored the text only
++    as ``content_preview`` until it also wrote ``result``, and other
++    capture paths record a preview only; both name the result.
++    """
++    if isinstance(event.data, Mapping):
++        return event.data.get("result") or event.data.get("content_preview") or ""
++    return ""
++
++
++def _tool_result_failed(event: TraceEvent) -> bool:
++    """Return whether a ``tool_result`` recorded a failed tool call.
++
++    Claude Code marks a failed result ``is_error: true`` and the import
++    keeps the flag on the result event, so it exports as a failed tool
++    span, like a hook-recorded failure (an ``error`` event).
++    """
++    return isinstance(event.data, Mapping) and event.data.get("is_error") is True
++
++
+ def _outcome_event(event: TraceEvent) -> TraceEvent:
+     """Return ``event`` with object data and a number timestamp.
+ 
+@@ -1321,7 +1361,7 @@ def session_to_otlp(
+             span_attrs = {
+                 _SEMCONV_TOOL_NAME: tool_name,
+                 _SEMCONV_OP: "tool.call",
+-                _SEMCONV_TOOL_CALL_ID: event_id_of(call_event if call_event else event),
++                _SEMCONV_TOOL_CALL_ID: _tool_call_id(call_event, event),
+             }
+             if call_event:
+                 args = object_field(call_event.data, "arguments", {})
+@@ -1329,11 +1369,11 @@ def session_to_otlp(
+                     for k, v in args.items():
+                         span_attrs[f"tool.input.{k}"] = str(v)[:200]
+ 
+-            result = event.data.get("result", "")
++            result = _tool_result_text(event)
+             if result:
+                 span_attrs["tool.output"] = str(result)[:500]
+ 
+-            child_spans.append(retry_links.add({
++            span: dict = {
+                 "traceId": trace_id,
+                 "spanId": span_id_of(call_event if call_event else event),
+                 "parentSpanId": root_span_id,
+@@ -1343,7 +1383,14 @@ def session_to_otlp(
+                 "endTimeUnixNano": _ts_to_nanos(span_start + duration_ns / 1_000_000_000),
+                 "attributes": _make_attributes(span_attrs),
+                 "status": {"code": 0},  # STATUS_CODE_UNSET
+-            }, call_event, event))
++            }
++            if _tool_result_failed(event):
++                # A failed result exports like a hook-recorded failure.
++                span["status"] = {"code": 2, "message": str(result)[:200]}
++                span["events"] = [_make_event("exception", event.timestamp, {
++                    "exception.message": str(result)[:500],
++                })]
++            child_spans.append(retry_links.add(span, call_event, event))
+ 
+         elif event.event_type == EventType.ERROR:
+             # An error linked to an LLM request ends that request. The classic
+@@ -1374,7 +1421,7 @@ def session_to_otlp(
+                 span_attrs = {
+                     _SEMCONV_TOOL_NAME: tool_name,
+                     _SEMCONV_OP: "tool.call",
+-                    _SEMCONV_TOOL_CALL_ID: event_id_of(call_event if call_event else event),
++                    _SEMCONV_TOOL_CALL_ID: _tool_call_id(call_event, event),
+                     "tool.name": tool_name,
+                 }
+             if error_msg:
+@@ -1460,7 +1507,7 @@ def session_to_otlp(
+             "attributes": _make_attributes({
+                 _SEMCONV_TOOL_NAME: tool_name,
+                 _SEMCONV_OP: "tool.call",
+-                _SEMCONV_TOOL_CALL_ID: event_id_of(call_event),
++                _SEMCONV_TOOL_CALL_ID: _tool_call_id(call_event),
+                 "tool.name": tool_name,
+                 **{f"tool.input.{k}": str(v)[:200] for k, v in object_field(call_event.data, "arguments", {}).items()},
+             }),
+@@ -1889,19 +1936,22 @@ def session_to_otlp_genai(
+             span_start = call_event.timestamp if call_event else event.timestamp
+             duration_ns = _duration_to_nanos(event.duration_ms)
+ 
++            failed = _tool_result_failed(event)
+             tool_attrs: dict = {
+                 _SEMCONV_TOOL_NAME: tool_name,
+                 _SEMCONV_OP: _OP_EXECUTE_TOOL,
+-                _SEMCONV_TOOL_CALL_ID: event_id_of(call_event if call_event else event),
++                _SEMCONV_TOOL_CALL_ID: _tool_call_id(call_event, event),
+                 _OI_SPAN_KIND: "TOOL",
+                 _OI_SESSION_ID: meta.session_id,
+                 **_conversation_attributes(meta),
+                 _OI_TOOL_NAME: tool_name,
+             }
++            if failed:
++                tool_attrs[_SEMCONV_ERROR_TYPE] = _tool_error_type(event)
+             if call_event:
+                 tool_attrs.update(_tool_input_attributes(call_event.data.get("arguments", {})))
+                 tool_attrs.update(_event_trace_attributes(call_event, "request"))
+-            result = event.data.get("result", "")
++            result = _tool_result_text(event)
+             if result:
+                 tool_attrs["gen_ai.tool.output"] = str(result)[:500]
+                 output_value, output_mime = _io_value(result, _TOOL_RESULT_LIMIT)
+@@ -1913,7 +1963,7 @@ def session_to_otlp_genai(
+             tool_attrs.update(_event_trace_attributes(event, "response"))
+             tool_attrs["metadata"] = _openinference_metadata(tool_attrs)
+ 
+-            child_spans.append(retry_links.add({
++            span: dict = {
+                 "traceId": trace_id,
+                 "spanId": span_id_of(call_event if call_event else event),
+                 "parentSpanId": root_span_id,
+@@ -1925,7 +1975,25 @@ def session_to_otlp_genai(
+                 ),
+                 "attributes": _make_attributes(tool_attrs),
+                 "status": {"code": 0},  # STATUS_CODE_UNSET
+-            }, call_event, event))
++            }
++            if failed:
++                # A failed result exports like a hook-recorded failure: an
++                # ERROR span with error.type and an exception event, and
++                # the result text as the error message.
++                span["status"] = (
++                    {"code": 2, "message": str(result)[:200]} if result else {"code": 2}
++                )
++                span["events"] = [_make_event("exception", event.timestamp, {
++                    "exception.type": (
++                        str_field(event.data, "error_type")
++                        or str_field(event.data, "exception_type")
++                        or "Error"
++                    ),
++                    "exception.message": str(result)[:500],
++                    "exception.escaped": False,
++                    **_event_trace_attributes(event, "response"),
++                })]
++            child_spans.append(retry_links.add(span, call_event, event))
+ 
+         elif event.event_type == EventType.ERROR:
+             req_event = requests.match_parent(event)
+@@ -1956,7 +2024,7 @@ def session_to_otlp_genai(
+             error_attrs: dict[str, Any] = {
+                 _SEMCONV_TOOL_NAME: tool_name,
+                 _SEMCONV_OP: _OP_EXECUTE_TOOL,
+-                _SEMCONV_TOOL_CALL_ID: event_id_of(call_event if call_event else event),
++                _SEMCONV_TOOL_CALL_ID: _tool_call_id(call_event, event),
+                 _SEMCONV_ERROR_TYPE: error_type,
+                 _OI_SPAN_KIND: "TOOL",
+                 _OI_SESSION_ID: meta.session_id,
+@@ -2030,7 +2098,7 @@ def session_to_otlp_genai(
+         tool_attrs: dict[str, Any] = {
+             _SEMCONV_TOOL_NAME: tool_name,
+             _SEMCONV_OP: _OP_EXECUTE_TOOL,
+-            _SEMCONV_TOOL_CALL_ID: event_id_of(call_event),
++            _SEMCONV_TOOL_CALL_ID: _tool_call_id(call_event),
+             _OI_SPAN_KIND: "TOOL",
+             _OI_SESSION_ID: meta.session_id,
+             **_conversation_attributes(meta),
+diff --git a/src/agent_trace/session_outcome.py b/src/agent_trace/session_outcome.py
+index 3c07cb8..500a81a 100644
+--- a/src/agent_trace/session_outcome.py
++++ b/src/agent_trace/session_outcome.py
+@@ -104,6 +104,10 @@ def _tool_signature(event: TraceEvent) -> bytes:
+ 
+ def _result_failed(event: TraceEvent) -> bool:
+     data = event.data
++    if data.get("is_error") is True:
++        # Claude Code marks a failed tool result this way; the import
++        # keeps the flag on the ``tool_result`` event.
++        return True
+     if data.get("success") is False or data.get("ok") is False:
+         return True
+     exit_code = data.get("exit_code")
+diff --git a/tests/test_jsonl_import.py b/tests/test_jsonl_import.py
+index c2f7b75..75cf134 100644
+--- a/tests/test_jsonl_import.py
++++ b/tests/test_jsonl_import.py
+@@ -25,7 +25,12 @@ from agent_trace import jsonl_import
+ from agent_trace.cost import build_provider_cost_report, estimate_cost
+ from agent_trace.jsonl_import import cmd_import, discover_claude_sessions, import_jsonl
+ from agent_trace.models import EventType
+-from agent_trace.otlp import _ts_to_nanos, session_to_otlp, session_to_otlp_genai
++from agent_trace.otlp import (
++    _to_span_id,
++    _ts_to_nanos,
++    session_to_otlp,
++    session_to_otlp_genai,
++)
+ from agent_trace.store import TraceStore
+ from agent_trace.tenancy import delete_tenant_data, enumerate_trace_stores
+ from agent_trace.validation import validate_trace_directory
+@@ -1434,5 +1439,185 @@ class TestImportedModelUsage(unittest.TestCase):
+                 self.assertEqual([e["name"] for e in root["events"]].count(root_event), 2)
+ 
+ 
++class TestImportedToolPairing(unittest.TestCase):
++    """An imported ``tool_result`` pairs with its ``tool_use`` call by ID."""
++
++    def setUp(self):
++        tmp = tempfile.TemporaryDirectory()
++        self.addCleanup(tmp.cleanup)
++        self.tmp = Path(tmp.name)
++        self.store = TraceStore(str(self.tmp / "trace"), use_workspace_env=False)
++
++    def _import(self, lines):
++        path = self.tmp / "session.jsonl"
++        path.write_text("".join(json.dumps(line) + "\n" for line in lines))
++        with contextlib.redirect_stderr(io.StringIO()):
++            return import_jsonl(str(path), store=self.store)
++
++    def _spans(self, sid, convert):
++        payload = convert(self.store.load_meta(sid), self.store.load_events(sid))
++        return payload["resourceSpans"][0]["scopeSpans"][0]["spans"]
++
++    @staticmethod
++    def _prompt(ts="2026-01-01T10:00:00.000Z", uuid="u1"):
++        return {"type": "user", "uuid": uuid, "sessionId": "imp1",
++                "timestamp": ts, "message": {"role": "user", "content": "find py"}}
++
++    @staticmethod
++    def _result(ts, uuid, tool_use_id, content, is_error=False):
++        block = {"type": "tool_result", "tool_use_id": tool_use_id, "content": content}
++        if is_error:
++            block["is_error"] = True
++        return {"type": "user", "uuid": uuid, "sessionId": "imp1",
++                "timestamp": ts, "message": {"role": "user", "content": [block]}}
++
++    def _glob_transcript(self):
++        return [
++            self._prompt(),
++            _assistant_line("a1", "2026-01-01T10:00:01.000Z", "msg_1",
++                            [{"type": "tool_use", "id": "toolu_1", "name": "Glob",
++                              "input": {"pattern": "x.py"}}],
++                            {"input_tokens": 10, "output_tokens": 5}, stop_reason="tool_use"),
++            self._result("2026-01-01T10:00:03.000Z", "u2", "toolu_1",
++                         [{"type": "text", "text": "a.py"},
++                          {"type": "text", "text": "b.py"}]),
++            _assistant_line("a2", "2026-01-01T10:00:04.000Z", "msg_2",
++                            [{"type": "text", "text": "Two files."}],
++                            {"input_tokens": 10, "output_tokens": 5}, stop_reason="end_turn"),
++        ]
++
++    def test_result_pairs_with_the_call_by_tool_use_id(self):
++        sid = self._import(self._glob_transcript())
++        events = self.store.load_events(sid)
++        [call] = [e for e in events if e.event_type == EventType.TOOL_CALL]
++        [result] = [e for e in events if e.event_type == EventType.TOOL_RESULT]
++        self.assertEqual(call.data["tool_use_id"], "toolu_1")
++        self.assertEqual(call.data["request_id"], "toolu_1")
++        self.assertEqual(result.parent_id, call.event_id)
++        self.assertEqual(result.duration_ms, 2000.0)
++        self.assertEqual(result.data["tool_name"], "Glob")
++        self.assertEqual(result.data["result"], "a.py\nb.py")
++        self.assertEqual(result.data["content_preview"], "a.py\nb.py")
++
++    def test_paired_call_exports_as_one_tool_span_with_the_real_call_id(self):
++        sid = self._import(self._glob_transcript())
++        events = self.store.load_events(sid)
++        [call] = [e for e in events if e.event_type == EventType.TOOL_CALL]
++
++        tool_spans = [s for s in self._spans(sid, session_to_otlp_genai)
++                      if s["name"].startswith("execute_tool")]
++        self.assertEqual(len(tool_spans), 1)
++        [span] = tool_spans
++        self.assertEqual(span["name"], "execute_tool Glob")
++        attrs = _span_attrs(span)
++        self.assertEqual(attrs["gen_ai.tool.name"], "Glob")
++        self.assertEqual(attrs["gen_ai.tool.call.id"], "toolu_1")
++        self.assertEqual(attrs["gen_ai.tool.call.result"], "a.py\nb.py")
++        self.assertEqual(span["spanId"], _to_span_id(call.event_id))
++        self.assertEqual(
++            int(span["endTimeUnixNano"]) - int(span["startTimeUnixNano"]), 2_000_000_000,
++        )
++
++        classic = [s for s in self._spans(sid, session_to_otlp)
++                   if s["name"].startswith("tool/")]
++        self.assertEqual(len(classic), 1)
++        self.assertEqual(classic[0]["name"], "tool/Glob")
++        self.assertEqual(_span_attrs(classic[0])["gen_ai.tool.call.id"], "toolu_1")
++        self.assertEqual(_span_attrs(classic[0])["tool.output"], "a.py\nb.py")
++
++    def test_parallel_calls_pair_by_id_not_by_tool_name(self):
++        sid = self._import([
++            self._prompt(),
++            _assistant_line("a1", "2026-01-01T10:00:01.000Z", "msg_1", [
++                {"type": "tool_use", "id": "toolu_b", "name": "Bash",
++                 "input": {"command": "b"}},
++                {"type": "tool_use", "id": "toolu_a", "name": "Bash",
++                 "input": {"command": "a"}},
++            ], {"input_tokens": 10, "output_tokens": 5}, stop_reason="tool_use"),
++            self._result("2026-01-01T10:00:02.000Z", "u2", "toolu_b", "b out"),
++            self._result("2026-01-01T10:00:03.000Z", "u3", "toolu_a", "a out"),
++        ])
++        events = self.store.load_events(sid)
++        calls = {e.data["tool_use_id"]: e for e in events
++                 if e.event_type == EventType.TOOL_CALL}
++        results = {e.data["tool_use_id"]: e for e in events
++                   if e.event_type == EventType.TOOL_RESULT}
++        self.assertEqual(results["toolu_b"].parent_id, calls["toolu_b"].event_id)
++        self.assertEqual(results["toolu_b"].duration_ms, 1000.0)
++        self.assertEqual(results["toolu_a"].parent_id, calls["toolu_a"].event_id)
++        self.assertEqual(results["toolu_a"].duration_ms, 2000.0)
++
++        spans = [s for s in self._spans(sid, session_to_otlp_genai)
++                 if s["name"] == "execute_tool Bash"]
++        self.assertEqual(
++            {_span_attrs(s)["gen_ai.tool.call.id"]: _span_attrs(s)["gen_ai.tool.call.result"]
++             for s in spans},
++            {"toolu_b": "b out", "toolu_a": "a out"},
++        )
++
++    def test_result_with_no_matching_call_stays_unpaired(self):
++        sid = self._import([
++            self._prompt(),
++            self._result("2026-01-01T10:00:01.000Z", "u2", "toolu_missing", "orphan"),
++        ])
++        [result] = [e for e in self.store.load_events(sid)
++                    if e.event_type == EventType.TOOL_RESULT]
++        self.assertEqual(result.parent_id, "")
++        self.assertIsNone(result.duration_ms)
++        self.assertNotIn("tool_name", result.data)
++        self.assertEqual(result.data["tool_use_id"], "toolu_missing")
++
++    def test_second_result_for_the_same_call_stays_unpaired(self):
++        sid = self._import([
++            self._prompt(),
++            _assistant_line("a1", "2026-01-01T10:00:01.000Z", "msg_1",
++                            [{"type": "tool_use", "id": "toolu_1", "name": "Glob",
++                              "input": {"pattern": "x.py"}}],
++                            {"input_tokens": 10, "output_tokens": 5}, stop_reason="tool_use"),
++            self._result("2026-01-01T10:00:02.000Z", "u2", "toolu_1", "first"),
++            self._result("2026-01-01T10:00:03.000Z", "u3", "toolu_1", "second"),
++        ])
++        events = self.store.load_events(sid)
++        [call] = [e for e in events if e.event_type == EventType.TOOL_CALL]
++        first, second = [e for e in events if e.event_type == EventType.TOOL_RESULT]
++        self.assertEqual(first.parent_id, call.event_id)
++        self.assertEqual(second.parent_id, "")
++        self.assertIsNone(second.duration_ms)
++
++    def test_is_error_result_exports_as_a_failed_tool_span(self):
++        sid = self._import([
++            self._prompt(),
++            _assistant_line("a1", "2026-01-01T10:00:01.000Z", "msg_1",
++                            [{"type": "tool_use", "id": "toolu_err", "name": "Bash",
++                              "input": {"command": "false"}}],
++                            {"input_tokens": 10, "output_tokens": 5}, stop_reason="tool_use"),
++            self._result("2026-01-01T10:00:02.000Z", "u2", "toolu_err", "boom",
++                         is_error=True),
++        ])
++        [result] = [e for e in self.store.load_events(sid)
++                    if e.event_type == EventType.TOOL_RESULT]
++        self.assertIs(result.data["is_error"], True)
++
++        [span] = [s for s in self._spans(sid, session_to_otlp_genai)
++                  if s["name"].startswith("execute_tool")]
++        self.assertEqual(span["name"], "execute_tool Bash")
++        self.assertEqual(span["status"], {"code": 2, "message": "boom"})
++        attrs = _span_attrs(span)
++        self.assertEqual(attrs["gen_ai.tool.call.id"], "toolu_err")
++        self.assertEqual(attrs["error.type"], "_OTHER")
++        self.assertEqual(attrs["gen_ai.tool.call.result"], "boom")
++        [exception] = span["events"]
++        self.assertEqual(exception["name"], "exception")
++        exc_attrs = {a["key"]: next(iter(a["value"].values()))
++                     for a in exception["attributes"]}
++        self.assertEqual(exc_attrs["exception.message"], "boom")
++        self.assertEqual(exc_attrs["exception.type"], "Error")
++
++        [classic] = [s for s in self._spans(sid, session_to_otlp)
++                     if s["name"].startswith("tool/")]
++        self.assertEqual(classic["status"], {"code": 2, "message": "boom"})
++        self.assertEqual(classic["events"][0]["name"], "exception")
++
++
+ if __name__ == "__main__":
+     unittest.main()
+diff --git a/tests/test_otlp.py b/tests/test_otlp.py
+index 4015836..a6f0bb7 100644
+--- a/tests/test_otlp.py
++++ b/tests/test_otlp.py
+@@ -595,6 +595,26 @@ class TestToolSpanIdentity(unittest.TestCase):
+         self.assertEqual((span["name"], span["kind"]), ("error", 1))
+         self.assertEqual(_attrs(span), {"tool.name": "error", "error.message": "rate limited"})
+ 
++    def test_tool_span_uses_tool_use_id_and_content_preview(self):
++        call = self._call("call1", tool_use_id="toolu_1")
++        result = TraceEvent(event_type=EventType.TOOL_RESULT, parent_id="call1",
++                            timestamp=1002.0, duration_ms=10.0,
++                            data={"content_preview": "preview text"})
++        _, span = _classic_spans([call, result])
++        self.assertEqual(_attrs(span)["gen_ai.tool.call.id"], "toolu_1")
++        self.assertEqual(_attrs(span)["tool.output"], "preview text")
++        self.assertEqual(span["status"], {"code": 0})
++
++    def test_is_error_result_is_a_failed_tool_span(self):
++        call = self._call("call1")
++        result = TraceEvent(event_type=EventType.TOOL_RESULT, parent_id="call1",
++                            timestamp=1002.0, duration_ms=10.0,
++                            data={"tool_name": "Bash", "result": "boom", "is_error": True})
++        _, span = _classic_spans([call, result])
++        self.assertEqual(span["status"], {"code": 2, "message": "boom"})
++        self.assertEqual(_attrs(span)["tool.output"], "boom")
++        self.assertEqual([event["name"] for event in span["events"]], ["exception"])
++
+ 
+ class TestRetryLinks(unittest.TestCase):
+     """A tool call whose ``retry_of`` names an earlier call links to its span (#552)."""
+diff --git a/tests/test_otlp_genai.py b/tests/test_otlp_genai.py
+index 73d08e8..add07a3 100644
+--- a/tests/test_otlp_genai.py
++++ b/tests/test_otlp_genai.py
+@@ -546,6 +546,46 @@ class TestGenAIToolSpan(unittest.TestCase):
+         tool_span = _get_spans(payload)[1]
+         self.assertIsNotNone(_get_attr(tool_span, "gen_ai.tool.output"))
+ 
++    def test_tool_span_uses_tool_use_id_not_the_event_id(self):
++        call = TraceEvent(
++            event_type=EventType.TOOL_CALL, event_id="event-call",
++            data={"tool_name": "Bash", "arguments": {"command": "ls"},
++                  "tool_use_id": "toolu_1"},
++        )
++        result = TraceEvent(
++            event_type=EventType.TOOL_RESULT, event_id="event-result",
++            parent_id="event-call", duration_ms=10.0,
++            data={"tool_name": "Bash", "result": "ok", "tool_use_id": "toolu_1"},
++        )
++        span = _get_spans(session_to_otlp_genai(_make_meta(), [call, result]))[1]
++        self.assertEqual(_get_attr(span, "gen_ai.tool.call.id"), "toolu_1")
++
++        unmatched = TraceEvent(
++            event_type=EventType.TOOL_CALL, event_id="event-open",
++            data={"tool_name": "Open", "tool_use_id": "toolu_2"},
++        )
++        span = _get_spans(session_to_otlp_genai(_make_meta(), [unmatched]))[1]
++        self.assertEqual(_get_attr(span, "gen_ai.tool.call.id"), "toolu_2")
++
++    def test_tool_span_reads_a_result_stored_as_content_preview(self):
++        call, result = self._make_tool_pair()
++        result.data = {"tool_name": "Bash", "content_preview": "preview text"}
++        span = _get_spans(session_to_otlp_genai(_make_meta(), [call, result]))[1]
++        self.assertEqual(_get_attr(span, "gen_ai.tool.call.result"), "preview text")
++        self.assertEqual(_get_attr(span, "gen_ai.tool.output"), "preview text")
++
++    def test_is_error_result_is_a_failed_tool_span(self):
++        call, result = self._make_tool_pair()
++        result.data = {"tool_name": "Bash", "result": "boom", "is_error": True}
++        span = _get_spans(session_to_otlp_genai(_make_meta(), [call, result]))[1]
++        self.assertEqual(span["status"], {"code": 2, "message": "boom"})
++        self.assertEqual(_get_attr(span, "error.type"), "_OTHER")
++        self.assertEqual(_get_attr(span, "gen_ai.tool.call.result"), "boom")
++        [exception] = span["events"]
++        self.assertEqual(exception["name"], "exception")
++        self.assertEqual(_get_attr(exception, "exception.message"), "boom")
++        self.assertEqual(_get_attr(exception, "exception.type"), "Error")
++
+ 
+ class TestGenAISpanStatus(unittest.TestCase):
+     """Successful spans leave status UNSET; only failures set ERROR.
+diff --git a/tests/test_session_outcome.py b/tests/test_session_outcome.py
+index 28ccc87..1e30d30 100644
+--- a/tests/test_session_outcome.py
++++ b/tests/test_session_outcome.py
+@@ -89,6 +89,35 @@ class TestRecoveryFollowsLastOutcome(unittest.TestCase):
+         analysis, summary = self._summary(["fail", "ok", "fail", "ok"])
+         self.assertEqual(summary.recovered_operation_count, 1)
+         self.assertEqual(summary.unresolved_failed_operation_count, 0)
++
++    def test_is_error_result_is_a_failure(self):
++        # Claude Code marks a failed result ``is_error: true`` and the
++        # import keeps the flag on the paired ``tool_result`` event.
++        def session(outcomes):
++            events = []
++            for number, failed in enumerate(outcomes):
++                call_id = f"c{number}"
++                ts = 1001.0 + number * 2
++                events.append(TraceEvent(
++                    event_type=EventType.TOOL_CALL, event_id=call_id, timestamp=ts,
++                    data={"tool_name": "Bash", "command": "make test"},
++                ))
++                events.append(TraceEvent(
++                    event_type=EventType.TOOL_RESULT, parent_id=call_id,
++                    timestamp=ts + 1,
++                    data={"tool_name": "Bash", "result": "boom" if failed else "ok",
++                          **({"is_error": True} if failed else {})},
++                ))
++            return events
++
++        analysis = behavior_analysis(session([True]))
++        self.assertEqual(analysis.summary.failed_operation_count, 1)
++        self.assertEqual(analysis.summary.unresolved_failed_operation_count, 1)
++        self.assertEqual(analysis.unresolved_failures, (1,))
++
++        analysis = behavior_analysis(session([True, False]))
++        self.assertEqual(analysis.summary.recovered_operation_count, 1)
++        self.assertEqual(analysis.summary.unresolved_failed_operation_count, 0)
+         self.assertEqual(analysis.unresolved_failures, ())
+ 
+ 

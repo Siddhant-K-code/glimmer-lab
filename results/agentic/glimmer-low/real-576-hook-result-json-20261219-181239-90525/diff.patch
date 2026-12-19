@@ -1,0 +1,149 @@
+diff --git a/src/agent_trace/hooks.py b/src/agent_trace/hooks.py
+index e9ba9ee..f8de498 100644
+--- a/src/agent_trace/hooks.py
++++ b/src/agent_trace/hooks.py
+@@ -1309,6 +1309,27 @@ def handle_file_write(input_data: dict, provider: str = "claude") -> None:
+     )
+ 
+ 
++def _tool_output_text(tool_output: object) -> str:
++    """Return tool output as readable text, never a Python repr."""
++    if isinstance(tool_output, dict):
++        # Bash-shaped responses: store the streams, as import does.
++        streams = [
++            tool_output[key]
++            for key in ("stdout", "stderr", "output")
++            if isinstance(tool_output.get(key), str)
++        ]
++        if streams:
++            return "\n".join(stream for stream in streams if stream)
++        # Claude Code Read responses nest the file text under file.content.
++        file = tool_output.get("file")
++        if isinstance(file, dict) and isinstance(file.get("content"), str):
++            return file["content"]
++        return json.dumps(tool_output, ensure_ascii=False, separators=(",", ":"))
++    if isinstance(tool_output, list):
++        return json.dumps(tool_output, ensure_ascii=False, separators=(",", ":"))
++    return tool_output if isinstance(tool_output, str) else str(tool_output)
++
++
+ def _cut_tool_output(tool_output: object, failed: bool) -> str:
+     """Return tool output as a result event stores it.
+ 
+@@ -1316,8 +1337,8 @@ def _cut_tool_output(tool_output: object, failed: bool) -> str:
+     characters keeps the first 1000 and a truncation suffix.
+     """
+     if failed:
+-        return str(tool_output)[:500] if tool_output else "tool call failed"
+-    output_str = str(tool_output)
++        return _tool_output_text(tool_output)[:500] if tool_output else "tool call failed"
++    output_str = _tool_output_text(tool_output)
+     if len(output_str) > 1000:
+         output_str = output_str[:1000] + "... (truncated)"
+     return output_str
+diff --git a/tests/test_codex_hooks.py b/tests/test_codex_hooks.py
+index d8ade3c..3624d82 100644
+--- a/tests/test_codex_hooks.py
++++ b/tests/test_codex_hooks.py
+@@ -99,7 +99,7 @@ class TestCodexHooks(unittest.TestCase):
+         self.assertEqual(calls[0].data["tool_use_id"], "call_1")
+         self.assertEqual(calls[0].data["turn_id"], "turn_1")
+         self.assertEqual(results[0].parent_id, calls[0].event_id)
+-        self.assertIn("exit_code", results[0].data["result"])
++        self.assertEqual(results[0].data["result"], "ok")
+ 
+     def test_codex_user_prompt_and_stop_payloads(self):
+         handle_session_start({"session_id": "codexprompt12345", "source": "startup"}, provider="codex")
+diff --git a/tests/test_hooks.py b/tests/test_hooks.py
+index d0922df..c1582ed 100644
+--- a/tests/test_hooks.py
++++ b/tests/test_hooks.py
+@@ -1070,7 +1070,7 @@ class TestHooksRedactBeforeCut(unittest.TestCase):
+     def test_key_in_bash_stdout(self):
+         output = {"stdout": self.KEY, "stderr": "", "interrupted": False, "isImage": False}
+         event, err = self.post(output)
+-        self.assertEqual(event.data["result"], str({**output, "stdout": KEY_MARKER + "\n"}))
++        self.assertEqual(event.data["result"], KEY_MARKER + "\n")
+         self.assert_redacted_once(event, err)
+ 
+     def test_key_in_read_file_content(self):
+@@ -1085,7 +1085,7 @@ class TestHooksRedactBeforeCut(unittest.TestCase):
+         event, err = self.post({"type": "text", "file": file}, tool_name="Read")
+         self.assertEqual(
+             event.data["result"],
+-            str({"type": "text", "file": {**file, "content": KEY_MARKER + "\n"}}),
++            KEY_MARKER + "\n",
+         )
+         self.assert_no_key_text(event.data["result"], key)
+         self.assert_redacted_once(event, err)
+@@ -1104,10 +1104,10 @@ class TestHooksRedactBeforeCut(unittest.TestCase):
+             ("message", "postToolUseFailure", {"error": {"message": self.KEY}},
+              KEY_MARKER + "\n"),
+             ("error dict", "postToolUseFailure", {"error": {"code": "EACCES", "detail": self.KEY}},
+-             str({"code": "EACCES", "detail": KEY_MARKER + "\n"})),
++             json.dumps({"code": "EACCES", "detail": KEY_MARKER + "\n"}, ensure_ascii=False, separators=(",", ":"))),
+             ("failed result", "postToolUse",
+              {"toolResult": {"resultType": "failure", "error": self.KEY}},
+-             str({"resultType": "failure", "error": KEY_MARKER + "\n"})),
++             json.dumps({"resultType": "failure", "error": KEY_MARKER + "\n"}, ensure_ascii=False, separators=(",", ":"))),
+         )
+         for label, hook_event, payload, expected in cases:
+             with self.subTest(label):
+@@ -1156,14 +1156,14 @@ class TestHooksRedactBeforeCut(unittest.TestCase):
+     def test_sensitive_key_names_in_tool_output_dict(self):
+         output = {"password": "hunter2-Rz2ArIYF", "api_key": "plainbLcOBXlE3A2P"}
+         event, err = self.post(output, tool_name="mcp__vault__get_secret")
+-        self.assertEqual(event.data["result"], str({"password": SENSITIVE, "api_key": SENSITIVE}))
++        self.assertEqual(event.data["result"], json.dumps({"password": SENSITIVE, "api_key": SENSITIVE}, separators=(",", ":")))
+         self.assert_redacted_once(event, err)
+ 
+     def test_first_lines_of_a_key(self):
+         head = "".join(self.KEY.splitlines(keepends=True)[:12])
+         output = {"stdout": head, "stderr": "", "interrupted": False, "isImage": False}
+         event, err = self.post(output)
+-        self.assertEqual(event.data["result"], str({**output, "stdout": KEY_MARKER + "\n"}))
++        self.assertEqual(event.data["result"], KEY_MARKER + "\n")
+         self.assert_redacted_once(event, err)
+ 
+     def test_key_in_json_text(self):
+@@ -1183,7 +1183,7 @@ class TestHooksRedactBeforeCut(unittest.TestCase):
+             "private_key_id": redaction_marker("hex-token"),
+             "private_key": KEY_MARKER + "\n",
+         }, indent=2)
+-        self.assertEqual(event.data["result"], str([{"type": "text", "text": expected}]))
++        self.assertEqual(event.data["result"], json.dumps([{"type": "text", "text": expected}], separators=(",", ":")))
+         self.assert_no_key_text(event.data["result"], key)
+         self.assert_redacted_once(event, err)
+ 
+@@ -1192,7 +1192,7 @@ class TestHooksRedactBeforeCut(unittest.TestCase):
+         event, err = self.post({"stdout": line, "stderr": ""})
+         self.assertEqual(
+             event.data["result"],
+-            str({"stdout": '{"private_key": "' + KEY_MARKER, "stderr": ""}),
++            '{"private_key": "' + KEY_MARKER,
+         )
+         self.assert_redacted_once(event, err)
+ 
+@@ -1229,7 +1229,12 @@ class TestHooksRedactBeforeCut(unittest.TestCase):
+         ):
+             with self.subTest(output=str(output)[:24], failed=failed):
+                 event, err = self.post(output, failed=failed)
+-                text = str(output)
++                if isinstance(output, dict) and any(k in output for k in ("stdout", "stderr")):
++                    text = "\n".join(v for k, v in output.items() if k in ("stdout", "stderr") and isinstance(v, str) and v)
++                elif isinstance(output, (dict, list)):
++                    text = json.dumps(output, separators=(",", ":"))
++                else:
++                    text = str(output)
+                 if failed:
+                     expected = {"tool_name": "Bash", "error": text[:500] if output else "tool call failed"}
+                 else:
+@@ -1266,7 +1271,7 @@ class TestHooksRedactBeforeCut(unittest.TestCase):
+             "STRIPE_SECRET_KEY=" + redaction_marker("stripe-key")
+             + "\nGOOGLE_API_KEY=" + redaction_marker("google-api-key") + "\n"
+         )
+-        self.assertEqual(event.data["result"], str({**output, "stdout": stdout}))
++        self.assertEqual(event.data["result"], stdout)
+         self.assertNotIn(stripe[8:], event.data["result"])
+         self.assertNotIn(google[4:], event.data["result"])
+         self.assert_redacted_once(event, err)

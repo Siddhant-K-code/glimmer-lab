@@ -1,0 +1,965 @@
+{
+ "channels": {
+  "*/*/control": {
+   "tokens": 654,
+   "steps": 50,
+   "tokens_per_step": 7.42,
+   "acceptance_rate": 0.428,
+   "drafter_share": 0.8652291105121294
+  },
+  "*/low/control": {
+   "tokens": 327,
+   "steps": 24,
+   "tokens_per_step": 7.166666666666667,
+   "acceptance_rate": 0.4111111111111111,
+   "drafter_share": 0.8604651162790697
+  },
+  "tool_write_code/*/control": {
+   "tokens": 120,
+   "steps": 12,
+   "tokens_per_step": 8.916666666666666,
+   "acceptance_rate": 0.5277777777777778,
+   "drafter_share": 0.8878504672897196
+  },
+  "tool_write_code/low/control": {
+   "tokens": 60,
+   "steps": 6,
+   "tokens_per_step": 8.833333333333334,
+   "acceptance_rate": 0.5222222222222223,
+   "drafter_share": 0.8867924528301887
+  },
+  "*/*/reasoning": {
+   "tokens": 56136,
+   "steps": 12192,
+   "tokens_per_step": 4.606299212598425,
+   "acceptance_rate": 0.24041994750656168,
+   "drafter_share": 0.7829059829059829
+  },
+  "*/low/reasoning": {
+   "tokens": 6365,
+   "steps": 1967,
+   "tokens_per_step": 3.25419420437214,
+   "acceptance_rate": 0.15027961362480935,
+   "drafter_share": 0.6927042649586003
+  },
+  "tool_write_code/*/reasoning": {
+   "tokens": 758,
+   "steps": 134,
+   "tokens_per_step": 5.626865671641791,
+   "acceptance_rate": 0.30845771144278605,
+   "drafter_share": 0.8222811671087533
+  },
+  "tool_write_code/low/reasoning": {
+   "tokens": 129,
+   "steps": 30,
+   "tokens_per_step": 4.233333333333333,
+   "acceptance_rate": 0.21555555555555556,
+   "drafter_share": 0.7637795275590551
+  },
+  "*/*/commentary": {
+   "tokens": 202,
+   "steps": 28,
+   "tokens_per_step": 6.535714285714286,
+   "acceptance_rate": 0.36904761904761907,
+   "drafter_share": 0.8469945355191257
+  },
+  "*/low/commentary": {
+   "tokens": 102,
+   "steps": 16,
+   "tokens_per_step": 6.0625,
+   "acceptance_rate": 0.3375,
+   "drafter_share": 0.8350515463917526
+  },
+  "tool_write_code/*/commentary": {
+   "tokens": 102,
+   "steps": 14,
+   "tokens_per_step": 8.0,
+   "acceptance_rate": 0.4666666666666667,
+   "drafter_share": 0.875
+  },
+  "tool_write_code/low/commentary": {
+   "tokens": 51,
+   "steps": 8,
+   "tokens_per_step": 7.25,
+   "acceptance_rate": 0.4166666666666667,
+   "drafter_share": 0.8620689655172413
+  },
+  "*/*/tool": {
+   "tokens": 997,
+   "steps": 85,
+   "tokens_per_step": 12.447058823529412,
+   "acceptance_rate": 0.7631372549019608,
+   "drafter_share": 0.9196597353497165
+  },
+  "*/low/tool": {
+   "tokens": 510,
+   "steps": 47,
+   "tokens_per_step": 11.617021276595745,
+   "acceptance_rate": 0.7078014184397163,
+   "drafter_share": 0.9139194139194139
+  },
+  "tool_write_code/*/tool": {
+   "tokens": 504,
+   "steps": 34,
+   "tokens_per_step": 15.088235294117647,
+   "acceptance_rate": 0.9392156862745098,
+   "drafter_share": 0.9337231968810916
+  },
+  "tool_write_code/low/tool": {
+   "tokens": 252,
+   "steps": 17,
+   "tokens_per_step": 15.0,
+   "acceptance_rate": 0.9333333333333333,
+   "drafter_share": 0.9333333333333333
+  },
+  "tool_bash/*/control": {
+   "tokens": 114,
+   "steps": 9,
+   "tokens_per_step": 11.0,
+   "acceptance_rate": 0.6666666666666666,
+   "drafter_share": 0.9090909090909091
+  },
+  "tool_bash/low/control": {
+   "tokens": 57,
+   "steps": 3,
+   "tokens_per_step": 12.666666666666666,
+   "acceptance_rate": 0.7777777777777778,
+   "drafter_share": 0.9210526315789473
+  },
+  "tool_bash/*/reasoning": {
+   "tokens": 108,
+   "steps": 9,
+   "tokens_per_step": 11.333333333333334,
+   "acceptance_rate": 0.6888888888888889,
+   "drafter_share": 0.9117647058823529
+  },
+  "tool_bash/low/reasoning": {
+   "tokens": 50,
+   "steps": 5,
+   "tokens_per_step": 10.2,
+   "acceptance_rate": 0.6133333333333333,
+   "drafter_share": 0.9019607843137255
+  },
+  "tool_bash/*/commentary": {
+   "tokens": 100,
+   "steps": 14,
+   "tokens_per_step": 5.071428571428571,
+   "acceptance_rate": 0.2714285714285714,
+   "drafter_share": 0.8028169014084507
+  },
+  "tool_bash/low/commentary": {
+   "tokens": 51,
+   "steps": 8,
+   "tokens_per_step": 4.875,
+   "acceptance_rate": 0.25833333333333336,
+   "drafter_share": 0.7948717948717948
+  },
+  "tool_bash/*/tool": {
+   "tokens": 493,
+   "steps": 51,
+   "tokens_per_step": 10.686274509803921,
+   "acceptance_rate": 0.6457516339869281,
+   "drafter_share": 0.9064220183486239
+  },
+  "tool_bash/low/tool": {
+   "tokens": 258,
+   "steps": 30,
+   "tokens_per_step": 9.7,
+   "acceptance_rate": 0.58,
+   "drafter_share": 0.8969072164948454
+  },
+  "code/*/control": {
+   "tokens": 60,
+   "steps": 4,
+   "tokens_per_step": 6.75,
+   "acceptance_rate": 0.38333333333333336,
+   "drafter_share": 0.8518518518518519
+  },
+  "code/low/control": {
+   "tokens": 30,
+   "steps": 2,
+   "tokens_per_step": 2.5,
+   "acceptance_rate": 0.1,
+   "drafter_share": 0.6
+  },
+  "code/*/reasoning": {
+   "tokens": 9020,
+   "steps": 2464,
+   "tokens_per_step": 3.667207792207792,
+   "acceptance_rate": 0.1778138528138528,
+   "drafter_share": 0.7273129703408587
+  },
+  "code/low/reasoning": {
+   "tokens": 553,
+   "steps": 176,
+   "tokens_per_step": 3.227272727272727,
+   "acceptance_rate": 0.1484848484848485,
+   "drafter_share": 0.6901408450704225
+  },
+  "*/*/answer": {
+   "tokens": 11250,
+   "steps": 1412,
+   "tokens_per_step": 8.118980169971671,
+   "acceptance_rate": 0.47459867799811145,
+   "drafter_share": 0.8768318213538032
+  },
+  "*/low/answer": {
+   "tokens": 5304,
+   "steps": 976,
+   "tokens_per_step": 5.523565573770492,
+   "acceptance_rate": 0.3015710382513661,
+   "drafter_share": 0.8189575217955852
+  },
+  "code/*/answer": {
+   "tokens": 4142,
+   "steps": 407,
+   "tokens_per_step": 10.213759213759214,
+   "acceptance_rate": 0.6142506142506142,
+   "drafter_share": 0.9020928554245851
+  },
+  "code/low/answer": {
+   "tokens": 1685,
+   "steps": 208,
+   "tokens_per_step": 8.14423076923077,
+   "acceptance_rate": 0.47628205128205126,
+   "drafter_share": 0.8772136953955135
+  },
+  "json/*/control": {
+   "tokens": 60,
+   "steps": 2,
+   "tokens_per_step": 7.5,
+   "acceptance_rate": 0.43333333333333335,
+   "drafter_share": 0.8666666666666667
+  },
+  "json/low/control": {
+   "tokens": 30,
+   "steps": 1,
+   "tokens_per_step": 12.0,
+   "acceptance_rate": 0.7333333333333333,
+   "drafter_share": 0.9166666666666666
+  },
+  "json/*/reasoning": {
+   "tokens": 2559,
+   "steps": 486,
+   "tokens_per_step": 5.279835390946502,
+   "acceptance_rate": 0.28532235939643347,
+   "drafter_share": 0.8106001558846454
+  },
+  "json/low/reasoning": {
+   "tokens": 548,
+   "steps": 106,
+   "tokens_per_step": 5.273584905660377,
+   "acceptance_rate": 0.2849056603773585,
+   "drafter_share": 0.8103756708407871
+  },
+  "json/*/answer": {
+   "tokens": 267,
+   "steps": 22,
+   "tokens_per_step": 13.909090909090908,
+   "acceptance_rate": 0.8606060606060606,
+   "drafter_share": 0.9281045751633987
+  },
+  "json/low/answer": {
+   "tokens": 134,
+   "steps": 10,
+   "tokens_per_step": 14.1,
+   "acceptance_rate": 0.8733333333333333,
+   "drafter_share": 0.9290780141843972
+  },
+  "prose_en/*/control": {
+   "tokens": 60,
+   "steps": 1,
+   "tokens_per_step": 4.0,
+   "acceptance_rate": 0.2,
+   "drafter_share": 0.75
+  },
+  "prose_en/low/control": {
+   "tokens": 30,
+   "steps": 1,
+   "tokens_per_step": 4.0,
+   "acceptance_rate": 0.2,
+   "drafter_share": 0.75
+  },
+  "prose_en/*/reasoning": {
+   "tokens": 14982,
+   "steps": 2970,
+   "tokens_per_step": 5.048484848484849,
+   "acceptance_rate": 0.2698989898989899,
+   "drafter_share": 0.801920768307323
+  },
+  "prose_en/low/reasoning": {
+   "tokens": 2768,
+   "steps": 766,
+   "tokens_per_step": 3.6148825065274153,
+   "acceptance_rate": 0.174325500435161,
+   "drafter_share": 0.7233658360418924
+  },
+  "prose_en/*/answer": {
+   "tokens": 1933,
+   "steps": 127,
+   "tokens_per_step": 15.559055118110237,
+   "acceptance_rate": 0.9706036745406824,
+   "drafter_share": 0.9357287449392713
+  },
+  "prose_en/low/answer": {
+   "tokens": 996,
+   "steps": 67,
+   "tokens_per_step": 15.238805970149254,
+   "acceptance_rate": 0.9492537313432836,
+   "drafter_share": 0.9343780607247796
+  },
+  "prose_zh/*/control": {
+   "tokens": 60,
+   "steps": 4,
+   "tokens_per_step": 7.5,
+   "acceptance_rate": 0.43333333333333335,
+   "drafter_share": 0.8666666666666667
+  },
+  "prose_zh/low/control": {
+   "tokens": 30,
+   "steps": 1,
+   "tokens_per_step": 13.0,
+   "acceptance_rate": 0.8,
+   "drafter_share": 0.9230769230769231
+  },
+  "prose_zh/*/reasoning": {
+   "tokens": 12649,
+   "steps": 3179,
+   "tokens_per_step": 3.9767222396980184,
+   "acceptance_rate": 0.1984481493132012,
+   "drafter_share": 0.7485366239519063
+  },
+  "prose_zh/low/reasoning": {
+   "tokens": 1105,
+   "steps": 652,
+   "tokens_per_step": 1.696319018404908,
+   "acceptance_rate": 0.04642126789366053,
+   "drafter_share": 0.4104882459312839
+  },
+  "prose_zh/*/answer": {
+   "tokens": 1493,
+   "steps": 106,
+   "tokens_per_step": 14.40566037735849,
+   "acceptance_rate": 0.8937106918238994,
+   "drafter_share": 0.9305828421741977
+  },
+  "prose_zh/low/answer": {
+   "tokens": 756,
+   "steps": 57,
+   "tokens_per_step": 13.508771929824562,
+   "acceptance_rate": 0.8339181286549707,
+   "drafter_share": 0.925974025974026
+  },
+  "prose_hi/*/control": {
+   "tokens": 60,
+   "steps": 9,
+   "tokens_per_step": 3.5555555555555554,
+   "acceptance_rate": 0.17037037037037037,
+   "drafter_share": 0.71875
+  },
+  "prose_hi/low/control": {
+   "tokens": 30,
+   "steps": 7,
+   "tokens_per_step": 3.7142857142857144,
+   "acceptance_rate": 0.18095238095238095,
+   "drafter_share": 0.7307692307692307
+  },
+  "prose_hi/*/reasoning": {
+   "tokens": 9975,
+   "steps": 1976,
+   "tokens_per_step": 5.046052631578948,
+   "acceptance_rate": 0.26973684210526316,
+   "drafter_share": 0.8018252933507171
+  },
+  "prose_hi/low/reasoning": {
+   "tokens": 203,
+   "steps": 89,
+   "tokens_per_step": 2.2134831460674156,
+   "acceptance_rate": 0.08089887640449438,
+   "drafter_share": 0.5482233502538071
+  },
+  "prose_hi/*/answer": {
+   "tokens": 2014,
+   "steps": 635,
+   "tokens_per_step": 3.220472440944882,
+   "acceptance_rate": 0.14803149606299212,
+   "drafter_share": 0.6894865525672371
+  },
+  "prose_hi/low/answer": {
+   "tokens": 958,
+   "steps": 566,
+   "tokens_per_step": 1.7084805653710247,
+   "acceptance_rate": 0.04723203769140165,
+   "drafter_share": 0.41468459152016546
+  },
+  "math/*/control": {
+   "tokens": 60,
+   "steps": 7,
+   "tokens_per_step": 7.285714285714286,
+   "acceptance_rate": 0.41904761904761906,
+   "drafter_share": 0.8627450980392157
+  },
+  "math/low/control": {
+   "tokens": 30,
+   "steps": 2,
+   "tokens_per_step": 9.0,
+   "acceptance_rate": 0.5333333333333333,
+   "drafter_share": 0.8888888888888888
+  },
+  "math/*/reasoning": {
+   "tokens": 4527,
+   "steps": 741,
+   "tokens_per_step": 6.106612685560054,
+   "acceptance_rate": 0.3404408457040036,
+   "drafter_share": 0.836243093922652
+  },
+  "math/low/reasoning": {
+   "tokens": 737,
+   "steps": 116,
+   "tokens_per_step": 6.431034482758621,
+   "acceptance_rate": 0.3620689655172414,
+   "drafter_share": 0.8445040214477212
+  },
+  "math/*/answer": {
+   "tokens": 747,
+   "steps": 69,
+   "tokens_per_step": 10.971014492753623,
+   "acceptance_rate": 0.6647342995169082,
+   "drafter_share": 0.9088507265521797
+  },
+  "math/low/answer": {
+   "tokens": 448,
+   "steps": 45,
+   "tokens_per_step": 10.022222222222222,
+   "acceptance_rate": 0.6014814814814815,
+   "drafter_share": 0.9002217294900222
+  },
+  "copy/*/control": {
+   "tokens": 60,
+   "steps": 2,
+   "tokens_per_step": 3.0,
+   "acceptance_rate": 0.13333333333333333,
+   "drafter_share": 0.6666666666666666
+  },
+  "copy/low/control": {
+   "tokens": 30,
+   "steps": 1,
+   "tokens_per_step": 3.0,
+   "acceptance_rate": 0.13333333333333333,
+   "drafter_share": 0.6666666666666666
+  },
+  "copy/*/reasoning": {
+   "tokens": 1558,
+   "steps": 233,
+   "tokens_per_step": 6.738197424892704,
+   "acceptance_rate": 0.38254649499284693,
+   "drafter_share": 0.8515923566878981
+  },
+  "copy/low/reasoning": {
+   "tokens": 272,
+   "steps": 27,
+   "tokens_per_step": 10.296296296296296,
+   "acceptance_rate": 0.6197530864197531,
+   "drafter_share": 0.9028776978417267
+  },
+  "copy/*/answer": {
+   "tokens": 654,
+   "steps": 46,
+   "tokens_per_step": 15.130434782608695,
+   "acceptance_rate": 0.9420289855072463,
+   "drafter_share": 0.9339080459770115
+  },
+  "copy/low/answer": {
+   "tokens": 327,
+   "steps": 23,
+   "tokens_per_step": 15.08695652173913,
+   "acceptance_rate": 0.9391304347826087,
+   "drafter_share": 0.9337175792507204
+  },
+  "*/xhigh/control": {
+   "tokens": 327,
+   "steps": 26,
+   "tokens_per_step": 7.653846153846154,
+   "acceptance_rate": 0.44358974358974357,
+   "drafter_share": 0.8693467336683417
+  },
+  "tool_write_code/xhigh/control": {
+   "tokens": 60,
+   "steps": 6,
+   "tokens_per_step": 9.0,
+   "acceptance_rate": 0.5333333333333333,
+   "drafter_share": 0.8888888888888888
+  },
+  "*/xhigh/reasoning": {
+   "tokens": 49771,
+   "steps": 10225,
+   "tokens_per_step": 4.86640586797066,
+   "acceptance_rate": 0.257760391198044,
+   "drafter_share": 0.7945095359633433
+  },
+  "tool_write_code/xhigh/reasoning": {
+   "tokens": 629,
+   "steps": 104,
+   "tokens_per_step": 6.028846153846154,
+   "acceptance_rate": 0.33525641025641023,
+   "drafter_share": 0.8341307814992025
+  },
+  "*/xhigh/commentary": {
+   "tokens": 100,
+   "steps": 12,
+   "tokens_per_step": 7.166666666666667,
+   "acceptance_rate": 0.4111111111111111,
+   "drafter_share": 0.8604651162790697
+  },
+  "tool_write_code/xhigh/commentary": {
+   "tokens": 51,
+   "steps": 6,
+   "tokens_per_step": 9.0,
+   "acceptance_rate": 0.5333333333333333,
+   "drafter_share": 0.8888888888888888
+  },
+  "*/xhigh/tool": {
+   "tokens": 487,
+   "steps": 38,
+   "tokens_per_step": 13.473684210526315,
+   "acceptance_rate": 0.8315789473684211,
+   "drafter_share": 0.92578125
+  },
+  "tool_write_code/xhigh/tool": {
+   "tokens": 252,
+   "steps": 17,
+   "tokens_per_step": 15.176470588235293,
+   "acceptance_rate": 0.9450980392156862,
+   "drafter_share": 0.9341085271317829
+  },
+  "tool_bash/xhigh/control": {
+   "tokens": 57,
+   "steps": 6,
+   "tokens_per_step": 10.166666666666666,
+   "acceptance_rate": 0.6111111111111112,
+   "drafter_share": 0.9016393442622951
+  },
+  "tool_bash/xhigh/reasoning": {
+   "tokens": 58,
+   "steps": 4,
+   "tokens_per_step": 12.75,
+   "acceptance_rate": 0.7833333333333333,
+   "drafter_share": 0.9215686274509803
+  },
+  "tool_bash/xhigh/commentary": {
+   "tokens": 49,
+   "steps": 6,
+   "tokens_per_step": 5.333333333333333,
+   "acceptance_rate": 0.28888888888888886,
+   "drafter_share": 0.8125
+  },
+  "tool_bash/xhigh/tool": {
+   "tokens": 235,
+   "steps": 21,
+   "tokens_per_step": 12.095238095238095,
+   "acceptance_rate": 0.7396825396825397,
+   "drafter_share": 0.9173228346456693
+  },
+  "code/xhigh/control": {
+   "tokens": 30,
+   "steps": 2,
+   "tokens_per_step": 11.0,
+   "acceptance_rate": 0.6666666666666666,
+   "drafter_share": 0.9090909090909091
+  },
+  "code/xhigh/reasoning": {
+   "tokens": 8467,
+   "steps": 2288,
+   "tokens_per_step": 3.7010489510489513,
+   "acceptance_rate": 0.18006993006993008,
+   "drafter_share": 0.7298063297118564
+  },
+  "*/xhigh/answer": {
+   "tokens": 5946,
+   "steps": 436,
+   "tokens_per_step": 13.928899082568808,
+   "acceptance_rate": 0.8619266055045871,
+   "drafter_share": 0.9282068170591141
+  },
+  "code/xhigh/answer": {
+   "tokens": 2457,
+   "steps": 199,
+   "tokens_per_step": 12.376884422110553,
+   "acceptance_rate": 0.7584589614740368,
+   "drafter_share": 0.9192042224928948
+  },
+  "json/xhigh/control": {
+   "tokens": 30,
+   "steps": 1,
+   "tokens_per_step": 3.0,
+   "acceptance_rate": 0.13333333333333333,
+   "drafter_share": 0.6666666666666666
+  },
+  "json/xhigh/reasoning": {
+   "tokens": 2011,
+   "steps": 380,
+   "tokens_per_step": 5.281578947368421,
+   "acceptance_rate": 0.28543859649122805,
+   "drafter_share": 0.8106626806178375
+  },
+  "json/xhigh/answer": {
+   "tokens": 133,
+   "steps": 12,
+   "tokens_per_step": 13.75,
+   "acceptance_rate": 0.85,
+   "drafter_share": 0.9272727272727272
+  },
+  "prose_en/xhigh/reasoning": {
+   "tokens": 12214,
+   "steps": 2204,
+   "tokens_per_step": 5.546733212341198,
+   "acceptance_rate": 0.30311554748941316,
+   "drafter_share": 0.8197137014314928
+  },
+  "prose_en/xhigh/answer": {
+   "tokens": 937,
+   "steps": 60,
+   "tokens_per_step": 15.916666666666666,
+   "acceptance_rate": 0.9944444444444445,
+   "drafter_share": 0.93717277486911
+  },
+  "prose_zh/xhigh/control": {
+   "tokens": 30,
+   "steps": 3,
+   "tokens_per_step": 5.666666666666667,
+   "acceptance_rate": 0.3111111111111111,
+   "drafter_share": 0.8235294117647058
+  },
+  "prose_zh/xhigh/reasoning": {
+   "tokens": 11544,
+   "steps": 2527,
+   "tokens_per_step": 4.565096952908587,
+   "acceptance_rate": 0.23767313019390582,
+   "drafter_share": 0.7809466019417476
+  },
+  "prose_zh/xhigh/answer": {
+   "tokens": 737,
+   "steps": 49,
+   "tokens_per_step": 15.448979591836734,
+   "acceptance_rate": 0.963265306122449,
+   "drafter_share": 0.9352708058124174
+  },
+  "prose_hi/xhigh/control": {
+   "tokens": 30,
+   "steps": 2,
+   "tokens_per_step": 3.0,
+   "acceptance_rate": 0.13333333333333333,
+   "drafter_share": 0.6666666666666666
+  },
+  "prose_hi/xhigh/reasoning": {
+   "tokens": 9772,
+   "steps": 1887,
+   "tokens_per_step": 5.1796502384737675,
+   "acceptance_rate": 0.2786433492315845,
+   "drafter_share": 0.8069367710251688
+  },
+  "prose_hi/xhigh/answer": {
+   "tokens": 1056,
+   "steps": 69,
+   "tokens_per_step": 15.623188405797102,
+   "acceptance_rate": 0.9748792270531401,
+   "drafter_share": 0.9359925788497218
+  },
+  "math/xhigh/control": {
+   "tokens": 30,
+   "steps": 5,
+   "tokens_per_step": 6.6,
+   "acceptance_rate": 0.37333333333333335,
+   "drafter_share": 0.8484848484848485
+  },
+  "math/xhigh/reasoning": {
+   "tokens": 3790,
+   "steps": 625,
+   "tokens_per_step": 6.0464,
+   "acceptance_rate": 0.33642666666666665,
+   "drafter_share": 0.8346123313045779
+  },
+  "math/xhigh/answer": {
+   "tokens": 299,
+   "steps": 24,
+   "tokens_per_step": 12.75,
+   "acceptance_rate": 0.7833333333333333,
+   "drafter_share": 0.9215686274509803
+  },
+  "copy/xhigh/control": {
+   "tokens": 30,
+   "steps": 1,
+   "tokens_per_step": 3.0,
+   "acceptance_rate": 0.13333333333333333,
+   "drafter_share": 0.6666666666666666
+  },
+  "copy/xhigh/reasoning": {
+   "tokens": 1286,
+   "steps": 206,
+   "tokens_per_step": 6.271844660194175,
+   "acceptance_rate": 0.35145631067961164,
+   "drafter_share": 0.8405572755417957
+  },
+  "copy/xhigh/answer": {
+   "tokens": 327,
+   "steps": 23,
+   "tokens_per_step": 15.173913043478262,
+   "acceptance_rate": 0.9449275362318841,
+   "drafter_share": 0.9340974212034384
+  }
+ },
+ "tok_per_s": {
+  "tool_write_code/low": 494.475138121547,
+  "tool_bash/low": 495.2978056426332,
+  "code/low": 406.0,
+  "json/low": 450.3464203233256,
+  "prose_en/low": 315.625,
+  "prose_zh/low": 182.43442381373416,
+  "prose_hi/low": 119.44360447535531,
+  "math/low": 494.3679599499374,
+  "copy/low": 825.0825082508251,
+  "tool_write_code/xhigh": 480.0443458980044,
+  "tool_bash/xhigh": 605.4054054054054,
+  "code/xhigh": 278.02897480852636,
+  "json/xhigh": 381.7809621289662,
+  "prose_en/xhigh": 375.6591872608831,
+  "prose_zh/xhigh": 312.94678316123907,
+  "prose_hi/xhigh": 351.89899195601265,
+  "math/xhigh": 420.1981287837094,
+  "copy/xhigh": 471.8045112781955
+ },
+ "overall_tokens_per_step": 5.029127624028474,
+ "ltfx_passes": [
+  {
+   "spec_decode_num_drafts_total": 251.0,
+   "spec_decode_num_draft_tokens_total": 3765.0,
+   "spec_decode_num_accepted_tokens_total": 1580.0,
+   "generation_tokens_total": 1811.0,
+   "tokens_per_step": 7.294820717131474,
+   "label": "dflash",
+   "rep": 1
+  },
+  {
+   "spec_decode_num_drafts_total": 245.0,
+   "spec_decode_num_draft_tokens_total": 3675.0,
+   "spec_decode_num_accepted_tokens_total": 1570.0,
+   "generation_tokens_total": 1792.0,
+   "tokens_per_step": 7.408163265306122,
+   "label": "dflash",
+   "rep": 2
+  },
+  {
+   "generation_tokens_total": 1786.0,
+   "label": "nodflash",
+   "rep": 1
+  },
+  {
+   "generation_tokens_total": 1810.0,
+   "label": "nodflash",
+   "rep": 2
+  }
+ ],
+ "greedy_speed": {
+  "prose_en/low": {
+   "dflash-greedy": {
+    "tok_per_s": 412.38584474885846,
+    "tokens": 1445
+   },
+   "nodflash-greedy": {
+    "tok_per_s": 78.42339478703114,
+    "tokens": 1542
+   },
+   "speedup": 5.258454391941913
+  },
+  "prose_en/xhigh": {
+   "dflash-greedy": {
+    "tok_per_s": 471.98991866193154,
+    "tokens": 4120
+   },
+   "nodflash-greedy": {
+    "tok_per_s": 75.01567272678768,
+    "tokens": 5624
+   },
+   "speedup": 6.2918841024188605
+  },
+  "prose_zh/low": {
+   "dflash-greedy": {
+    "tok_per_s": 200.69444444444446,
+    "tokens": 578
+   },
+   "nodflash-greedy": {
+    "tok_per_s": 80.58547816791382,
+    "tokens": 490
+   },
+   "speedup": 2.4904542233560094
+  },
+  "prose_zh/xhigh": {
+   "dflash-greedy": {
+    "tok_per_s": 347.57012582246335,
+    "tokens": 3011
+   },
+   "nodflash-greedy": {
+    "tok_per_s": 75.44166520902571,
+    "tokens": 4313
+   },
+   "speedup": 4.607137512930728
+  },
+  "prose_hi/low": {
+   "dflash-greedy": {
+    "tok_per_s": 214.20404014737645,
+    "tokens": 843
+   },
+   "nodflash-greedy": {
+    "tok_per_s": 79.97006468166995,
+    "tokens": 748
+   },
+   "speedup": 2.6785527934739117
+  },
+  "prose_hi/xhigh": {
+   "dflash-greedy": {
+    "tok_per_s": 383.9724256785868,
+    "tokens": 2228
+   },
+   "nodflash-greedy": {
+    "tok_per_s": 75.66061209256034,
+    "tokens": 3801
+   },
+   "speedup": 5.074931527237044
+  },
+  "code/low": {
+   "dflash-greedy": {
+    "tok_per_s": 396.82034976152624,
+    "tokens": 624
+   },
+   "nodflash-greedy": {
+    "tok_per_s": 80.370942812983,
+    "tokens": 546
+   },
+   "speedup": 4.937360890302067
+  },
+  "code/xhigh": {
+   "dflash-greedy": {
+    "tok_per_s": 366.27804792313543,
+    "tokens": 3126
+   },
+   "nodflash-greedy": {
+    "tok_per_s": 76.03258361089281,
+    "tokens": 2671
+   },
+   "speedup": 4.817382634234996
+  },
+  "math/low": {
+   "dflash-greedy": {
+    "tok_per_s": 560.2409638554217,
+    "tokens": 372
+   },
+   "nodflash-greedy": {
+    "tok_per_s": 80.63117738859026,
+    "tokens": 465
+   },
+   "speedup": 6.9481927710843365
+  },
+  "math/xhigh": {
+   "dflash-greedy": {
+    "tok_per_s": 453.2789670404349,
+    "tokens": 1334
+   },
+   "nodflash-greedy": {
+    "tok_per_s": 78.12679519290424,
+    "tokens": 1700
+   },
+   "speedup": 5.80183746077432
+  },
+  "json/low": {
+   "dflash-greedy": {
+    "tok_per_s": 390.9465020576132,
+    "tokens": 190
+   },
+   "nodflash-greedy": {
+    "tok_per_s": 80.22462896109104,
+    "tokens": 200
+   },
+   "speedup": 4.873148148148149
+  },
+  "json/xhigh": {
+   "dflash-greedy": {
+    "tok_per_s": 448.94204231830724,
+    "tokens": 732
+   },
+   "nodflash-greedy": {
+    "tok_per_s": 79.29515418502203,
+    "tokens": 819
+   },
+   "speedup": 5.661657978125319
+  },
+  "copy/low": {
+   "dflash-greedy": {
+    "tok_per_s": 748.8855869242199,
+    "tokens": 252
+   },
+   "nodflash-greedy": {
+    "tok_per_s": 80.2803440586174,
+    "tokens": 252
+   },
+   "speedup": 9.328380386329865
+  },
+  "copy/xhigh": {
+   "dflash-greedy": {
+    "tok_per_s": 580.1635264841807,
+    "tokens": 816
+   },
+   "nodflash-greedy": {
+    "tok_per_s": 79.69710135931973,
+    "tokens": 642
+   },
+   "speedup": 7.2796063669677835
+  },
+  "tool_write_code/low": {
+   "dflash-greedy": {
+    "tok_per_s": 602.9411764705883,
+    "tokens": 144
+   },
+   "nodflash-greedy": {
+    "tok_per_s": 77.56983997830214,
+    "tokens": 143
+   },
+   "speedup": 7.772881530234472
+  },
+  "tool_write_code/xhigh": {
+   "dflash-greedy": {
+    "tok_per_s": 486.3523573200992,
+    "tokens": 196
+   },
+   "nodflash-greedy": {
+    "tok_per_s": 78.41926520531028,
+    "tokens": 254
+   },
+   "speedup": 6.201949942361423
+  },
+  "tool_bash/low": {
+   "dflash-greedy": {
+    "tok_per_s": 430.1470588235294,
+    "tokens": 118
+   },
+   "nodflash-greedy": {
+    "tok_per_s": 78.00121876904326,
+    "tokens": 140
+   },
+   "speedup": 5.514619715073529
+  },
+  "tool_bash/xhigh": {
+   "dflash-greedy": {
+    "tok_per_s": 596.7078189300412,
+    "tokens": 145
+   },
+   "nodflash-greedy": {
+    "tok_per_s": 78.41001905799074,
+    "tokens": 144
+   },
+   "speedup": 7.610096593507088
+  },
+  "all": {
+   "speedup": 5.064671134951599
+  }
+ }
+}

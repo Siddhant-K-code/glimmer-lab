@@ -1,0 +1,18 @@
+{
+  "schema_version": "1",
+  "run_id": "moon-facts-json-2k-autoregressive",
+  "artifacts": [
+    {
+      "name": "collection/artifacts.json",
+      "sha256": "sha256:a3fc5c828a005cd67083feed05a05358e246659cebe41856c2e2c45d622d68fd"
+    },
+    {
+      "name": "final_record.json",
+      "sha256": "sha256:8ab1c3ac4600054928255f0be4abaac3583f36fd13015422d0ccfdb1c612f40b"
+    },
+    {
+      "name": "verification.json",
+      "sha256": "sha256:d79f9009155f2c9587cf1908bfafe7eb6f69f1fa15f7064c14c993b4eb78fb42"
+    }
+  ]
+}

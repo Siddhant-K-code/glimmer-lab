@@ -1,0 +1,7 @@
+=========================== short test summary info ============================
+FAILED tests/test_codex_hooks.py::TestCodexHooks::test_codex_tool_call_and_result_are_linked_by_tool_use_id
+FAILED tests/test_http_proxy.py::TestRecordHTTPTracestateParent::test_save_failure_not_about_the_parent_still_fails
+FAILED tests/test_non_object_event_data.py::TestCommandsThatDoNotReadTheDataAreUnchanged::test_list_shows_every_session
+3 failed, 5684 passed, 20 skipped, 1 warning, 81735 subtests passed in 577.01s (0:09:37)
+
+[exited with code 0]

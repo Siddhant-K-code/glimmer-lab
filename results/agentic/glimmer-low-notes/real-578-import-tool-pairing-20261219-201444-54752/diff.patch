@@ -1,0 +1,209 @@
+diff --git a/docs/commands.md b/docs/commands.md
+index 317c9d3..5db15f2 100644
+--- a/docs/commands.md
++++ b/docs/commands.md
+@@ -201,7 +201,7 @@ opt-out and deletes the local anonymous installation ID. `DO_NOT_TRACK=1` or
+ ```
+ agent-strace import <path.jsonl> [--discover]
+ ```
+-Import a Claude Code JSONL session log or a [GitHub Agentic Workflows](gh-aw.md) `aw_session.jsonl` file. `import` reads Claude Code transcripts and gh-aw aw_session.jsonl files only; capture Codex, GitHub Copilot CLI and other agents with hooks (see [`setup`](#setup)). `--discover` lists available sessions in `~/.claude/projects/`. It lists only regular files, or symlinks to them, and skips entries it cannot read, such as a broken symlink. The imported session starts with a `session_start` event, which holds the `cwd` when the log records a working directory.
++Import a Claude Code JSONL session log or a [GitHub Agentic Workflows](gh-aw.md) `aw_session.jsonl` file. `import` reads Claude Code transcripts and gh-aw aw_session.jsonl files only; capture Codex, GitHub Copilot CLI and other agents with hooks (see [`setup`](#setup)). Each `tool_result` is linked to the `tool_call` with the same `tool_use` ID, so a tool call exports as one span with its result; a result matching no call stays unpaired. Sessions imported before this linking need a re-import (delete the imported session first, since importing the same log again is a no-op). It lists only regular files, or symlinks to them, and skips entries it cannot read, such as a broken symlink. The imported session starts with a `session_start` event, which holds the `cwd` when the log records a working directory.
+ 
+ The first JSON-object line that is not skipped (see below) decides the
+ format. A gh-aw `aw_session.jsonl` file starts with a `session.format` record;
+diff --git a/src/agent_trace/jsonl_import.py b/src/agent_trace/jsonl_import.py
+index af8124a..a89733d 100755
+--- a/src/agent_trace/jsonl_import.py
++++ b/src/agent_trace/jsonl_import.py
+@@ -22,6 +22,7 @@ from pathlib import Path
+ from typing import Any, Iterator
+ 
+ from .models import EventType, SessionMeta, TraceEvent, usable_number, usable_time
++from .pairing import link_response
+ from .redact import redact_data
+ from .store import TraceStore, resolve_trace_dir, validate_session_id
+ from .transcript_import import transcript_format
+@@ -495,6 +496,9 @@ def _import_jsonl(
+     redacted_events: list[TraceEvent] = []
+     pending_compaction: set[str] = set()
+     pending_context: dict[str, str] = {}
++    # Tool calls awaiting a result, by Claude ``tool_use`` ID, so a
++    # ``tool_result`` can be linked to its call like a hook-recorded one.
++    pending_tool_calls: dict[str, TraceEvent] = {}
+ 
+     # Claude Code writes one line per content block of a response, and each
+     # line repeats the response's usage. Count it once, on the last line.
+@@ -573,17 +577,29 @@ def _import_jsonl(
+                 for tr in tool_results:
+                     _c, hit = _redact_text(tr["content"], store.redact)
+                     preview = (_c[:2000] + "..." if len(_c) > 2000 else _c) if _c else ""
++                    data: dict[str, Any] = {
++                        "tool_use_id": tr["tool_use_id"],
++                        # ``result`` is what the exporters read; keep
++                        # ``content_preview`` for readers of the old key.
++                        "result": preview,
++                        "content_preview": preview,
++                        **({"is_error": True} if tr["is_error"] else {}),
++                        **provenance,
++                    }
++                    call = (
++                        pending_tool_calls.pop(tr["tool_use_id"], None)
++                        if isinstance(tr["tool_use_id"], str) and tr["tool_use_id"] else None
++                    )
++                    if call is not None:
++                        data["tool_name"] = call.data.get("tool_name", "")
+                     event = TraceEvent(
+                         event_type=EventType.TOOL_RESULT,
+                         timestamp=ts,
+                         session_id=meta.session_id,
+-                        data={
+-                            "tool_use_id": tr["tool_use_id"],
+-                            "content_preview": preview,
+-                            **({"is_error": True} if tr["is_error"] else {}),
+-                            **provenance,
+-                        },
++                        data=data,
+                     )
++                    if call is not None:
++                        link_response(event, call.event_id, call.timestamp)
+                     if hit:
+                         redacted_events.append(event)
+                     events.append(event)
+@@ -656,6 +672,7 @@ def _import_jsonl(
+                         "tool_name": tc["name"],
+                         "arguments": tc["input"],
+                         "request_id": tc["id"],
++                        "tool_use_id": tc["id"],
+                         **provenance,
+                     }
+                     caller = tc.get("caller", {})
+@@ -674,6 +691,8 @@ def _import_jsonl(
+                         data=tool_data,
+                     )
+                     events.append(event)
++                    if isinstance(tc["id"], str) and tc["id"]:
++                        pending_tool_calls[tc["id"]] = event
+                     meta.tool_calls += 1
+ 
+             # Log assistant text whenever present, including messages that also
+diff --git a/src/agent_trace/otlp.py b/src/agent_trace/otlp.py
+index 0d8c26e..0234162 100644
+--- a/src/agent_trace/otlp.py
++++ b/src/agent_trace/otlp.py
+@@ -515,6 +515,21 @@ def _tool_span_name(tool_name: object) -> str:
+     return f"{_OP_EXECUTE_TOOL} {tool_name}"
+ 
+ 
++def _tool_call_id(call_event: TraceEvent | None, fallback: TraceEvent) -> str:
++    """The call ID a tool span names: the provider's ID when recorded.
++
++    A ``tool_use_id`` (imported Claude transcripts) or ``request_id`` names
++    the call as the model saw it; fall back to the stored event ID, as
++    hook-recorded calls have no provider ID.
++    """
++    if call_event is not None and isinstance(call_event.data, Mapping):
++        for key in ("tool_use_id", "request_id"):
++            value = call_event.data.get(key)
++            if isinstance(value, str) and value:
++                return value
++    return event_id_of(call_event if call_event else fallback)
++
++
+ def _float_value(data: Mapping[str, Any], keys: tuple[str, ...]) -> float | None:
+     for key in keys:
+         if key not in data or isinstance(data[key], bool):
+@@ -1892,7 +1907,7 @@ def session_to_otlp_genai(
+             tool_attrs: dict = {
+                 _SEMCONV_TOOL_NAME: tool_name,
+                 _SEMCONV_OP: _OP_EXECUTE_TOOL,
+-                _SEMCONV_TOOL_CALL_ID: event_id_of(call_event if call_event else event),
++                _SEMCONV_TOOL_CALL_ID: _tool_call_id(call_event, event),
+                 _OI_SPAN_KIND: "TOOL",
+                 _OI_SESSION_ID: meta.session_id,
+                 **_conversation_attributes(meta),
+@@ -1901,7 +1916,10 @@ def session_to_otlp_genai(
+             if call_event:
+                 tool_attrs.update(_tool_input_attributes(call_event.data.get("arguments", {})))
+                 tool_attrs.update(_event_trace_attributes(call_event, "request"))
+-            result = event.data.get("result", "")
++            result = event.data.get("result", "") or event.data.get("content_preview", "")
++            failed = isinstance(event.data, Mapping) and event.data.get("is_error") is True
++            if failed:
++                tool_attrs[_SEMCONV_ERROR_TYPE] = _tool_error_type(event)
+             if result:
+                 tool_attrs["gen_ai.tool.output"] = str(result)[:500]
+                 output_value, output_mime = _io_value(result, _TOOL_RESULT_LIMIT)
+@@ -1924,7 +1942,10 @@ def session_to_otlp_genai(
+                     span_start + duration_ns / 1_000_000_000
+                 ),
+                 "attributes": _make_attributes(tool_attrs),
+-                "status": {"code": 0},  # STATUS_CODE_UNSET
++                "status": (
++                    {"code": 2, "message": str(result)[:200]} if failed
++                    else {"code": 0}  # STATUS_CODE_UNSET
++                ),
+             }, call_event, event))
+ 
+         elif event.event_type == EventType.ERROR:
+@@ -1956,7 +1977,7 @@ def session_to_otlp_genai(
+             error_attrs: dict[str, Any] = {
+                 _SEMCONV_TOOL_NAME: tool_name,
+                 _SEMCONV_OP: _OP_EXECUTE_TOOL,
+-                _SEMCONV_TOOL_CALL_ID: event_id_of(call_event if call_event else event),
++                _SEMCONV_TOOL_CALL_ID: _tool_call_id(call_event, event),
+                 _SEMCONV_ERROR_TYPE: error_type,
+                 _OI_SPAN_KIND: "TOOL",
+                 _OI_SESSION_ID: meta.session_id,
+diff --git a/tests/test_jsonl_import.py b/tests/test_jsonl_import.py
+index c2f7b75..3cdc1bc 100644
+--- a/tests/test_jsonl_import.py
++++ b/tests/test_jsonl_import.py
+@@ -68,6 +68,48 @@ class TestJSONLImport(unittest.TestCase):
+         self.assertIs(results["t1"]["is_error"], True)
+         self.assertNotIn("is_error", results["t2"])
+ 
++    def test_tool_result_links_to_its_tool_call(self):
++        path = self._write_jsonl([
++            {"type": "user", "sessionId": "link1",
++             "timestamp": "2025-01-01T00:00:00Z",
++             "message": {"role": "user", "content": "glob it"}, "uuid": "u1"},
++            {"type": "assistant", "sessionId": "link1",
++             "timestamp": "2025-01-01T00:00:01Z",
++             "message": {"role": "assistant", "model": "claude-sonnet-4-20250514",
++                         "content": [{"type": "tool_use", "id": "toolu_1",
++                                      "name": "Glob", "input": {"pattern": "*.py"}}]},
++             "uuid": "u2"},
++            {"type": "user", "sessionId": "link1",
++             "timestamp": "2025-01-01T00:00:03Z",
++             "message": {"role": "user", "content": [
++                 {"type": "tool_result", "tool_use_id": "toolu_1", "content": "a.py"},
++                 {"type": "tool_result", "tool_use_id": "toolu_orphan", "content": "x"}]},
++             "uuid": "u3"},
++        ])
++        session_id = import_jsonl(path, store=self.store)
++        events = self.store.load_events(session_id)
++        calls = [e for e in events if e.event_type == EventType.TOOL_CALL]
++        results = {e.data["tool_use_id"]: e for e in events
++                   if e.event_type == EventType.TOOL_RESULT}
++        self.assertEqual(calls[0].data["tool_use_id"], "toolu_1")
++        self.assertEqual(calls[0].data["request_id"], "toolu_1")
++        linked = results["toolu_1"]
++        self.assertEqual(linked.parent_id, calls[0].event_id)
++        self.assertEqual(linked.duration_ms, 2000)
++        self.assertEqual(linked.data["tool_name"], "Glob")
++        self.assertEqual(linked.data["result"], "a.py")
++        self.assertEqual(results["toolu_orphan"].parent_id, "")
++
++        meta = self.store.load_meta(session_id)
++        payload = session_to_otlp_genai(meta, events)
++        spans = payload["resourceSpans"][0]["scopeSpans"][0]["spans"]
++        tool_spans = [s for s in spans if s["name"].startswith("execute_tool")]
++        self.assertEqual(len(tool_spans), 2)
++        attrs = {a["key"]: a["value"] for a in tool_spans[0]["attributes"]}
++        self.assertEqual(attrs["gen_ai.tool.name"]["stringValue"], "Glob")
++        self.assertEqual(attrs["gen_ai.tool.call.id"]["stringValue"], "toolu_1")
++        self.assertIn("a.py", attrs["gen_ai.tool.call.result"]["stringValue"])
++
+     def test_import_basic_session(self):
+         path = self._write_jsonl([
+             {

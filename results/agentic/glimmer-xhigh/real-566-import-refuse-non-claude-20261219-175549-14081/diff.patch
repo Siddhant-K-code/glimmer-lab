@@ -1,0 +1,272 @@
+diff --git a/docs/commands.md b/docs/commands.md
+index 3882dae..dd6085a 100644
+--- a/docs/commands.md
++++ b/docs/commands.md
+@@ -183,12 +183,21 @@ opt-out and deletes the local anonymous installation ID. `DO_NOT_TRACK=1` or
+ ```
+ agent-strace import <path.jsonl> [--discover]
+ ```
+-Import a Claude Code JSONL session log. `--discover` lists available sessions in `~/.claude/projects/`. It lists only regular files, or symlinks to them, and skips entries it cannot read, such as a broken symlink. The imported session starts with a `session_start` event, which holds the `cwd` when the log records a working directory.
++Import a Claude Code JSONL session log. It reads Claude Code transcripts
++only: a Codex rollout or a Copilot CLI `events.jsonl` is refused, not
++imported as an empty Claude Code session, and a file with no Claude Code
++transcript record is refused too. `--discover` lists available sessions in
++`~/.claude/projects/`. It lists only regular files, or symlinks to them, and
++skips entries it cannot read, such as a broken symlink. The imported session
++starts with a `session_start` event, which holds the `cwd` when the log
++records a working directory.
+ 
+ The session ID is the first `sessionId` in the log that is a usable session
+ ID: 1 to 128 ASCII letters, digits, dots, underscores or hyphens, starting
+ with a letter or digit. When the log has none, the ID is the file name without
+-`.jsonl`. When that is not usable either, `import` exits 1. If the trace
++`.jsonl`. When that is not usable either, `import` exits 1. The file-name
++fallback is used only for a log that holds at least one Claude Code
++transcript record. If the trace
+ directory already holds a session with that ID, `import` writes nothing,
+ prints `Session <id> is already imported; nothing written.` with the
+ session's directory, and exits 0, so importing the same file twice does not
+@@ -214,6 +223,17 @@ These errors print one line to stderr, exit 1 and write nothing:
+ - `Cannot import <path>: <reason>`: neither the log nor its file name holds a
+   usable session ID, or the trace store refuses the session, for example
+   because it was erased.
++- `Cannot import <path>: is a Codex rollout; import reads Claude Code
++  transcripts. Capture Codex with hooks: agent-strace setup --cli codex`:
++  the first record is `session_meta`.
++- `Cannot import <path>: is a Copilot session; import reads Claude Code
++  transcripts. Capture Copilot with hooks: agent-strace setup --cli copilot`:
++  the first record is `session.start` with `producer: copilot-agent`.
++- `Cannot import <path>: no Claude Code transcript records in the log`: no
++  line is a Claude Code transcript record, for example a line whose `type`
++  is `user`, `assistant`, `system` or `summary`. The file-name fallback is
++  not used for such input, so it never produces a session ID such as
++  `events`.
+ 
+ Claude Code writes one log line per content block of a model response and
+ repeats the response's token usage on each. The import keeps that usage once,
+@@ -222,6 +242,14 @@ on the response's last line, so token totals, request counts and
+ count the usage once per line; delete the session's directory and import the
+ log again to correct their totals.
+ 
++Compatibility note: earlier versions accepted any JSONL file, so a Codex
++rollout or a Copilot CLI `events.jsonl` "imported" as an empty session
++labelled `claude-code` with 0 tool calls, 0 LLM requests and 0 tokens, and
++a second Copilot import was reported as already imported. Those files now
++fail with exit 1 and write nothing, as does any file with no Claude Code
++transcript record. Capture Codex and Copilot sessions with hooks instead:
++`agent-strace setup --cli codex` and `agent-strace setup --cli copilot`.
++
+ ---
+ 
+ ## Replay and inspection
+diff --git a/src/agent_trace/jsonl_import.py b/src/agent_trace/jsonl_import.py
+index a6c0786..ffc1615 100755
+--- a/src/agent_trace/jsonl_import.py
++++ b/src/agent_trace/jsonl_import.py
+@@ -32,6 +32,46 @@ _TOKEN_KEYS = (
+     "cache_read_input_tokens",
+ )
+ 
++# Entry types a Claude Code transcript carries. A log with no line of one
++# of these types is not a Claude Code transcript, however usable its file
++# name is; importing it would write an empty session labelled claude-code.
++_CLAUDE_ENTRY_TYPES = frozenset({
++    "user",
++    "assistant",
++    "system",
++    "summary",
++    "file-history-snapshot",
++    "progress",
++})
++
++
++def _foreign_import_error(raw: dict[str, Any]) -> str | None:
++    """Return why ``raw``, the first record of a log, is a known non-Claude format, else None.
++
++    A Codex rollout starts with ``session_meta`` and a Copilot CLI
++    ``events.jsonl`` starts with ``session.start`` from ``copilot-agent``.
++    Import reads Claude Code transcripts only, so both are refused before
++    anything is written.
++    """
++    entry_type = raw.get("type")
++    if entry_type == "session_meta":
++        return (
++            "is a Codex rollout; import reads Claude Code transcripts. "
++            "Capture Codex with hooks: agent-strace setup --cli codex"
++        )
++    if entry_type == "session.start":
++        producer = raw.get("producer")
++        if not isinstance(producer, str):
++            data = raw.get("data")
++            if isinstance(data, dict):
++                producer = data.get("producer")
++        if producer == "copilot-agent":
++            return (
++                "is a Copilot session; import reads Claude Code transcripts. "
++                "Capture Copilot with hooks: agent-strace setup --cli copilot"
++            )
++    return None
++
+ 
+ def _token_count(value: object) -> int:
+     """Return ``value`` if it is an int >= 0 and not a bool, else 0.
+@@ -307,8 +347,10 @@ def import_jsonl(
+     OSError
+         The log cannot be opened or read.
+     ValueError
+-        Neither the log nor its file name holds a usable session ID, or the
+-        store refuses the session.
++        The first record is a Codex rollout or a Copilot session, the log
++        holds no Claude Code transcript record, neither the log nor its
++        file name holds a usable session ID, or the store refuses the
++        session.
+     """
+     if store is None:
+         store = TraceStore(resolve_trace_dir(trace_dir))
+@@ -332,6 +374,8 @@ def _import_jsonl(
+     first_ts = 0.0
+     last_ts = 0.0
+     entries: list[dict[str, Any]] = []
++    has_claude_record = False
++    first_record = True
+ 
+     for line in _log_lines(path):
+         line = line.strip()
+@@ -348,6 +392,16 @@ def _import_jsonl(
+         if not isinstance(raw, dict) or _too_deep(raw):
+             continue
+ 
++        if first_record:
++            first_record = False
++            foreign = _foreign_import_error(raw)
++            if foreign:
++                raise ValueError(foreign)
++
++        entry_type = raw.get("type")
++        if isinstance(entry_type, str) and entry_type in _CLAUDE_ENTRY_TYPES:
++            has_claude_record = True
++
+         # Skip queue operations
+         if raw.get("type") in ("queue-operation",):
+             continue
+@@ -368,6 +422,12 @@ def _import_jsonl(
+             extra_meta["git_branch"] = raw.get("gitBranch", "")
+             extra_meta["version"] = raw.get("version", "")
+ 
++    # A log with no Claude Code record is not a transcript, whatever its
++    # file name is: falling back to the stem would give an unrecognised
++    # file a session ID such as ``events`` and write an empty session.
++    if not has_claude_record:
++        raise ValueError("no Claude Code transcript records in the log")
++
+     # Only Claude's own sessionId becomes gen_ai.conversation.id; the file-name
+     # fallback below is not a native conversation ID.
+     conversation_id = session_id
+diff --git a/tests/test_jsonl_import.py b/tests/test_jsonl_import.py
+index f992a00..563c9d6 100644
+--- a/tests/test_jsonl_import.py
++++ b/tests/test_jsonl_import.py
+@@ -1017,14 +1017,99 @@ class TestMalformedLog(unittest.TestCase):
+                 over = _with_field(1, "message.content.1.input", _nested(kind, 65 - 4))
+                 self.assertEqual(self._session(over), self._session(without))
+ 
+-    def test_log_of_only_unusable_lines_imports_as_an_empty_session(self):
++    def test_log_of_only_unusable_lines_fails_with_one_line(self):
+         path = self._write("empty2.jsonl", b'not json\n[1]\n'
+                            b'{"type":"user","sessionId":"x1","message":{"content":"\xff"}}\n'
+                            b'{"type":"user","sessionId":"x1","message":{"content":"caf\xc3')
+ 
+-        self.assertEqual(self._import(path), "empty2")
+-        self.assertEqual(len(self._events("empty2")), 2)
+-        self.assertNotIn("conversation_id", self._meta("empty2"))
++        code, err = self._cli(path)
++
++        self.assertEqual(code, 1)
++        self.assertEqual(err, f"Cannot import {path}: "
++                              f"no Claude Code transcript records in the log\n")
++        self.assertEqual(self._session_dirs(), [])
++
++    def test_codex_rollout_is_refused_with_one_line(self):
++        path = self._write("rollout-2026-01-01.jsonl", [
++            {"type": "session_meta", "timestamp": "2026-01-01T00:00:00Z",
++             "payload": {"id": "codex-1", "cwd": "/work"}},
++            {"type": "event_msg", "timestamp": "2026-01-01T00:00:01Z",
++             "payload": {"type": "item_completed",
++                         "item": {"type": "CommandExecution", "command": ["ls"]}}},
++        ])
++
++        code, err = self._cli(path)
++
++        self.assertEqual(code, 1)
++        self.assertEqual(err, f"Cannot import {path}: is a Codex rollout; "
++                              f"import reads Claude Code transcripts. Capture Codex "
++                              f"with hooks: agent-strace setup --cli codex\n")
++        self.assertEqual(self._session_dirs(), [])
++
++    def test_copilot_events_log_is_refused_with_one_line(self):
++        path = self._write("events.jsonl", [
++            {"type": "session.start", "timestamp": "2026-01-01T00:00:00Z",
++             "producer": "copilot-agent", "data": {"context": {"cwd": "/work"}}},
++            {"type": "user.message", "timestamp": "2026-01-01T00:00:01Z",
++             "data": {"content": "hi"}},
++            {"type": "tool.execution_start", "timestamp": "2026-01-01T00:00:02Z",
++             "data": {"toolCallId": "t1", "toolName": "bash"}},
++        ])
++
++        for _ in range(2):
++            code, err = self._cli(path)
++
++            self.assertEqual(code, 1)
++            self.assertIn("is a Copilot session", err)
++            self.assertIn("import reads Claude Code transcripts", err)
++            self.assertIn("agent-strace setup --cli copilot", err)
++            self.assertEqual(err.count("\n"), 1)
++            # Never written, so a second import is refused the same way,
++            # not reported as already imported.
++            self.assertEqual(self._session_dirs(), [])
++
++    def test_copilot_producer_nested_in_data_is_refused(self):
++        path = self._write("events.jsonl", [
++            {"type": "session.start", "timestamp": "2026-01-01T00:00:00Z",
++             "data": {"producer": "copilot-agent", "context": {"cwd": "/work"}}},
++        ])
++
++        code, err = self._cli(path)
++
++        self.assertEqual(code, 1)
++        self.assertIn("Copilot", err)
++        self.assertEqual(self._session_dirs(), [])
++
++    def test_file_with_no_claude_records_fails_with_one_line(self):
++        for name, records in (
++            ("random.jsonl", [{"type": "event", "sessionId": "r1"},
++                              {"type": "something-else", "sessionId": "r1"}]),
++            ("empty.jsonl", []),
++            ("garbage.jsonl", b"not json\n[1, 2]\n"),
++        ):
++            with self.subTest(name=name):
++                path = self._write(name, records)
++
++                code, err = self._cli(path)
++
++                self.assertEqual(code, 1)
++                self.assertEqual(err, f"Cannot import {path}: "
++                                      f"no Claude Code transcript records in the log\n")
++                self.assertEqual(self._session_dirs(), [])
++
++    def test_transcript_with_unknown_lines_still_imports(self):
++        path = self._write("mixed1.jsonl", [
++            {"type": "mystery", "sessionId": "mixed1",
++             "timestamp": "2026-01-01T00:00:00Z"},
++            _entry("mixed1", uuid="u1", timestamp="2026-01-01T00:00:01Z"),
++            {"type": "another-unknown", "sessionId": "mixed1",
++             "timestamp": "2026-01-01T00:00:02Z"},
++        ])
++
++        code, _ = self._cli(path)
++
++        self.assertEqual(code, 0)
++        self.assertEqual(self._prompts("mixed1"), ["hello"])
+ 
+     @unittest.skipIf(os.name == "nt", "POSIX file modes and symlinks")
+     @unittest.skipIf(hasattr(os, "geteuid") and os.geteuid() == 0, "root ignores file modes")

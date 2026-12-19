@@ -1,0 +1,149 @@
+{
+  "schema_version": "1",
+  "run_id": "moon-facts-json-2k-autoregressive",
+  "started_at": "2026-12-19T13:07:39.890203Z",
+  "ended_at": "2026-12-19T13:07:40.323531Z",
+  "platform": {
+    "os_name": "Linux",
+    "os_version": "6.8.0-134-generic",
+    "architecture": "x86_64",
+    "cpu_model": null,
+    "cpu_cores": 7,
+    "total_memory_gb": 70.66597366333008,
+    "accelerator": null
+  },
+  "model": {
+    "model_id": "muse-glimmer-1.5",
+    "model_revision": null,
+    "tokenizer_revision": null,
+    "quantization": null,
+    "model_family": null
+  },
+  "runtime": {
+    "name": "openai-compatible-api",
+    "version": null,
+    "backend": null,
+    "git_revision": null,
+    "provider": "vllm-box"
+  },
+  "command": {
+    "argv": [
+      "llmtracefx-optimizer",
+      "workloads",
+      "run-api",
+      "--matrix",
+      "/home/riftuser/lab/ltfx/matrix-pack/manifest.json",
+      "--run-id",
+      "moon-facts-json-2k-autoregressive",
+      "--provider",
+      "vllm-box",
+      "--endpoint",
+      "http://127.0.0.1:18000/v1/chat/completions",
+      "--model-id",
+      "muse-glimmer-1.5",
+      "--api-key-env",
+      "NO_KEY",
+      "--request-timeout",
+      "600.0",
+      "--max-stream-events",
+      "10000",
+      "--temperature",
+      "0.0",
+      "--top-logprobs",
+      "20",
+      "--reasoning-effort",
+      "low"
+    ],
+    "config_hash": "sha256:735df6b0034a5796426f4cf6a38b1eaa5fdbb394d68e516233dbe039a9bbec29",
+    "workload_hash": "sha256:6dc841e24e7cc86b4661071674fd93ca23b9fd6c483e18dc92042056273fdc9e",
+    "config": {
+      "provider": "vllm-box",
+      "endpoint_origin": "http://127.0.0.1:18000",
+      "endpoint_path": "/v1/chat/completions",
+      "endpoint_query_pair_count": 0,
+      "endpoint_query_identity": {
+        "delimiter_present": false,
+        "raw_query_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "model_id": "muse-glimmer-1.5",
+      "model_revision": null,
+      "request_parameters": {
+        "model": "muse-glimmer-1.5",
+        "stream": true,
+        "max_tokens": 2048,
+        "temperature": 0.0,
+        "logprobs": true,
+        "top_logprobs": 20
+      },
+      "provider_extensions": {
+        "reasoning_effort": "low"
+      },
+      "finish_reasons": {
+        "terminal": [
+          "content_filter",
+          "function_call",
+          "length",
+          "sensitive",
+          "stop",
+          "tool_calls"
+        ],
+        "failure": [
+          "model_context_window_exceeded",
+          "network_error"
+        ]
+      },
+      "request_timeout_seconds": 600.0,
+      "retained_event_limit": 20000,
+      "system_prompt_sha256": null
+    }
+  },
+  "repetition": {
+    "warmup_repetitions": 0,
+    "measured_repetitions": 1,
+    "repetition_index": 0,
+    "seed": null
+  },
+  "tokens": {
+    "input_tokens": null,
+    "context_tokens": null,
+    "generated_tokens": null,
+    "provenance": null
+  },
+  "timing": {
+    "model_load": null,
+    "tokenize": null,
+    "prefill": null,
+    "decode": null,
+    "total": {
+      "value": 433.2272199999352,
+      "provenance": "measured_wall_clock",
+      "unit": "ms"
+    }
+  },
+  "speculative": {
+    "enabled": false,
+    "method": null,
+    "configured_depth": null,
+    "proposed_tokens": null,
+    "accepted_tokens": null,
+    "verification_time": null
+  },
+  "memory": {
+    "active": null,
+    "cache": null,
+    "peak": null,
+    "wired": null
+  },
+  "power": {
+    "average_power": null,
+    "energy": null
+  },
+  "instruments": null,
+  "outcome": {
+    "success": true,
+    "quality_score": null,
+    "quality_metric": null,
+    "notes": null
+  },
+  "error": null
+}

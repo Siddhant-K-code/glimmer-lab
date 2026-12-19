@@ -1,0 +1,18 @@
+{
+  "schema_version": "1",
+  "run_id": "grep-tool-2k-autoregressive",
+  "artifacts": [
+    {
+      "name": "collection/artifacts.json",
+      "sha256": "sha256:704ccda48b9fa6afc4b54d554d27db70a4c1a53e3d9d1228ea9659a187bf731c"
+    },
+    {
+      "name": "final_record.json",
+      "sha256": "sha256:01021b7c6d8610e40357822bc2e4ba2768a48b3ff22d66c2285a9a7f6da01a31"
+    },
+    {
+      "name": "verification.json",
+      "sha256": "sha256:62591de6870e06657a267d4b0338021a2a067e11990dba2c06c3cffff043f82c"
+    }
+  ]
+}

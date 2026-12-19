@@ -1,0 +1,9 @@
+# Same prompt with and without a word count, greedy, as-served server (NVFP4, DFlash-2 15 tokens, prefix cache),
+# one request at a time, 19 Dec 2026 14:2x UTC. tokens/step from vLLM's spec_decode counters around each request.
+low   "Write a long story about a lighthouse keeper ..."       out  1873 tok  147.2 tok/s  tokens/step 2.21  answer words 1477  reasoning chars 145
+low   "Write a 500-word story about a lighthouse keeper ..."   out   966 tok  154.3 tok/s  tokens/step 2.26  answer words  683  reasoning chars 453
+xhigh "Write a long story about a lighthouse keeper ..."       out  8556 tok  137.9 tok/s  tokens/step 2.25  answer words 3007  reasoning chars 20266
+xhigh "Write a 500-word story about a lighthouse keeper ..."   out  6953 tok  465.6 tok/s  tokens/step 7.41  answer words  500  reasoning chars 21253
+# throughput.py prompt ("Write a long story about a lighthouse (variant 3).", low, 512 tokens), with and without
+# min_tokens/ignore_eos: 143.8 to 144.0 tok/s and 2.08 tokens/step in all four forms, so forcing the length does not
+# change the drafter's acceptance.

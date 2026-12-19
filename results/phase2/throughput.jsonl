@@ -1,0 +1,12 @@
+{"label": "served-dflash", "concurrency": 1, "requests": 2, "tokens": 1024, "wall_s": 7.07, "tok_per_s": 144.7, "median_request_s": 3.54}
+{"label": "served-dflash", "concurrency": 8, "requests": 16, "tokens": 8192, "wall_s": 11.5, "tok_per_s": 712.6, "median_request_s": 5.61}
+{"label": "served-dflash", "concurrency": 32, "requests": 64, "tokens": 32768, "wall_s": 33.88, "tok_per_s": 967.2, "median_request_s": 16.68}
+{"label": "batchinv-dflash", "concurrency": 1, "requests": 2, "tokens": 1024, "wall_s": 14.73, "tok_per_s": 69.5, "median_request_s": 7.37}
+{"label": "batchinv-dflash", "concurrency": 8, "requests": 16, "tokens": 8192, "wall_s": 16.72, "tok_per_s": 490.0, "median_request_s": 8.1}
+{"label": "batchinv-dflash", "concurrency": 32, "requests": 64, "tokens": 32768, "wall_s": 31.17, "tok_per_s": 1051.2, "median_request_s": 14.89}
+{"label": "batchinv-nodflash", "concurrency": 1, "requests": 2, "tokens": 1024, "wall_s": 30.35, "tok_per_s": 33.7, "median_request_s": 15.18}
+{"label": "batchinv-nodflash", "concurrency": 8, "requests": 16, "tokens": 8192, "wall_s": 30.66, "tok_per_s": 267.2, "median_request_s": 15.32}
+{"label": "batchinv-nodflash", "concurrency": 32, "requests": 64, "tokens": 32768, "wall_s": 30.66, "tok_per_s": 1068.7, "median_request_s": 15.32}
+{"label": "nodflash", "concurrency": 1, "requests": 2, "tokens": 1024, "wall_s": 12.69, "tok_per_s": 80.7, "median_request_s": 6.34}
+{"label": "nodflash", "concurrency": 8, "requests": 16, "tokens": 8192, "wall_s": 13.12, "tok_per_s": 624.3, "median_request_s": 6.55}
+{"label": "nodflash", "concurrency": 32, "requests": 64, "tokens": 32768, "wall_s": 15.18, "tok_per_s": 2158.6, "median_request_s": 7.59}

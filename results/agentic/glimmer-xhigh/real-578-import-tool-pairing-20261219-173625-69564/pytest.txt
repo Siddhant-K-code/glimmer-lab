@@ -1,0 +1,107 @@
+............................................................................... [ 48%]
+.............................................. [ 76%]
+...............................F.......                                                                 [100%]
+=================================== FAILURES ===================================
+__ TestImportedToolResults.test_a_result_pairs_only_within_its_context_stream __
+
+self = <tests.test_jsonl_import.TestImportedToolResults testMethod=test_a_result_pairs_only_within_its_context_stream>
+
+    def test_a_result_pairs_only_within_its_context_stream(self):
+        sidechain = {"isSidechain": True, "agentId": "explore"}
+        sid = self._import([
+            _prompt_line(),
+            _assistant_line("a1", "2026-01-01T10:00:01.000Z", "msg_1",
+                            [_tool_use("toolu_main", "Glob", pattern="*.py")], _USAGE),
+            _assistant_line("a2", "2026-01-01T10:00:01.000Z", "msg_1",
+                            [_tool_use("toolu_both", "Grep", pattern="x")], _USAGE,
+                            stop_reason="tool_use"),
+            {**_assistant_line("s1", "2026-01-01T10:00:02.000Z", "msg_s1",
+                               [_tool_use("toolu_both", "Read", file_path="a.py")], _USAGE,
+                               stop_reason="tool_use"), **sidechain},
+            {**_results_line("s2", "2026-01-01T10:00:03.000Z",
+                             {"tool_use_id": "toolu_both", "content": "read"},
+                             {"tool_use_id": "toolu_main", "content": "stray"}), **sidechain},
+            _results_line("u2", "2026-01-01T10:00:04.000Z",
+                          {"tool_use_id": "toolu_both", "content": "grep"},
+                          {"tool_use_id": "toolu_main", "content": "glob"}),
+        ])
+        events = self.store.load_events(sid)
+        calls = {e.event_id: e.data["tool_name"] for e in events
+                 if e.event_type == EventType.TOOL_CALL}
+        paired = {(r.data["context_stream"], r.data["tool_use_id"]): calls.get(r.parent_id)
+                  for r in events if r.event_type == EventType.TOOL_RESULT}
+>       self.assertEqual(paired, {
+            ("sidechain:explore", "toolu_both"): "Read",
+            ("sidechain:explore", "toolu_main"): None,
+            ("main", "toolu_both"): "Grep",
+            ("main", "toolu_main"): "Glob",
+        })
+E       AssertionError: {('si[73 chars]n'): 'Glob', ('main', 'toolu_both'): None, ('m[21 chars]None} != {('si[73 chars]n'): None, ('main', 'toolu_both'): 'Grep', ('m[23 chars]lob'}
+E       - {('main', 'toolu_both'): None,
+E       ?                          ^^^
+E       
+E       + {('main', 'toolu_both'): 'Grep',
+E       ?                          ^^^ ++
+E       
+E       -  ('main', 'toolu_main'): None,
+E       ?                          ^ ^^
+E       
+E       +  ('main', 'toolu_main'): 'Glob',
+E       ?                          ^^^ ^^
+E       
+E          ('sidechain:explore', 'toolu_both'): 'Read',
+E       -  ('sidechain:explore', 'toolu_main'): 'Glob'}
+E       ?                                       ^^^ ^^
+E       
+E       +  ('sidechain:explore', 'toolu_main'): None}
+E       ?                                       ^ ^^
+
+tests/test_jsonl_import.py:1615: AssertionError
+_ TestImportedToolResults.test_an_error_result_exports_a_failed_tool_span (convert='session_to_otlp_genai') _
+
+self = <tests.test_jsonl_import.TestImportedToolResults testMethod=test_an_error_result_exports_a_failed_tool_span>
+
+    def test_an_error_result_exports_a_failed_tool_span(self):
+        sid = self._glob_transcript(content="Path does not exist: /nope", is_error=True)
+        for convert, name in ((session_to_otlp_genai, "execute_tool Glob"),
+                              (session_to_otlp, "tool/Glob")):
+            with self.subTest(convert=convert.__name__):
+                root, *_ = self._spans(sid, convert)
+                [span] = self._tool_spans(sid, convert)
+                self.assertEqual(span["name"], name)
+                self.assertEqual(span["status"],
+                                 {"code": 2, "message": "Path does not exist: /nope"})
+                self.assertIn("exception", [event["name"] for event in span["events"]])
+                attrs = _span_attrs(span)
+                self.assertEqual(attrs["gen_ai.tool.call.id"], "toolu_01Glob")
+>               self.assertNotIn("gen_ai.tool.call.result", attrs)
+E               AssertionError: 'gen_ai.tool.call.result' unexpectedly found in {'gen_ai.tool.name': 'Glob', 'gen_ai.operation.name': 'execute_tool', 'gen_ai.tool.call.id': 'toolu_01Glob', 'openinference.span.kind': 'TOOL', 'session.id': 'imp1', 'gen_ai.conversation.id': 'imp1', 'tool.name': 'Glob', 'gen_ai.tool.input.pattern': '**/*.py', 'input.value': '{"pattern":"**/*.py"}', 'input.mime_type': 'application/json', 'gen_ai.tool.call.arguments': '{"pattern":"**/*.py"}', 'agent.strace.request.event_id': 'f0ba26f31d2d', 'agent.strace.request.redacted': False, 'agent.strace.request.previous_hash': 'fabaf6d0bd9ebc880d6a6a7d145f88bf016b87e08b1e99677164d6d6c6db25f5', 'agent.strace.request.provenance': '{"context_stream": "main", "source_uuid": "a1"}', 'gen_ai.tool.output': 'Path does not exist: /nope', 'output.value': 'Path does not exist: /nope', 'output.mime_type': 'text/plain', 'gen_ai.tool.call.result': 'Path does not exist: /nope', 'error.type': '_OTHER', 'agent.strace.response.event_id': 'd3abd5d06017', 'agent.strace.response.redacted': False, 'agent.strace.response.parent_event_id': 'f0ba26f31d2d', 'agent.strace.response.previous_hash': '39ad9c4730934c8598e47bea719a596bdbf950079dd7f2aa691d72f8b1b626c4', 'agent.strace.response.provenance': '{"context_stream": "main", "source_uuid": "u2"}', 'metadata': '{"agent_strace": {"request.event_id": "f0ba26f31d2d", "request.redacted": false, "request.previous_hash": "fabaf6d0bd9ebc880d6a6a7d145f88bf016b87e08b1e99677164d6d6c6db25f5", "request.provenance": {"context_stream": "main", "source_uuid": "a1"}, "response.event_id": "d3abd5d06017", "response.redacted": false, "response.parent_event_id": "f0ba26f31d2d", "response.previous_hash": "39ad9c4730934c8598e47bea719a596bdbf950079dd7f2aa691d72f8b1b626c4", "response.provenance": {"context_stream": "main", "source_uuid": "u2"}}}'}
+
+tests/test_jsonl_import.py:1532: AssertionError
+_ TestImportedToolResults.test_an_error_result_exports_a_failed_tool_span (convert='session_to_otlp') _
+
+self = <tests.test_jsonl_import.TestImportedToolResults testMethod=test_an_error_result_exports_a_failed_tool_span>
+
+    def test_an_error_result_exports_a_failed_tool_span(self):
+        sid = self._glob_transcript(content="Path does not exist: /nope", is_error=True)
+        for convert, name in ((session_to_otlp_genai, "execute_tool Glob"),
+                              (session_to_otlp, "tool/Glob")):
+            with self.subTest(convert=convert.__name__):
+                root, *_ = self._spans(sid, convert)
+                [span] = self._tool_spans(sid, convert)
+                self.assertEqual(span["name"], name)
+                self.assertEqual(span["status"],
+                                 {"code": 2, "message": "Path does not exist: /nope"})
+                self.assertIn("exception", [event["name"] for event in span["events"]])
+                attrs = _span_attrs(span)
+                self.assertEqual(attrs["gen_ai.tool.call.id"], "toolu_01Glob")
+                self.assertNotIn("gen_ai.tool.call.result", attrs)
+>               self.assertNotIn("tool.output", attrs)
+E               AssertionError: 'tool.output' unexpectedly found in {'gen_ai.tool.name': 'Glob', 'gen_ai.operation.name': 'tool.call', 'gen_ai.tool.call.id': 'toolu_01Glob', 'tool.input.pattern': '**/*.py', 'tool.output': 'Path does not exist: /nope', 'error.message': 'Path does not exist: /nope'}
+
+tests/test_jsonl_import.py:1533: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_jsonl_import.py::TestImportedToolResults::test_a_result_pairs_only_within_its_context_stream
+SUBFAILED(convert='session_to_otlp_genai') tests/test_jsonl_import.py::TestImportedToolResults::test_an_error_result_exports_a_failed_tool_span
+SUBFAILED(convert='session_to_otlp') tests/test_jsonl_import.py::TestImportedToolResults::test_an_error_result_exports_a_failed_tool_span
+3 failed, 163 passed, 562 subtests passed in 11.42s

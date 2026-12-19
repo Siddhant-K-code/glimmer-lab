@@ -1,0 +1,4317 @@
+{
+  "schema_version": "1",
+  "run_id": "train-meet-2k-autoregressive",
+  "collected_at": "2026-12-19T13:11:26.529815Z",
+  "plan": {
+    "schema_version": "1",
+    "provider": "vllm-box",
+    "method": "POST",
+    "endpoint_origin": "http://127.0.0.1:18000",
+    "endpoint_path": "/v1/chat/completions",
+    "endpoint_query_keys": [],
+    "model_id": "muse-glimmer-1.5",
+    "model_revision": null,
+    "credential_env_var": "NO_KEY",
+    "credential_header_name": "Authorization",
+    "header_names": [
+      "Accept",
+      "Authorization",
+      "Content-Type"
+    ],
+    "messages": [
+      {
+        "role": "user",
+        "characters": 8323,
+        "content_sha256": "sha256:488f698fc198465f1f715d8e5e00d8de99fde7424964ea4338ef772cf94d98c1"
+      }
+    ],
+    "request_parameters": {
+      "logprobs": true,
+      "max_tokens": 2048,
+      "model": "muse-glimmer-1.5",
+      "stream": true,
+      "temperature": 0.0,
+      "top_logprobs": 20
+    },
+    "provider_extensions": {
+      "reasoning_effort": "low"
+    },
+    "finish_reasons": {
+      "failure": [
+        "model_context_window_exceeded",
+        "network_error"
+      ],
+      "terminal": [
+        "content_filter",
+        "function_call",
+        "length",
+        "sensitive",
+        "stop",
+        "tool_calls"
+      ]
+    },
+    "request_timeout_seconds": 600.0,
+    "retained_event_limit": 20000,
+    "command": [
+      "llmtracefx-optimizer",
+      "workloads",
+      "run-api",
+      "--matrix",
+      "/home/riftuser/lab/ltfx/matrix-pack/manifest.json",
+      "--run-id",
+      "train-meet-2k-autoregressive",
+      "--provider",
+      "vllm-box",
+      "--endpoint",
+      "http://127.0.0.1:18000/v1/chat/completions",
+      "--model-id",
+      "muse-glimmer-1.5",
+      "--api-key-env",
+      "NO_KEY",
+      "--request-timeout",
+      "600.0",
+      "--max-stream-events",
+      "10000",
+      "--temperature",
+      "0.0",
+      "--top-logprobs",
+      "20",
+      "--reasoning-effort",
+      "low"
+    ],
+    "config_hash": "sha256:735df6b0034a5796426f4cf6a38b1eaa5fdbb394d68e516233dbe039a9bbec29",
+    "workload_hash": "sha256:488f698fc198465f1f715d8e5e00d8de99fde7424964ea4338ef772cf94d98c1"
+  },
+  "success": true,
+  "response_id": "chatcmpl-9006f2876929c5d9",
+  "provider_request_id": null,
+  "response_model": "muse-glimmer-1.5",
+  "system_fingerprint": "vllm-0.35.0-a543e2d3",
+  "response_provider": null,
+  "finish_reason": "stop",
+  "finish_reason_classification": "terminal",
+  "finish_reason_code": "stop",
+  "usage": {
+    "reported": false,
+    "provenance": "provider_reported",
+    "prompt_tokens": null,
+    "completion_tokens": null,
+    "total_tokens": null,
+    "cached_prompt_tokens": null,
+    "reasoning_tokens": null,
+    "cache_write_tokens": null,
+    "cost_usd": null,
+    "malformed_fields": []
+  },
+  "timeline": {
+    "clock": "monotonic_client_perf_counter",
+    "provenance": "measured_wall_clock",
+    "response_headers_offset_ms": 15.629608000381268,
+    "first_body_chunk_offset_ms": 36.51729000011983,
+    "first_content_token_offset_ms": 1534.173715000179,
+    "last_event_offset_ms": 1951.334200999554,
+    "completed_offset_ms": 1951.4059670000279,
+    "events": [
+      {
+        "index": 0,
+        "offset_ms": 36.51729000011983,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 1,
+        "offset_ms": 37.211494999610295,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 2,
+        "offset_ms": 47.731992000080936,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 3,
+        "offset_ms": 61.20696699963446,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 4,
+        "offset_ms": 74.31413599988446,
+        "kind": "reasoning",
+        "characters": 3
+      },
+      {
+        "index": 5,
+        "offset_ms": 87.81418800026586,
+        "kind": "reasoning",
+        "characters": 7
+      },
+      {
+        "index": 6,
+        "offset_ms": 101.22787900036201,
+        "kind": "reasoning",
+        "characters": 6
+      },
+      {
+        "index": 7,
+        "offset_ms": 114.42475599960744,
+        "kind": "reasoning",
+        "characters": 1
+      },
+      {
+        "index": 8,
+        "offset_ms": 127.99065400031395,
+        "kind": "reasoning",
+        "characters": 3
+      },
+      {
+        "index": 9,
+        "offset_ms": 141.31915100006154,
+        "kind": "reasoning",
+        "characters": 3
+      },
+      {
+        "index": 10,
+        "offset_ms": 155.883532000189,
+        "kind": "reasoning",
+        "characters": 6
+      },
+      {
+        "index": 11,
+        "offset_ms": 168.20382799960498,
+        "kind": "reasoning",
+        "characters": 3
+      },
+      {
+        "index": 12,
+        "offset_ms": 181.46228400019027,
+        "kind": "reasoning",
+        "characters": 1
+      },
+      {
+        "index": 13,
+        "offset_ms": 194.84286999977485,
+        "kind": "reasoning",
+        "characters": 2
+      },
+      {
+        "index": 14,
+        "offset_ms": 208.27734799968312,
+        "kind": "reasoning",
+        "characters": 1
+      },
+      {
+        "index": 15,
+        "offset_ms": 221.56477899989113,
+        "kind": "reasoning",
+        "characters": 2
+      },
+      {
+        "index": 16,
+        "offset_ms": 234.99612100022205,
+        "kind": "reasoning",
+        "characters": 7
+      },
+      {
+        "index": 17,
+        "offset_ms": 248.42732300021453,
+        "kind": "reasoning",
+        "characters": 7
+      },
+      {
+        "index": 18,
+        "offset_ms": 261.323251000249,
+        "kind": "reasoning",
+        "characters": 5
+      },
+      {
+        "index": 19,
+        "offset_ms": 274.8337339999125,
+        "kind": "reasoning",
+        "characters": 6
+      },
+      {
+        "index": 20,
+        "offset_ms": 288.4337969999251,
+        "kind": "reasoning",
+        "characters": 1
+      },
+      {
+        "index": 21,
+        "offset_ms": 301.2642399999095,
+        "kind": "reasoning",
+        "characters": 1
+      },
+      {
+        "index": 22,
+        "offset_ms": 314.8938289996295,
+        "kind": "reasoning",
+        "characters": 2
+      },
+      {
+        "index": 23,
+        "offset_ms": 328.51251600004616,
+        "kind": "reasoning",
+        "characters": 4
+      },
+      {
+        "index": 24,
+        "offset_ms": 341.83233800013113,
+        "kind": "reasoning",
+        "characters": 1
+      },
+      {
+        "index": 25,
+        "offset_ms": 354.97724800006836,
+        "kind": "reasoning",
+        "characters": 2
+      },
+      {
+        "index": 26,
+        "offset_ms": 368.56487699969875,
+        "kind": "reasoning",
+        "characters": 3
+      },
+      {
+        "index": 27,
+        "offset_ms": 381.96304499979306,
+        "kind": "reasoning",
+        "characters": 2
+      },
+      {
+        "index": 28,
+        "offset_ms": 395.1204699997106,
+        "kind": "reasoning",
+        "characters": 1
+      },
+      {
+        "index": 29,
+        "offset_ms": 408.6557399996309,
+        "kind": "reasoning",
+        "characters": 3
+      },
+      {
+        "index": 30,
+        "offset_ms": 422.02348099999654,
+        "kind": "reasoning",
+        "characters": 5
+      },
+      {
+        "index": 31,
+        "offset_ms": 435.47512300028757,
+        "kind": "reasoning",
+        "characters": 5
+      },
+      {
+        "index": 32,
+        "offset_ms": 448.82002099984675,
+        "kind": "reasoning",
+        "characters": 5
+      },
+      {
+        "index": 33,
+        "offset_ms": 462.1453230001862,
+        "kind": "reasoning",
+        "characters": 1
+      },
+      {
+        "index": 34,
+        "offset_ms": 475.438553999993,
+        "kind": "reasoning",
+        "characters": 8
+      },
+      {
+        "index": 35,
+        "offset_ms": 488.8276470001074,
+        "kind": "reasoning",
+        "characters": 5
+      },
+      {
+        "index": 36,
+        "offset_ms": 502.129593999598,
+        "kind": "reasoning",
+        "characters": 3
+      },
+      {
+        "index": 37,
+        "offset_ms": 515.3274539998165,
+        "kind": "reasoning",
+        "characters": 3
+      },
+      {
+        "index": 38,
+        "offset_ms": 529.0385159996731,
+        "kind": "reasoning",
+        "characters": 1
+      },
+      {
+        "index": 39,
+        "offset_ms": 542.2599309995348,
+        "kind": "reasoning",
+        "characters": 2
+      },
+      {
+        "index": 40,
+        "offset_ms": 555.3846229995543,
+        "kind": "reasoning",
+        "characters": 6
+      },
+      {
+        "index": 41,
+        "offset_ms": 569.0457620003144,
+        "kind": "reasoning",
+        "characters": 1
+      },
+      {
+        "index": 42,
+        "offset_ms": 582.0066830001451,
+        "kind": "reasoning",
+        "characters": 5
+      },
+      {
+        "index": 43,
+        "offset_ms": 595.6731300002502,
+        "kind": "reasoning",
+        "characters": 4
+      },
+      {
+        "index": 44,
+        "offset_ms": 609.1327969998019,
+        "kind": "reasoning",
+        "characters": 9
+      },
+      {
+        "index": 45,
+        "offset_ms": 622.4024029997963,
+        "kind": "reasoning",
+        "characters": 12
+      },
+      {
+        "index": 46,
+        "offset_ms": 635.5564899995443,
+        "kind": "reasoning",
+        "characters": 3
+      },
+      {
+        "index": 47,
+        "offset_ms": 649.2419349997363,
+        "kind": "reasoning",
+        "characters": 8
+      },
+      {
+        "index": 48,
+        "offset_ms": 662.5065420003011,
+        "kind": "reasoning",
+        "characters": 6
+      },
+      {
+        "index": 49,
+        "offset_ms": 675.6575729996257,
+        "kind": "reasoning",
+        "characters": 1
+      },
+      {
+        "index": 50,
+        "offset_ms": 689.2950949995793,
+        "kind": "reasoning",
+        "characters": 3
+      },
+      {
+        "index": 51,
+        "offset_ms": 702.6020029998108,
+        "kind": "reasoning",
+        "characters": 3
+      },
+      {
+        "index": 52,
+        "offset_ms": 715.925108999727,
+        "kind": "reasoning",
+        "characters": 2
+      },
+      {
+        "index": 53,
+        "offset_ms": 729.417638999621,
+        "kind": "reasoning",
+        "characters": 1
+      },
+      {
+        "index": 54,
+        "offset_ms": 742.5959809997948,
+        "kind": "reasoning",
+        "characters": 5
+      },
+      {
+        "index": 55,
+        "offset_ms": 756.0912259996257,
+        "kind": "reasoning",
+        "characters": 2
+      },
+      {
+        "index": 56,
+        "offset_ms": 769.4716120004159,
+        "kind": "reasoning",
+        "characters": 1
+      },
+      {
+        "index": 57,
+        "offset_ms": 782.7954499998668,
+        "kind": "reasoning",
+        "characters": 3
+      },
+      {
+        "index": 58,
+        "offset_ms": 796.1707069998738,
+        "kind": "reasoning",
+        "characters": 1
+      },
+      {
+        "index": 59,
+        "offset_ms": 809.5276289996036,
+        "kind": "reasoning",
+        "characters": 3
+      },
+      {
+        "index": 60,
+        "offset_ms": 822.8091769997263,
+        "kind": "reasoning",
+        "characters": 2
+      },
+      {
+        "index": 61,
+        "offset_ms": 836.3605579997966,
+        "kind": "reasoning",
+        "characters": 1
+      },
+      {
+        "index": 62,
+        "offset_ms": 849.6673640001973,
+        "kind": "reasoning",
+        "characters": 1
+      },
+      {
+        "index": 63,
+        "offset_ms": 862.9751230000693,
+        "kind": "reasoning",
+        "characters": 1
+      },
+      {
+        "index": 64,
+        "offset_ms": 876.379143000122,
+        "kind": "reasoning",
+        "characters": 1
+      },
+      {
+        "index": 65,
+        "offset_ms": 889.7930129996894,
+        "kind": "reasoning",
+        "characters": 2
+      },
+      {
+        "index": 66,
+        "offset_ms": 903.0885180000041,
+        "kind": "reasoning",
+        "characters": 2
+      },
+      {
+        "index": 67,
+        "offset_ms": 916.4663889996518,
+        "kind": "reasoning",
+        "characters": 1
+      },
+      {
+        "index": 68,
+        "offset_ms": 929.8578349998934,
+        "kind": "reasoning",
+        "characters": 1
+      },
+      {
+        "index": 69,
+        "offset_ms": 943.1574700001875,
+        "kind": "reasoning",
+        "characters": 1
+      },
+      {
+        "index": 70,
+        "offset_ms": 956.74738300022,
+        "kind": "reasoning",
+        "characters": 2
+      },
+      {
+        "index": 71,
+        "offset_ms": 970.0226799996017,
+        "kind": "reasoning",
+        "characters": 1
+      },
+      {
+        "index": 72,
+        "offset_ms": 983.1952309996268,
+        "kind": "reasoning",
+        "characters": 1
+      },
+      {
+        "index": 73,
+        "offset_ms": 996.6543769996861,
+        "kind": "reasoning",
+        "characters": 1
+      },
+      {
+        "index": 74,
+        "offset_ms": 1010.159720000047,
+        "kind": "reasoning",
+        "characters": 2
+      },
+      {
+        "index": 75,
+        "offset_ms": 1023.549393000394,
+        "kind": "reasoning",
+        "characters": 1
+      },
+      {
+        "index": 76,
+        "offset_ms": 1037.101633999555,
+        "kind": "reasoning",
+        "characters": 2
+      },
+      {
+        "index": 77,
+        "offset_ms": 1050.086332000319,
+        "kind": "reasoning",
+        "characters": 2
+      },
+      {
+        "index": 78,
+        "offset_ms": 1063.8809020001645,
+        "kind": "reasoning",
+        "characters": 1
+      },
+      {
+        "index": 79,
+        "offset_ms": 1077.3227950003275,
+        "kind": "reasoning",
+        "characters": 1
+      },
+      {
+        "index": 80,
+        "offset_ms": 1090.5323280003358,
+        "kind": "reasoning",
+        "characters": 2
+      },
+      {
+        "index": 81,
+        "offset_ms": 1104.2464860001928,
+        "kind": "reasoning",
+        "characters": 2
+      },
+      {
+        "index": 82,
+        "offset_ms": 1117.377679999663,
+        "kind": "reasoning",
+        "characters": 1
+      },
+      {
+        "index": 83,
+        "offset_ms": 1131.0671709998132,
+        "kind": "reasoning",
+        "characters": 2
+      },
+      {
+        "index": 84,
+        "offset_ms": 1144.4660320003095,
+        "kind": "reasoning",
+        "characters": 1
+      },
+      {
+        "index": 85,
+        "offset_ms": 1157.9387729998416,
+        "kind": "reasoning",
+        "characters": 2
+      },
+      {
+        "index": 86,
+        "offset_ms": 1171.4550269998654,
+        "kind": "reasoning",
+        "characters": 2
+      },
+      {
+        "index": 87,
+        "offset_ms": 1184.618772000249,
+        "kind": "reasoning",
+        "characters": 6
+      },
+      {
+        "index": 88,
+        "offset_ms": 1198.3513060004043,
+        "kind": "reasoning",
+        "characters": 1
+      },
+      {
+        "index": 89,
+        "offset_ms": 1211.6304199998922,
+        "kind": "reasoning",
+        "characters": 1
+      },
+      {
+        "index": 90,
+        "offset_ms": 1225.1363449995551,
+        "kind": "reasoning",
+        "characters": 2
+      },
+      {
+        "index": 91,
+        "offset_ms": 1238.6053569998694,
+        "kind": "reasoning",
+        "characters": 1
+      },
+      {
+        "index": 92,
+        "offset_ms": 1252.0372110002427,
+        "kind": "reasoning",
+        "characters": 2
+      },
+      {
+        "index": 93,
+        "offset_ms": 1265.5286179997347,
+        "kind": "reasoning",
+        "characters": 6
+      },
+      {
+        "index": 94,
+        "offset_ms": 1278.7358659998063,
+        "kind": "reasoning",
+        "characters": 1
+      },
+      {
+        "index": 95,
+        "offset_ms": 1292.3264709997966,
+        "kind": "reasoning",
+        "characters": 5
+      },
+      {
+        "index": 96,
+        "offset_ms": 1305.8291289999033,
+        "kind": "reasoning",
+        "characters": 4
+      },
+      {
+        "index": 97,
+        "offset_ms": 1319.2184809995524,
+        "kind": "reasoning",
+        "characters": 9
+      },
+      {
+        "index": 98,
+        "offset_ms": 1332.2847019999244,
+        "kind": "reasoning",
+        "characters": 12
+      },
+      {
+        "index": 99,
+        "offset_ms": 1345.8717399998932,
+        "kind": "reasoning",
+        "characters": 3
+      },
+      {
+        "index": 100,
+        "offset_ms": 1359.6622329996535,
+        "kind": "reasoning",
+        "characters": 8
+      },
+      {
+        "index": 101,
+        "offset_ms": 1372.9694599996947,
+        "kind": "reasoning",
+        "characters": 2
+      },
+      {
+        "index": 102,
+        "offset_ms": 1386.4442860003692,
+        "kind": "reasoning",
+        "characters": 2
+      },
+      {
+        "index": 103,
+        "offset_ms": 1399.904042000344,
+        "kind": "reasoning",
+        "characters": 1
+      },
+      {
+        "index": 104,
+        "offset_ms": 1412.8782979996686,
+        "kind": "reasoning",
+        "characters": 2
+      },
+      {
+        "index": 105,
+        "offset_ms": 1426.7979759997615,
+        "kind": "reasoning",
+        "characters": 2
+      },
+      {
+        "index": 106,
+        "offset_ms": 1440.128096999615,
+        "kind": "reasoning",
+        "characters": 4
+      },
+      {
+        "index": 107,
+        "offset_ms": 1453.5259960002804,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 108,
+        "offset_ms": 1467.0430209998813,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 109,
+        "offset_ms": 1480.4331360001015,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 110,
+        "offset_ms": 1493.9186009996774,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 111,
+        "offset_ms": 1507.3220809999839,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 112,
+        "offset_ms": 1520.8183459999418,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 113,
+        "offset_ms": 1534.173715000179,
+        "kind": "content",
+        "characters": 2
+      },
+      {
+        "index": 114,
+        "offset_ms": 1547.6436010003454,
+        "kind": "content",
+        "characters": 1
+      },
+      {
+        "index": 115,
+        "offset_ms": 1561.158200999671,
+        "kind": "content",
+        "characters": 2
+      },
+      {
+        "index": 116,
+        "offset_ms": 1574.381548999554,
+        "kind": "content",
+        "characters": 1
+      },
+      {
+        "index": 117,
+        "offset_ms": 1588.073476000318,
+        "kind": "content",
+        "characters": 3
+      },
+      {
+        "index": 118,
+        "offset_ms": 1601.3927359999798,
+        "kind": "content",
+        "characters": 9
+      },
+      {
+        "index": 119,
+        "offset_ms": 1614.5394089999172,
+        "kind": "content",
+        "characters": 6
+      },
+      {
+        "index": 120,
+        "offset_ms": 1628.323711000121,
+        "kind": "content",
+        "characters": 3
+      },
+      {
+        "index": 121,
+        "offset_ms": 1641.478730000017,
+        "kind": "content",
+        "characters": 1
+      },
+      {
+        "index": 122,
+        "offset_ms": 1655.2627009996286,
+        "kind": "content",
+        "characters": 3
+      },
+      {
+        "index": 123,
+        "offset_ms": 1668.9114649998373,
+        "kind": "content",
+        "characters": 3
+      },
+      {
+        "index": 124,
+        "offset_ms": 1682.1485999998913,
+        "kind": "content",
+        "characters": 2
+      },
+      {
+        "index": 125,
+        "offset_ms": 1695.4781389995333,
+        "kind": "content",
+        "characters": 1
+      },
+      {
+        "index": 126,
+        "offset_ms": 1708.9925299997049,
+        "kind": "content",
+        "characters": 3
+      },
+      {
+        "index": 127,
+        "offset_ms": 1722.4728359997243,
+        "kind": "content",
+        "characters": 5
+      },
+      {
+        "index": 128,
+        "offset_ms": 1735.6721280002603,
+        "kind": "content",
+        "characters": 6
+      },
+      {
+        "index": 129,
+        "offset_ms": 1749.3938400002662,
+        "kind": "content",
+        "characters": 1
+      },
+      {
+        "index": 130,
+        "offset_ms": 1762.7380080002695,
+        "kind": "content",
+        "characters": 3
+      },
+      {
+        "index": 131,
+        "offset_ms": 1776.2352549998468,
+        "kind": "content",
+        "characters": 3
+      },
+      {
+        "index": 132,
+        "offset_ms": 1789.6693129996493,
+        "kind": "content",
+        "characters": 3
+      },
+      {
+        "index": 133,
+        "offset_ms": 1803.1014979997053,
+        "kind": "content",
+        "characters": 1
+      },
+      {
+        "index": 134,
+        "offset_ms": 1816.5832060003595,
+        "kind": "content",
+        "characters": 1
+      },
+      {
+        "index": 135,
+        "offset_ms": 1829.8550660001638,
+        "kind": "content",
+        "characters": 1
+      },
+      {
+        "index": 136,
+        "offset_ms": 1843.5730820001481,
+        "kind": "content",
+        "characters": 1
+      },
+      {
+        "index": 137,
+        "offset_ms": 1856.8254550000347,
+        "kind": "content",
+        "characters": 6
+      },
+      {
+        "index": 138,
+        "offset_ms": 1870.3523200001655,
+        "kind": "content",
+        "characters": 6
+      },
+      {
+        "index": 139,
+        "offset_ms": 1883.7864970000737,
+        "kind": "content",
+        "characters": 1
+      },
+      {
+        "index": 140,
+        "offset_ms": 1897.044199999982,
+        "kind": "content",
+        "characters": 2
+      },
+      {
+        "index": 141,
+        "offset_ms": 1910.6940169995141,
+        "kind": "content",
+        "characters": 1
+      },
+      {
+        "index": 142,
+        "offset_ms": 1923.997218000295,
+        "kind": "content",
+        "characters": 2
+      },
+      {
+        "index": 143,
+        "offset_ms": 1937.4540879998676,
+        "kind": "content",
+        "characters": 1
+      },
+      {
+        "index": 144,
+        "offset_ms": 1951.1353649995726,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 145,
+        "offset_ms": 1951.334200999554,
+        "kind": "done",
+        "characters": 6
+      }
+    ],
+    "total_event_count": 146,
+    "retained_event_count": 146,
+    "dropped_event_count": 0,
+    "events_truncated": false,
+    "retained_event_limit": 20000
+  },
+  "statistics": {
+    "content_delta_count": 31,
+    "content_characters": 84,
+    "reasoning_delta_count": 103,
+    "reasoning_characters": 313,
+    "metadata_event_count": 11,
+    "comment_count": 0,
+    "inter_content_delta": {
+      "count": 30,
+      "mean_ms": 13.442679099989618,
+      "min_ms": 13.146672999937437,
+      "median_ms": 13.445523499740375,
+      "p95_ms": 13.783970999611483,
+      "max_ms": 13.784302000203752
+    },
+    "content_window_ms": 403.28037299968855,
+    "content_window_definition": "first content delta arrival to last content delta arrival, client-observed; excludes request, headers, leading metadata and the trailing usage/finish-reason/[DONE] events",
+    "content_delta_rate_per_second": 74.38993317937437,
+    "content_delta_rate_provenance": "derived",
+    "generation_window_ms": 1863.1399519999832,
+    "generation_window_definition": "first generated event arrival, reasoning or content, to the last, client-observed; equals content_window_ms when no reasoning delta was streamed",
+    "provider_completion_tokens_per_second": null,
+    "provider_completion_tokens_per_second_note": "provider-reported completion tokens divided by generation_window_ms; mixed provenance. completion_tokens includes reasoning tokens where the provider counts them, so the wider generation window is the matching denominator. The window starts at the first generated delta, so that delta's own generation time is excluded, and when the delta count is far below completion_tokens the window endpoints are delta boundaries rather than token boundaries. Treat this as a coarse estimate, not a measured per-token rate.",
+    "provider_completion_tokens_per_second_unavailable_reason": "the provider reported no completion token count, so there is no provider token count to divide by the observed generation window",
+    "provider_visible_completion_tokens_per_second": null,
+    "provider_visible_completion_tokens_per_second_note": "(completion tokens minus provider-reported reasoning tokens) divided by content_window_ms; mixed provenance. It is null whenever the provider did not report a reasoning token count, because a missing count is not zero and assuming it were would inflate the visible rate."
+  },
+  "rate_limit_headers": {},
+  "route_headers": {},
+  "stream_terminated_with_done": true,
+  "stream_had_unterminated_event": false,
+  "reasoning_content_returned": true,
+  "reasoning_text_persisted": false,
+  "failure": null,
+  "stream_conformance": {
+    "status": "pass",
+    "rules_checked": [
+      "reasoning-in-content",
+      "buffered-stream"
+    ],
+    "findings": []
+  },
+  "logprobs": {
+    "top_logprobs": 20,
+    "positions_seen": 38,
+    "positions_recorded": 38,
+    "reasoning_positions_skipped": 106,
+    "error": null,
+    "positions": [
+      [
+        "<|eom|>",
+        -0.056932367384433746,
+        [
+          [
+            "<|eom|>",
+            -0.056932367384433746
+          ],
+          [
+            " Ensure",
+            -2.9319324493408203
+          ],
+          [
+            " Need",
+            -7.74443244934082
+          ],
+          [
+            " Must",
+            -8.30693244934082
+          ],
+          [
+            " ensure",
+            -8.43193244934082
+          ],
+          [
+            " One",
+            -8.49443244934082
+          ],
+          [
+            " Sentence",
+            -8.80693244934082
+          ],
+          [
+            " ?",
+            -9.05693244934082
+          ],
+          [
+            " ?\n\n",
+            -9.30693244934082
+          ],
+          [
+            " First",
+            -9.43193244934082
+          ],
+          [
+            "?",
+            -9.43193244934082
+          ],
+          [
+            " Make",
+            -9.61943244934082
+          ],
+          [
+            " Keep",
+            -9.74443244934082
+          ],
+          [
+            " Or",
+            -10.05693244934082
+          ],
+          [
+            " first",
+            -10.24443244934082
+          ],
+          [
+            " sentence",
+            -10.30693244934082
+          ],
+          [
+            " That",
+            -10.61943244934082
+          ],
+          [
+            " one",
+            -10.68193244934082
+          ],
+          [
+            " That's",
+            -11.05693244934082
+          ],
+          [
+            " or",
+            -11.24443244934082
+          ]
+        ]
+      ],
+      [
+        "<|start|>",
+        -3.576278118089249e-07,
+        [
+          [
+            "<|start|>",
+            -3.576278118089249e-07
+          ],
+          [
+            "assistant",
+            -14.8125
+          ],
+          [
+            "<|message|>",
+            -20.703125
+          ],
+          [
+            "ell",
+            -22.125
+          ],
+          [
+            "a",
+            -22.1875
+          ],
+          [
+            " ",
+            -22.375
+          ],
+          [
+            " to",
+            -22.625
+          ],
+          [
+            "ant",
+            -22.75
+          ],
+          [
+            "ron",
+            -22.9375
+          ],
+          [
+            "?",
+            -22.9375
+          ],
+          [
+            " assistant",
+            -23.15625
+          ],
+          [
+            "amat",
+            -23.21875
+          ],
+          [
+            "aa",
+            -23.34375
+          ],
+          [
+            "ile",
+            -23.5625
+          ],
+          [
+            "\t",
+            -23.65625
+          ],
+          [
+            "...",
+            -23.65625
+          ],
+          [
+            "aaa",
+            -23.65625
+          ],
+          [
+            "678",
+            -23.8125
+          ],
+          [
+            "Assistant",
+            -23.8125
+          ],
+          [
+            "<|eom|>",
+            -23.84375
+          ]
+        ]
+      ],
+      [
+        "assistant",
+        0.0,
+        [
+          [
+            "assistant",
+            0.0
+          ],
+          [
+            " assistant",
+            -18.546875
+          ],
+          [
+            "old",
+            -19.296875
+          ],
+          [
+            "ellant",
+            -19.5390625
+          ],
+          [
+            "axis",
+            -19.90625
+          ],
+          [
+            "oint",
+            -19.953125
+          ],
+          [
+            "read",
+            -20.1875
+          ],
+          [
+            "anion",
+            -20.234375
+          ],
+          [
+            " Assistant",
+            -20.34375
+          ],
+          [
+            "action",
+            -20.59375
+          ],
+          [
+            "Assistant",
+            -21.0625
+          ],
+          [
+            "reci",
+            -21.15625
+          ],
+          [
+            "date",
+            -21.203125
+          ],
+          [
+            "user",
+            -21.25
+          ],
+          [
+            "romise",
+            -21.34375
+          ],
+          [
+            "ire",
+            -21.375
+          ],
+          [
+            "any",
+            -21.6875
+          ],
+          [
+            "image",
+            -21.6875
+          ],
+          [
+            "use",
+            -21.8125
+          ],
+          [
+            "ood",
+            -21.84375
+          ]
+        ]
+      ],
+      [
+        " to",
+        -1.1920928244535389e-07,
+        [
+          [
+            " to",
+            -1.1920928244535389e-07
+          ],
+          [
+            "assistant",
+            -15.65625
+          ],
+          [
+            " tothe",
+            -17.28125
+          ],
+          [
+            "<|start|>",
+            -20.8828125
+          ],
+          [
+            " al",
+            -20.9296875
+          ],
+          [
+            " self",
+            -21.453125
+          ],
+          [
+            " s\u0103",
+            -21.484375
+          ],
+          [
+            " at",
+            -21.6875
+          ],
+          [
+            "=self",
+            -21.734375
+          ],
+          [
+            "ACE",
+            -21.828125
+          ],
+          [
+            " too",
+            -21.921875
+          ],
+          [
+            "<|message|>",
+            -21.9375
+          ],
+          [
+            " the",
+            -22.078125
+          ],
+          [
+            "\":\"",
+            -22.15625
+          ],
+          [
+            " first",
+            -22.25
+          ],
+          [
+            " name",
+            -22.28125
+          ],
+          [
+            " \u03bd\u03b1",
+            -22.453125
+          ],
+          [
+            " last",
+            -22.671875
+          ],
+          [
+            " merged",
+            -22.6875
+          ],
+          [
+            " go",
+            -22.75
+          ]
+        ]
+      ],
+      [
+        "=user",
+        -3.576278118089249e-07,
+        [
+          [
+            "=user",
+            -3.576278118089249e-07
+          ],
+          [
+            ":user",
+            -15.703125
+          ],
+          [
+            "<|start|>",
+            -16.15625
+          ],
+          [
+            " user",
+            -17.7109375
+          ],
+          [
+            "=self",
+            -17.90625
+          ],
+          [
+            "/user",
+            -18.96875
+          ],
+          [
+            "(user",
+            -19.171875
+          ],
+          [
+            "=",
+            -19.1875
+          ],
+          [
+            ".user",
+            -19.609375
+          ],
+          [
+            "",
+            -19.6171875
+          ],
+          [
+            "assistant",
+            -19.9296875
+          ],
+          [
+            "",
+            -20.0
+          ],
+          [
+            "[user",
+            -20.53125
+          ],
+          [
+            "$user",
+            -21.21875
+          ],
+          [
+            " Mito",
+            -21.4375
+          ],
+          [
+            "uario",
+            -21.484375
+          ],
+          [
+            "575",
+            -21.65625
+          ],
+          [
+            "<|message|>",
+            -21.796875
+          ],
+          [
+            "",
+            -21.90625
+          ],
+          [
+            ",user",
+            -22.0
+          ]
+        ]
+      ],
+      [
+        "<|message|>",
+        -2.3841855067985307e-07,
+        [
+          [
+            "<|message|>",
+            -2.3841855067985307e-07
+          ],
+          [
+            " Excellence",
+            -19.109375
+          ],
+          [
+            "612",
+            -19.546875
+          ],
+          [
+            "608",
+            -20.09375
+          ],
+          [
+            "547",
+            -20.21875
+          ],
+          [
+            " Khan",
+            -20.21875
+          ],
+          [
+            " Klein",
+            -20.40625
+          ],
+          [
+            "\u5148",
+            -20.4375
+          ],
+          [
+            " lock",
+            -20.53125
+          ],
+          [
+            " Kore",
+            -20.53125
+          ],
+          [
+            "cd",
+            -20.53125
+          ],
+          [
+            "/c",
+            -20.625
+          ],
+          [
+            "\u65e0",
+            -20.875
+          ],
+          [
+            "ency",
+            -21.0
+          ],
+          [
+            "103",
+            -21.03125
+          ],
+          [
+            " Cole",
+            -21.03125
+          ],
+          [
+            "_generate",
+            -21.0625
+          ],
+          [
+            "251",
+            -21.0625
+          ],
+          [
+            " intellig",
+            -21.09375
+          ],
+          [
+            "\u0000",
+            -21.15625
+          ]
+        ]
+      ],
+      [
+        "11",
+        -5.960462772236497e-07,
+        [
+          [
+            "11",
+            -5.960462772236497e-07
+          ],
+          [
+            "**",
+            -14.812500953674316
+          ],
+          [
+            "12",
+            -16.1171875
+          ],
+          [
+            " ",
+            -16.888671875
+          ],
+          [
+            "##",
+            -17.25537109375
+          ],
+          [
+            "HH",
+            -17.422607421875
+          ],
+          [
+            "10",
+            -17.68359375
+          ],
+          [
+            "09",
+            -17.91796875
+          ],
+          [
+            "13",
+            -18.2578125
+          ],
+          [
+            "14",
+            -19.5
+          ],
+          [
+            "###",
+            -19.65625
+          ],
+          [
+            "<",
+            -20.0
+          ],
+          [
+            "#",
+            -20.1875
+          ],
+          [
+            "<|message|>",
+            -20.265625
+          ],
+          [
+            "[",
+            -20.328125
+          ],
+          [
+            "15",
+            -20.34375
+          ],
+          [
+            "H",
+            -20.515625
+          ],
+          [
+            "07",
+            -20.53125
+          ],
+          [
+            "$",
+            -20.59375
+          ],
+          [
+            "21",
+            -20.625
+          ]
+        ]
+      ],
+      [
+        ":",
+        0.0,
+        [
+          [
+            ":",
+            0.0
+          ],
+          [
+            "<|start|>",
+            -18.484375
+          ],
+          [
+            "<|message|>",
+            -18.734375
+          ],
+          [
+            ".",
+            -19.875
+          ],
+          [
+            "\uff1a",
+            -20.84375
+          ],
+          [
+            "\n",
+            -21.1875
+          ],
+          [
+            "&#",
+            -21.25
+          ],
+          [
+            " ",
+            -21.3125
+          ],
+          [
+            " :",
+            -21.65625
+          ],
+          [
+            "\n\n",
+            -21.9375
+          ],
+          [
+            ",",
+            -21.96875
+          ],
+          [
+            "_",
+            -22.0
+          ],
+          [
+            "\\:",
+            -22.09375
+          ],
+          [
+            "<|eot|>",
+            -22.5
+          ],
+          [
+            ":**",
+            -22.71875
+          ],
+          [
+            "h",
+            -22.8125
+          ],
+          [
+            "30",
+            -22.8125
+          ],
+          [
+            "-",
+            -22.84375
+          ],
+          [
+            ";",
+            -22.84375
+          ],
+          [
+            "\\u",
+            -22.84375
+          ]
+        ]
+      ],
+      [
+        "30",
+        -1.1920928244535389e-07,
+        [
+          [
+            "30",
+            -1.1920928244535389e-07
+          ],
+          [
+            "50",
+            -16.6875
+          ],
+          [
+            "45",
+            -19.046875
+          ],
+          [
+            "00",
+            -19.359375
+          ],
+          [
+            "40",
+            -19.4375
+          ],
+          [
+            "32",
+            -19.515625
+          ],
+          [
+            "31",
+            -19.71875
+          ],
+          [
+            "35",
+            -19.71875
+          ],
+          [
+            "20",
+            -20.09375
+          ],
+          [
+            " ",
+            -20.25
+          ],
+          [
+            "CO",
+            -20.40625
+          ],
+          [
+            "29",
+            -20.5625
+          ],
+          [
+            "38",
+            -20.65625
+          ],
+          [
+            "15",
+            -20.65625
+          ],
+          [
+            "33",
+            -20.84375
+          ],
+          [
+            "37",
+            -20.875
+          ],
+          [
+            "<|message|>",
+            -21.0625
+          ],
+          [
+            "<|eot|>",
+            -21.15625
+          ],
+          [
+            " Co",
+            -21.375
+          ],
+          [
+            "36",
+            -21.375
+          ]
+        ]
+      ],
+      [
+        "\n",
+        -0.041064657270908356,
+        [
+          [
+            "\n",
+            -0.041064657270908356
+          ],
+          [
+            "\n\n",
+            -3.228564739227295
+          ],
+          [
+            " The",
+            -8.228564262390137
+          ],
+          [
+            " Their",
+            -9.166064262390137
+          ],
+          [
+            "  \n",
+            -9.541064262390137
+          ],
+          [
+            " Combined",
+            -9.791064262390137
+          ],
+          [
+            " \n",
+            -10.103564262390137
+          ],
+          [
+            " They",
+            -10.291064262390137
+          ],
+          [
+            " \u2014",
+            -11.041064262390137
+          ],
+          [
+            " Together",
+            -12.197314262390137
+          ],
+          [
+            " \n\n",
+            -12.228564262390137
+          ],
+          [
+            "<|eot|>",
+            -12.791064262390137
+          ],
+          [
+            " With",
+            -12.978564262390137
+          ],
+          [
+            " At",
+            -13.009814262390137
+          ],
+          [
+            ".",
+            -13.041064262390137
+          ],
+          [
+            "\n \n",
+            -13.103564262390137
+          ],
+          [
+            " -",
+            -14.009814262390137
+          ],
+          [
+            "\n   \n",
+            -14.134814262390137
+          ],
+          [
+            ",",
+            -14.509814262390137
+          ],
+          [
+            "  \n\n",
+            -14.666064262390137
+          ]
+        ]
+      ],
+      [
+        "The",
+        -0.3228248357772827,
+        [
+          [
+            "The",
+            -0.3228248357772827
+          ],
+          [
+            "Their",
+            -1.6978248357772827
+          ],
+          [
+            "They",
+            -2.5728249549865723
+          ],
+          [
+            "With",
+            -4.697824954986572
+          ],
+          [
+            "At",
+            -5.572824954986572
+          ],
+          [
+            "Combined",
+            -5.885324954986572
+          ],
+          [
+            "Together",
+            -7.447824954986572
+          ],
+          [
+            "Relative",
+            -8.885324478149414
+          ],
+          [
+            "Closing",
+            -10.822824478149414
+          ],
+          [
+            "Combining",
+            -11.385324478149414
+          ],
+          [
+            "Because",
+            -11.416574478149414
+          ],
+          [
+            "Since",
+            -11.604074478149414
+          ],
+          [
+            "Travel",
+            -11.635324478149414
+          ],
+          [
+            "This",
+            -12.666574478149414
+          ],
+          [
+            " Their",
+            -13.010324478149414
+          ],
+          [
+            "Starting",
+            -13.229074478149414
+          ],
+          [
+            "Explanation",
+            -13.400949478149414
+          ],
+          [
+            "A",
+            -13.650949478149414
+          ],
+          [
+            "After",
+            -13.666574478149414
+          ],
+          [
+            "Joint",
+            -13.932199478149414
+          ]
+        ]
+      ],
+      [
+        " combined",
+        -0.4193415343761444,
+        [
+          [
+            " combined",
+            -0.4193415343761444
+          ],
+          [
+            " trains",
+            -1.1693415641784668
+          ],
+          [
+            " closing",
+            -3.794341564178467
+          ],
+          [
+            " relative",
+            -4.669341564178467
+          ],
+          [
+            "ir",
+            -9.794341087341309
+          ],
+          [
+            " two",
+            -11.794341087341309
+          ],
+          [
+            " Trains",
+            -12.856841087341309
+          ],
+          [
+            " approaching",
+            -13.481841087341309
+          ],
+          [
+            " meeting",
+            -13.888091087341309
+          ],
+          [
+            " train",
+            -14.278716087341309
+          ],
+          [
+            " ",
+            -14.302153587341309
+          ],
+          [
+            "combined",
+            -14.411528587341309
+          ],
+          [
+            " closure",
+            -14.661528587341309
+          ],
+          [
+            " total",
+            -14.817778587341309
+          ],
+          [
+            " Combined",
+            -15.661528587341309
+          ],
+          [
+            " time",
+            -15.899809837341309
+          ],
+          [
+            " approach",
+            -15.942778587341309
+          ],
+          [
+            "IR",
+            -15.954497337341309
+          ],
+          [
+            " Closing",
+            -16.028717041015625
+          ],
+          [
+            " trainees",
+            -16.042388916015625
+          ]
+        ]
+      ],
+      [
+        " speed",
+        -0.2069842368364334,
+        [
+          [
+            " speed",
+            -0.2069842368364334
+          ],
+          [
+            " closing",
+            -1.706984281539917
+          ],
+          [
+            " approach",
+            -5.706984043121338
+          ],
+          [
+            " relative",
+            -6.144484043121338
+          ],
+          [
+            " rate",
+            -10.300734519958496
+          ],
+          [
+            " approaching",
+            -10.519484519958496
+          ],
+          [
+            "Closing",
+            -11.113234519958496
+          ],
+          [
+            "closing",
+            -12.581984519958496
+          ],
+          [
+            " closure",
+            -13.003859519958496
+          ],
+          [
+            " Closing",
+            -13.035109519958496
+          ],
+          [
+            " speeds",
+            -13.246047019958496
+          ],
+          [
+            "Speed",
+            -13.878859519958496
+          ],
+          [
+            "speed",
+            -14.011672019958496
+          ],
+          [
+            " travel",
+            -15.781203269958496
+          ],
+          [
+            "_speed",
+            -15.820265769958496
+          ],
+          [
+            "peed",
+            -15.941359519958496
+          ],
+          [
+            " Speed",
+            -16.04682731628418
+          ],
+          [
+            " approaches",
+            -16.91010856628418
+          ],
+          [
+            " ",
+            -17.01167106628418
+          ],
+          [
+            "Relative",
+            -17.33198356628418
+          ]
+        ]
+      ],
+      [
+        " is",
+        -0.010671808384358883,
+        [
+          [
+            " is",
+            -0.010671808384358883
+          ],
+          [
+            " toward",
+            -5.135671615600586
+          ],
+          [
+            " of",
+            -5.573171615600586
+          ],
+          [
+            " closing",
+            -7.135671615600586
+          ],
+          [
+            " approaching",
+            -9.323171615600586
+          ],
+          [
+            " towards",
+            -9.979421615600586
+          ],
+          [
+            " closes",
+            -14.104421615600586
+          ],
+          [
+            " covering",
+            -15.541921615600586
+          ],
+          [
+            " relative",
+            -15.666921615600586
+          ],
+          [
+            "Closing",
+            -16.112234115600586
+          ],
+          [
+            " gives",
+            -16.120046615600586
+          ],
+          [
+            " approaches",
+            -16.299734115600586
+          ],
+          [
+            "closing",
+            -16.526296615600586
+          ],
+          [
+            " approach",
+            -16.580984115600586
+          ],
+          [
+            " was",
+            -16.752859115600586
+          ],
+          [
+            " ",
+            -17.084890365600586
+          ],
+          [
+            " covers",
+            -17.161062240600586
+          ],
+          [
+            "<|message|>",
+            -17.501577377319336
+          ],
+          [
+            " Closing",
+            -17.666921615600586
+          ],
+          [
+            "is",
+            -17.819265365600586
+          ]
+        ]
+      ],
+      [
+        " ",
+        -0.0003116837178822607,
+        [
+          [
+            " ",
+            -0.0003116837178822607
+          ],
+          [
+            " $",
+            -8.125311851501465
+          ],
+          [
+            " \\(",
+            -11.062811851501465
+          ],
+          [
+            " (",
+            -18.67218589782715
+          ],
+          [
+            " $$",
+            -18.76788902282715
+          ],
+          [
+            "<|eot|>",
+            -18.97882652282715
+          ],
+          [
+            "<|eom|>",
+            -19.00031089782715
+          ],
+          [
+            "120",
+            -19.21906089782715
+          ],
+          [
+            " $\\",
+            -20.30499839782715
+          ],
+          [
+            " the",
+            -20.30499839782715
+          ],
+          [
+            " initially",
+            -20.73468589782715
+          ],
+          [
+            " $(",
+            -20.98468589782715
+          ],
+          [
+            " **",
+            -21.03156089782715
+          ],
+          [
+            " a",
+            -21.17218589782715
+          ],
+          [
+            " at",
+            -21.53156089782715
+          ],
+          [
+            " speed",
+            -21.59406089782715
+          ],
+          [
+            " `",
+            -21.62531089782715
+          ],
+          [
+            " their",
+            -22.00031089782715
+          ],
+          [
+            "\u00a0",
+            -22.10968589782715
+          ],
+          [
+            "ed",
+            -22.17218589782715
+          ]
+        ]
+      ],
+      [
+        "120",
+        -0.3484574556350708,
+        [
+          [
+            "120",
+            -0.3484574556350708
+          ],
+          [
+            "70",
+            -1.2234574556350708
+          ],
+          [
+            "110",
+            -11.629707336425781
+          ],
+          [
+            "130",
+            -13.317207336425781
+          ],
+          [
+            "140",
+            -13.848457336425781
+          ],
+          [
+            "170",
+            -14.629707336425781
+          ],
+          [
+            " ",
+            -15.473457336425781
+          ],
+          [
+            "60",
+            -15.707832336425781
+          ],
+          [
+            "100",
+            -15.770332336425781
+          ],
+          [
+            "80",
+            -16.39533233642578
+          ],
+          [
+            "150",
+            -16.53595733642578
+          ],
+          [
+            "220",
+            -16.72345733642578
+          ],
+          [
+            "50",
+            -16.91095733642578
+          ],
+          [
+            "90",
+            -16.98126983642578
+          ],
+          [
+            "070",
+            -17.01251983642578
+          ],
+          [
+            "180",
+            -17.05939483642578
+          ],
+          [
+            "160",
+            -17.55158233642578
+          ],
+          [
+            "190",
+            -18.31330108642578
+          ],
+          [
+            "115",
+            -18.44611358642578
+          ],
+          [
+            " $",
+            -18.47736358642578
+          ]
+        ]
+      ],
+      [
+        " km",
+        0.0,
+        [
+          [
+            " km",
+            0.0
+          ],
+          [
+            "\u00a0km",
+            -16.96484375
+          ],
+          [
+            "<|message|>",
+            -17.78125
+          ],
+          [
+            "<|eot|>",
+            -18.078125
+          ],
+          [
+            "km",
+            -18.15625
+          ],
+          [
+            "\u202f",
+            -18.453125
+          ],
+          [
+            " mph",
+            -18.953125
+          ],
+          [
+            " kmh",
+            -19.65625
+          ],
+          [
+            "&nbsp",
+            -19.796875
+          ],
+          [
+            " \u043a\u043c",
+            -19.890625
+          ],
+          [
+            " kph",
+            -20.046875
+          ],
+          [
+            "_km",
+            -20.046875
+          ],
+          [
+            " \\",
+            -20.28125
+          ],
+          [
+            " KM",
+            -20.34375
+          ],
+          [
+            "\u00a0",
+            -20.4375
+          ],
+          [
+            "<|eom|>",
+            -20.59375
+          ],
+          [
+            " kilometers",
+            -20.875
+          ],
+          [
+            " Km",
+            -20.875
+          ],
+          [
+            "0",
+            -20.9375
+          ],
+          [
+            ",",
+            -21.0625
+          ]
+        ]
+      ],
+      [
+        "/h",
+        -1.1920928244535389e-07,
+        [
+          [
+            "/h",
+            -1.1920928244535389e-07
+          ],
+          [
+            " per",
+            -16.140625
+          ],
+          [
+            "/hour",
+            -16.8828125
+          ],
+          [
+            "<|message|>",
+            -18.0625
+          ],
+          [
+            "/H",
+            -18.203125
+          ],
+          [
+            "/",
+            -18.28125
+          ],
+          [
+            "/min",
+            -18.453125
+          ],
+          [
+            "/s",
+            -18.578125
+          ],
+          [
+            "<|eot|>",
+            -18.59375
+          ],
+          [
+            "ph",
+            -18.96875
+          ],
+          [
+            "/hr",
+            -19.03125
+          ],
+          [
+            ",",
+            -19.125
+          ],
+          [
+            "\\/",
+            -19.5
+          ],
+          [
+            " h",
+            -19.5625
+          ],
+          [
+            " /",
+            -19.9375
+          ],
+          [
+            "\\",
+            -20.15625
+          ],
+          [
+            "\\(",
+            -20.375
+          ],
+          [
+            "-h",
+            -20.46875
+          ],
+          [
+            "/j",
+            -20.5625
+          ],
+          [
+            "\\\\",
+            -20.5625
+          ]
+        ]
+      ],
+      [
+        ",",
+        -4.291525328881107e-06,
+        [
+          [
+            ",",
+            -4.291525328881107e-06
+          ],
+          [
+            " (",
+            -13.093753814697266
+          ],
+          [
+            " toward",
+            -13.406253814697266
+          ],
+          [
+            " so",
+            -14.531253814697266
+          ],
+          [
+            " towards",
+            -16.515628814697266
+          ],
+          [
+            " covering",
+            -16.812503814697266
+          ],
+          [
+            " closing",
+            -17.062503814697266
+          ],
+          [
+            " and",
+            -17.234378814697266
+          ],
+          [
+            " for",
+            -17.265628814697266
+          ],
+          [
+            "<|eot|>",
+            -17.980472564697266
+          ],
+          [
+            " ($",
+            -18.242191314697266
+          ],
+          [
+            " combined",
+            -19.130863189697266
+          ],
+          [
+            " ,",
+            -19.410160064697266
+          ],
+          [
+            " to",
+            -19.480472564697266
+          ],
+          [
+            " away",
+            -19.859378814697266
+          ],
+          [
+            " east",
+            -19.882816314697266
+          ],
+          [
+            " taking",
+            -19.992191314697266
+          ],
+          [
+            " over",
+            -20.093753814697266
+          ],
+          [
+            " cover",
+            -20.117191314697266
+          ],
+          [
+            " giving",
+            -20.273441314697266
+          ]
+        ]
+      ],
+      [
+        " so",
+        -0.001729184528812766,
+        [
+          [
+            " so",
+            -0.001729184528812766
+          ],
+          [
+            " covering",
+            -6.3767290115356445
+          ],
+          [
+            " closing",
+            -10.939229011535645
+          ],
+          [
+            " giving",
+            -12.189229011535645
+          ],
+          [
+            " taking",
+            -13.032979011535645
+          ],
+          [
+            " requiring",
+            -13.251729011535645
+          ],
+          [
+            " and",
+            -15.759541511535645
+          ],
+          [
+            " which",
+            -16.19704246520996
+          ],
+          [
+            " reaching",
+            -17.13844871520996
+          ],
+          [
+            " making",
+            -17.48024559020996
+          ],
+          [
+            " reducing",
+            -18.10133934020996
+          ],
+          [
+            "so",
+            -18.22047996520996
+          ],
+          [
+            " dividing",
+            -18.84547996520996
+          ],
+          [
+            " \u0442\u0430\u043a",
+            -19.04860496520996
+          ],
+          [
+            " cover",
+            -19.14235496520996
+          ],
+          [
+            "Closing",
+            -19.18922996520996
+          ],
+          [
+            "closing",
+            -19.27516746520996
+          ],
+          [
+            "-cover",
+            -19.37672996520996
+          ],
+          [
+            " meeting",
+            -19.53297996520996
+          ],
+          [
+            " for",
+            -19.97047996520996
+          ]
+        ]
+      ],
+      [
+        " they",
+        -0.7900415062904358,
+        [
+          [
+            " they",
+            -0.7900415062904358
+          ],
+          [
+            " ",
+            -1.290041446685791
+          ],
+          [
+            " covering",
+            -1.977541446685791
+          ],
+          [
+            " closing",
+            -2.790041446685791
+          ],
+          [
+            " the",
+            -2.915041446685791
+          ],
+          [
+            " meeting",
+            -4.477541446685791
+          ],
+          [
+            " it",
+            -5.227541446685791
+          ],
+          [
+            " $",
+            -9.19629192352295
+          ],
+          [
+            " traveling",
+            -10.13379192352295
+          ],
+          [
+            " taking",
+            -13.10254192352295
+          ],
+          [
+            " together",
+            -13.13379192352295
+          ],
+          [
+            " crossing",
+            -13.13379192352295
+          ],
+          [
+            " \\(",
+            -13.57129192352295
+          ],
+          [
+            " catching",
+            -13.72754192352295
+          ],
+          [
+            " reaching",
+            -13.97754192352295
+          ],
+          [
+            "closing",
+            -14.02441692352295
+          ],
+          [
+            " travelling",
+            -14.13379192352295
+          ],
+          [
+            " at",
+            -14.13379192352295
+          ],
+          [
+            " their",
+            -14.35254192352295
+          ],
+          [
+            " traversing",
+            -14.44629192352295
+          ]
+        ]
+      ],
+      [
+        " cover",
+        -0.02967832423746586,
+        [
+          [
+            " cover",
+            -0.02967832423746586
+          ],
+          [
+            " meet",
+            -3.9046783447265625
+          ],
+          [
+            " close",
+            -4.8421783447265625
+          ],
+          [
+            " need",
+            -7.2796783447265625
+          ],
+          [
+            " travel",
+            -8.029678344726562
+          ],
+          [
+            " take",
+            -8.592178344726562
+          ],
+          [
+            " Cover",
+            -13.451553344726562
+          ],
+          [
+            " traverse",
+            -14.060928344726562
+          ],
+          [
+            " require",
+            -14.824600219726562
+          ],
+          [
+            " reach",
+            -15.039932250976562
+          ],
+          [
+            " will",
+            -15.274795532226562
+          ],
+          [
+            " clear",
+            -15.982803344726562
+          ],
+          [
+            " must",
+            -16.193740844726562
+          ],
+          [
+            " covering",
+            -16.232803344726562
+          ],
+          [
+            "Cover",
+            -16.248428344726562
+          ],
+          [
+            "cover",
+            -16.256240844726562
+          ],
+          [
+            "_cover",
+            -16.334365844726562
+          ],
+          [
+            "-cover",
+            -16.623428344726562
+          ],
+          [
+            " cross",
+            -16.881240844726562
+          ],
+          [
+            " have",
+            -17.060928344726562
+          ]
+        ]
+      ],
+      [
+        " ",
+        -0.08893956243991852,
+        [
+          [
+            " ",
+            -0.08893956243991852
+          ],
+          [
+            " the",
+            -2.463939666748047
+          ],
+          [
+            " their",
+            -16.831127166748047
+          ],
+          [
+            " $",
+            -17.284252166748047
+          ],
+          [
+            " a",
+            -18.534252166748047
+          ],
+          [
+            " distance",
+            -19.745189666748047
+          ],
+          [
+            "<|eot|>",
+            -19.792064666748047
+          ],
+          [
+            "300",
+            -20.042064666748047
+          ],
+          [
+            " all",
+            -20.088939666748047
+          ],
+          [
+            "<|eom|>",
+            -20.260814666748047
+          ],
+          [
+            "the",
+            -20.557689666748047
+          ],
+          [
+            " separation",
+            -20.667064666748047
+          ],
+          [
+            " \\(",
+            -20.667064666748047
+          ],
+          [
+            "ing",
+            -20.667064666748047
+          ],
+          [
+            " its",
+            -20.760814666748047
+          ],
+          [
+            " in",
+            -20.823314666748047
+          ],
+          [
+            "-the",
+            -20.963939666748047
+          ],
+          [
+            " (",
+            -21.026439666748047
+          ],
+          [
+            " at",
+            -21.057689666748047
+          ],
+          [
+            " only",
+            -21.073314666748047
+          ]
+        ]
+      ],
+      [
+        "300",
+        -1.1920928244535389e-07,
+        [
+          [
+            "300",
+            -1.1920928244535389e-07
+          ],
+          [
+            " ",
+            -17.3359375
+          ],
+          [
+            "120",
+            -18.40625
+          ],
+          [
+            "280",
+            -18.59375
+          ],
+          [
+            "200",
+            -18.65625
+          ],
+          [
+            "30",
+            -18.65625
+          ],
+          [
+            "250",
+            -18.96875
+          ],
+          [
+            "100",
+            -19.0
+          ],
+          [
+            "240",
+            -19.40625
+          ],
+          [
+            "150",
+            -19.40625
+          ],
+          [
+            "3",
+            -19.46875
+          ],
+          [
+            "270",
+            -19.5
+          ],
+          [
+            "310",
+            -19.53125
+          ],
+          [
+            "600",
+            -19.59375
+          ],
+          [
+            "330",
+            -19.625
+          ],
+          [
+            "350",
+            -19.65625
+          ],
+          [
+            "500",
+            -19.71875
+          ],
+          [
+            "1",
+            -19.8125
+          ],
+          [
+            "302",
+            -19.9375
+          ],
+          [
+            "400",
+            -19.9375
+          ]
+        ]
+      ],
+      [
+        " km",
+        0.0,
+        [
+          [
+            " km",
+            0.0
+          ],
+          [
+            "km",
+            -17.75
+          ],
+          [
+            "<|eot|>",
+            -18.6875
+          ],
+          [
+            " kilometres",
+            -18.828125
+          ],
+          [
+            " kilometers",
+            -18.9375
+          ],
+          [
+            " miles",
+            -18.9375
+          ],
+          [
+            " \u043a\u043c",
+            -18.984375
+          ],
+          [
+            " \u00f7",
+            -19.03125
+          ],
+          [
+            "\u00a0km",
+            -19.453125
+          ],
+          [
+            " kg",
+            -19.5
+          ],
+          [
+            "<|message|>",
+            -19.59375
+          ],
+          [
+            "_km",
+            -19.78125
+          ],
+          [
+            "/",
+            -19.8125
+          ],
+          [
+            "<|eom|>",
+            -19.9375
+          ],
+          [
+            " in",
+            -19.96875
+          ],
+          [
+            " cm",
+            -20.28125
+          ],
+          [
+            " Km",
+            -20.40625
+          ],
+          [
+            " hours",
+            -20.5
+          ],
+          [
+            " distance",
+            -20.5625
+          ],
+          [
+            " k",
+            -20.6875
+          ]
+        ]
+      ],
+      [
+        " in",
+        -7.271740287251305e-06,
+        [
+          [
+            " in",
+            -7.271740287251305e-06
+          ],
+          [
+            " together",
+            -11.906257629394531
+          ],
+          [
+            " and",
+            -16.25000762939453
+          ],
+          [
+            " apart",
+            -16.42188262939453
+          ],
+          [
+            " after",
+            -16.42188262939453
+          ],
+          [
+            " /",
+            -17.18360137939453
+          ],
+          [
+            " at",
+            -17.69727325439453
+          ],
+          [
+            " (",
+            -17.75000762939453
+          ],
+          [
+            " relative",
+            -17.75782012939453
+          ],
+          [
+            " to",
+            -17.79492950439453
+          ],
+          [
+            " jointly",
+            -17.97632598876953
+          ],
+          [
+            " meeting",
+            -18.09668731689453
+          ],
+          [
+            ",",
+            -18.14844512939453
+          ],
+          [
+            " of",
+            -18.15137481689453
+          ],
+          [
+            " combined",
+            -18.27344512939453
+          ],
+          [
+            " closing",
+            -18.38867950439453
+          ],
+          [
+            " toward",
+            -18.39258575439453
+          ],
+          [
+            "/",
+            -18.48438262939453
+          ],
+          [
+            " approaching",
+            -18.63282012939453
+          ],
+          [
+            " ",
+            -18.86719512939453
+          ]
+        ]
+      ],
+      [
+        " ",
+        -2.9802276912960224e-06,
+        [
+          [
+            " ",
+            -2.9802276912960224e-06
+          ],
+          [
+            " $",
+            -12.84375286102295
+          ],
+          [
+            " \\(",
+            -15.07812786102295
+          ],
+          [
+            " exactly",
+            -15.76562786102295
+          ],
+          [
+            " two",
+            -18.704105377197266
+          ],
+          [
+            " a",
+            -19.656253814697266
+          ],
+          [
+            " about",
+            -19.703128814697266
+          ],
+          [
+            " the",
+            -19.796878814697266
+          ],
+          [
+            "<|eom|>",
+            -19.867191314697266
+          ],
+          [
+            "<|eot|>",
+            -20.343753814697266
+          ],
+          [
+            " **",
+            -20.562503814697266
+          ],
+          [
+            " just",
+            -20.812503814697266
+          ],
+          [
+            " half",
+            -21.156253814697266
+          ],
+          [
+            " in",
+            -21.171878814697266
+          ],
+          [
+            " only",
+            -21.406253814697266
+          ],
+          [
+            " at",
+            -21.437503814697266
+          ],
+          [
+            " hours",
+            -21.562503814697266
+          ],
+          [
+            " of",
+            -21.562503814697266
+          ],
+          [
+            " approximately",
+            -21.625003814697266
+          ],
+          [
+            " and",
+            -21.656253814697266
+          ]
+        ]
+      ],
+      [
+        "2",
+        -2.7894584491150454e-05,
+        [
+          [
+            "2",
+            -2.7894584491150454e-05
+          ],
+          [
+            "300",
+            -10.500027656555176
+          ],
+          [
+            "150",
+            -15.656277656555176
+          ],
+          [
+            "3",
+            -16.835966110229492
+          ],
+          [
+            "120",
+            -17.218778610229492
+          ],
+          [
+            "30",
+            -17.335966110229492
+          ],
+          [
+            " ",
+            -17.539091110229492
+          ],
+          [
+            "15",
+            -17.593778610229492
+          ],
+          [
+            "25",
+            -17.671903610229492
+          ],
+          [
+            "250",
+            -17.781278610229492
+          ],
+          [
+            "1",
+            -17.976591110229492
+          ],
+          [
+            "09",
+            -18.136747360229492
+          ],
+          [
+            "12",
+            -18.718534469604492
+          ],
+          [
+            "180",
+            -18.959989547729492
+          ],
+          [
+            "02",
+            -19.019559860229492
+          ],
+          [
+            "5",
+            -19.111356735229492
+          ],
+          [
+            "21",
+            -19.308622360229492
+          ],
+          [
+            "200",
+            -19.355497360229492
+          ],
+          [
+            "90",
+            -19.367216110229492
+          ],
+          [
+            "450",
+            -19.523466110229492
+          ]
+        ]
+      ],
+      [
+        ".",
+        -0.0026429505087435246,
+        [
+          [
+            ".",
+            -0.0026429505087435246
+          ],
+          [
+            " hours",
+            -5.94014310836792
+          ],
+          [
+            "\u00bd",
+            -12.127642631530762
+          ],
+          [
+            "h",
+            -14.002642631530762
+          ],
+          [
+            " and",
+            -14.549517631530762
+          ],
+          [
+            " hour",
+            -15.080767631530762
+          ],
+          [
+            " ",
+            -15.440142631530762
+          ],
+          [
+            " h",
+            -15.471392631530762
+          ],
+          [
+            " minutes",
+            -15.549517631530762
+          ],
+          [
+            ":",
+            -16.260456085205078
+          ],
+          [
+            "\u5c0f\u65f6",
+            -17.608112335205078
+          ],
+          [
+            " years",
+            -17.829303741455078
+          ],
+          [
+            " horas",
+            -17.946979522705078
+          ],
+          [
+            " Hours",
+            -17.965534210205078
+          ],
+          [
+            "$\\",
+            -18.127643585205078
+          ],
+          [
+            "<|start|>",
+            -18.231159210205078
+          ],
+          [
+            " full",
+            -18.502643585205078
+          ],
+          [
+            ",",
+            -18.670612335205078
+          ],
+          [
+            "<|eom|>",
+            -18.955768585205078
+          ],
+          [
+            " feet",
+            -19.080768585205078
+          ]
+        ]
+      ],
+      [
+        "5",
+        0.0,
+        [
+          [
+            "5",
+            0.0
+          ],
+          [
+            "50",
+            -17.4765625
+          ],
+          [
+            "25",
+            -19.359375
+          ],
+          [
+            " hours",
+            -19.75
+          ],
+          [
+            "30",
+            -20.2421875
+          ],
+          [
+            " five",
+            -20.296875
+          ],
+          [
+            " ",
+            -20.375
+          ],
+          [
+            "<|eom|>",
+            -20.625
+          ],
+          [
+            "75",
+            -20.84375
+          ],
+          [
+            "53",
+            -21.078125
+          ],
+          [
+            "<|message|>",
+            -21.5
+          ],
+          [
+            "\u2075",
+            -21.515625
+          ],
+          [
+            "51",
+            -21.703125
+          ],
+          [
+            "33",
+            -21.75
+          ],
+          [
+            "<|eot|>",
+            -21.859375
+          ],
+          [
+            "55",
+            -21.875
+          ],
+          [
+            "47",
+            -22.25
+          ],
+          [
+            " pi\u0119",
+            -22.25
+          ],
+          [
+            "52",
+            -22.28125
+          ],
+          [
+            "54",
+            -22.40625
+          ]
+        ]
+      ],
+      [
+        " hours",
+        0.0,
+        [
+          [
+            " hours",
+            0.0
+          ],
+          [
+            " h",
+            -17.16748046875
+          ],
+          [
+            "<|eot|>",
+            -17.796875
+          ],
+          [
+            " Hours",
+            -18.3359375
+          ],
+          [
+            " minutes",
+            -18.65625
+          ],
+          [
+            "hours",
+            -19.046875
+          ],
+          [
+            "_hours",
+            -19.421875
+          ],
+          [
+            "Hours",
+            -19.765625
+          ],
+          [
+            " horas",
+            -20.09375
+          ],
+          [
+            " hour",
+            -20.28125
+          ],
+          [
+            "\u5c0f\u65f6",
+            -20.3125
+          ],
+          [
+            " years",
+            -20.875
+          ],
+          [
+            ",",
+            -21.0
+          ],
+          [
+            " seconds",
+            -21.078125
+          ],
+          [
+            "h",
+            -21.25
+          ],
+          [
+            " Stunden",
+            -21.75
+          ],
+          [
+            "\u202f",
+            -22.0
+          ],
+          [
+            " \u0447\u0430\u0441\u043e\u0432",
+            -22.09375
+          ],
+          [
+            " km",
+            -22.21875
+          ],
+          [
+            " (",
+            -22.28125
+          ]
+        ]
+      ],
+      [
+        " after",
+        -0.3823155462741852,
+        [
+          [
+            " after",
+            -0.3823155462741852
+          ],
+          [
+            ".",
+            -2.0073156356811523
+          ],
+          [
+            ",",
+            -2.2573156356811523
+          ],
+          [
+            " from",
+            -2.5698156356811523
+          ],
+          [
+            " starting",
+            -6.132315635681152
+          ],
+          [
+            " and",
+            -11.882315635681152
+          ],
+          [
+            " (",
+            -12.382315635681152
+          ],
+          [
+            "<|eot|>",
+            -12.663565635681152
+          ],
+          [
+            "after",
+            -13.601065635681152
+          ],
+          [
+            "Starting",
+            -14.085440635681152
+          ],
+          [
+            " to",
+            -14.085440635681152
+          ],
+          [
+            " by",
+            -14.726065635681152
+          ],
+          [
+            ".\n",
+            -14.999503135681152
+          ],
+          [
+            ".\n\n",
+            -15.335440635681152
+          ],
+          [
+            " beginning",
+            -15.335440635681152
+          ],
+          [
+            " departing",
+            -15.405753135681152
+          ],
+          [
+            ":",
+            -15.827628135681152
+          ],
+          [
+            " of",
+            -15.952628135681152
+          ],
+          [
+            " past",
+            -16.288564682006836
+          ],
+          [
+            " arriving",
+            -16.351064682006836
+          ]
+        ]
+      ],
+      [
+        " ",
+        -0.0037150431890040636,
+        [
+          [
+            " ",
+            -0.0037150431890040636
+          ],
+          [
+            " starting",
+            -5.7537150382995605
+          ],
+          [
+            " departing",
+            -7.8787150382995605
+          ],
+          [
+            " the",
+            -8.878715515136719
+          ],
+          [
+            " leaving",
+            -11.378715515136719
+          ],
+          [
+            " their",
+            -12.003715515136719
+          ],
+          [
+            " departure",
+            -13.597465515136719
+          ],
+          [
+            " a",
+            -15.581840515136719
+          ],
+          [
+            " beginning",
+            -16.59746551513672
+          ],
+          [
+            " start",
+            -18.43144989013672
+          ],
+          [
+            "depart",
+            -18.53691864013672
+          ],
+          [
+            "starting",
+            -18.60527801513672
+          ],
+          [
+            "09",
+            -18.71269989013672
+          ],
+          [
+            " setting",
+            -18.80059051513672
+          ],
+          [
+            " launching",
+            -19.81621551513672
+          ],
+          [
+            " an",
+            -19.87871551513672
+          ],
+          [
+            " arriving",
+            -19.88652801513672
+          ],
+          [
+            " stopping",
+            -19.90996551513672
+          ],
+          [
+            "the",
+            -20.24590301513672
+          ],
+          [
+            " meeting",
+            -20.30059051513672
+          ]
+        ]
+      ],
+      [
+        "09",
+        -5.602820692729438e-06,
+        [
+          [
+            "09",
+            -5.602820692729438e-06
+          ],
+          [
+            "9",
+            -12.093755722045898
+          ],
+          [
+            "11",
+            -18.6250057220459
+          ],
+          [
+            "<|eot|>",
+            -18.7343807220459
+          ],
+          [
+            "08",
+            -18.8125057220459
+          ],
+          [
+            "090",
+            -20.1562557220459
+          ],
+          [
+            "10",
+            -20.3906307220459
+          ],
+          [
+            " ",
+            -20.5312557220459
+          ],
+          [
+            "07",
+            -20.5312557220459
+          ],
+          [
+            "12",
+            -20.8281307220459
+          ],
+          [
+            "109",
+            -21.1250057220459
+          ],
+          [
+            "21",
+            -21.4687557220459
+          ],
+          [
+            "",
+            -21.4687557220459
+          ],
+          [
+            "<|eom|>",
+            -21.6875057220459
+          ],
+          [
+            "19",
+            -21.9062557220459
+          ],
+          [
+            "14",
+            -21.9375057220459
+          ],
+          [
+            "13",
+            -21.9687557220459
+          ],
+          [
+            "90",
+            -22.1250057220459
+          ],
+          [
+            "06",
+            -22.2187557220459
+          ],
+          [
+            "15",
+            -22.3125057220459
+          ]
+        ]
+      ],
+      [
+        ":",
+        0.0,
+        [
+          [
+            ":",
+            0.0
+          ],
+          [
+            ".",
+            -18.21875
+          ],
+          [
+            "<|message|>",
+            -19.25
+          ],
+          [
+            "<|start|>",
+            -19.421875
+          ],
+          [
+            "<|eot|>",
+            -20.15625
+          ],
+          [
+            "\u0000",
+            -20.34375
+          ],
+          [
+            "&#",
+            -20.78125
+          ],
+          [
+            "00",
+            -20.84375
+          ],
+          [
+            " ",
+            -21.0625
+          ],
+          [
+            "\u0589",
+            -21.09375
+          ],
+          [
+            ",",
+            -21.15625
+          ],
+          [
+            "{:",
+            -21.1875
+          ],
+          [
+            " :",
+            -21.40625
+          ],
+          [
+            "\u02d0",
+            -21.90625
+          ],
+          [
+            "",
+            -21.9375
+          ],
+          [
+            "\\:",
+            -22.09375
+          ],
+          [
+            "\\\\",
+            -22.21875
+          ],
+          [
+            "\u00a0",
+            -22.625
+          ],
+          [
+            "\uff1a",
+            -22.625
+          ],
+          [
+            "$",
+            -22.65625
+          ]
+        ]
+      ],
+      [
+        "00",
+        -1.1920928244535389e-07,
+        [
+          [
+            "00",
+            -1.1920928244535389e-07
+          ],
+          [
+            "30",
+            -16.400390625
+          ],
+          [
+            "<|eot|>",
+            -17.328125
+          ],
+          [
+            "OO",
+            -19.78125
+          ],
+          [
+            " ",
+            -20.0625
+          ],
+          [
+            "10",
+            -20.640625
+          ],
+          [
+            "20",
+            -20.75
+          ],
+          [
+            "15",
+            -21.15625
+          ],
+          [
+            "\u06f0\u06f0",
+            -21.40625
+          ],
+          [
+            "45",
+            -21.53125
+          ],
+          [
+            "<|eom|>",
+            -21.5625
+          ],
+          [
+            "05",
+            -21.5625
+          ],
+          [
+            "01",
+            -21.59375
+          ],
+          [
+            "40",
+            -21.65625
+          ],
+          [
+            "55",
+            -21.78125
+          ],
+          [
+            "0",
+            -21.8125
+          ],
+          [
+            "03",
+            -22.0625
+          ],
+          [
+            "50",
+            -22.125
+          ],
+          [
+            "000",
+            -22.1875
+          ],
+          [
+            "XX",
+            -22.34375
+          ]
+        ]
+      ],
+      [
+        ".",
+        -0.0003332536434754729,
+        [
+          [
+            ".",
+            -0.0003332536434754729
+          ],
+          [
+            ",",
+            -8.125332832336426
+          ],
+          [
+            "<|eot|>",
+            -10.250332832336426
+          ],
+          [
+            ".\n",
+            -13.562832832336426
+          ],
+          [
+            " and",
+            -15.031582832336426
+          ],
+          [
+            ".\n\n",
+            -15.844082832336426
+          ],
+          [
+            " at",
+            -16.469083786010742
+          ],
+          [
+            ".\"",
+            -17.203458786010742
+          ],
+          [
+            " to",
+            -17.687833786010742
+          ],
+          [
+            ".\n\n\n",
+            -18.344083786010742
+          ],
+          [
+            " (",
+            -18.418302536010742
+          ],
+          [
+            " meeting",
+            -18.492521286010742
+          ],
+          [
+            ".**",
+            -18.695646286010742
+          ],
+          [
+            "\u3002",
+            -18.849943161010742
+          ],
+          [
+            ".$$",
+            -18.896818161010742
+          ],
+          [
+            " .",
+            -18.899747848510742
+          ],
+          [
+            ".]",
+            -18.973966598510742
+          ],
+          [
+            " for",
+            -19.023283004760742
+          ],
+          [
+            " departure",
+            -19.104337692260742
+          ],
+          [
+            ".}",
+            -19.217618942260742
+          ]
+        ]
+      ],
+      [
+        "<|eot|>",
+        0.0,
+        [
+          [
+            "<|eot|>",
+            0.0
+          ],
+          [
+            "",
+            -19.57421875
+          ],
+          [
+            " $$",
+            -21.046875
+          ],
+          [
+            " ```",
+            -21.328125
+          ],
+          [
+            "***",
+            -21.59375
+          ],
+          [
+            "```",
+            -21.65625
+          ],
+          [
+            " ",
+            -22.515625
+          ],
+          [
+            " ##",
+            -22.671875
+          ],
+          [
+            " \n",
+            -22.671875
+          ],
+          [
+            "<|message|>",
+            -22.8125
+          ],
+          [
+            " *",
+            -22.828125
+          ],
+          [
+            " This",
+            -23.0625
+          ],
+          [
+            " Wait",
+            -23.09375
+          ],
+          [
+            " The",
+            -23.09375
+          ],
+          [
+            " Gram",
+            -23.1875
+          ],
+          [
+            "$$",
+            -23.21875
+          ],
+          [
+            "1",
+            -23.40625
+          ],
+          [
+            " One",
+            -23.40625
+          ],
+          [
+            " $",
+            -23.5625
+          ],
+          [
+            "\u3010",
+            -23.625
+          ]
+        ]
+      ]
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+    File "/private/var/folders/fd/7wzsqj2s69l1lmhwb_7j4wn00000gn/T/tmp.TEaCg7ic4X/repo/examples/../src/agent_trace/http_proxy.py", line 852, in _save_final_meta
+      saved = store.mutate_meta(meta.session_id, _apply)
+    File "/private/var/folders/fd/7wzsqj2s69l1lmhwb_7j4wn00000gn/T/tmp.TEaCg7ic4X/repo/tests/test_http_proxy.py", line 1859, in mutate_meta
+      raise ValueError("refusing symlinked session directory")
+  ValueError: refusing symlinked session directory
+  
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_http_proxy.py::TestRecordHTTPTracestateParent::test_save_failure_not_about_the_parent_still_fails
+FAILED tests/test_non_object_event_data.py::TestCommandsThatDoNotReadTheDataAreUnchanged::test_list_shows_every_session
+2 failed, 5683 passed, 20 skipped, 1 warning, 81735 subtests passed in 570.56s (0:09:30)
+
+[exited with code 0]

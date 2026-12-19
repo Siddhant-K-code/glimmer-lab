@@ -1,0 +1,10714 @@
+{
+  "schema_version": "1",
+  "run_id": "write-file-tool-2k-autoregressive",
+  "collected_at": "2026-12-19T13:10:49.881467Z",
+  "plan": {
+    "schema_version": "1",
+    "provider": "vllm-box",
+    "method": "POST",
+    "endpoint_origin": "http://127.0.0.1:18000",
+    "endpoint_path": "/v1/chat/completions",
+    "endpoint_query_keys": [],
+    "model_id": "muse-glimmer-1.5",
+    "model_revision": null,
+    "credential_env_var": "NO_KEY",
+    "credential_header_name": "Authorization",
+    "header_names": [
+      "Accept",
+      "Authorization",
+      "Content-Type"
+    ],
+    "messages": [
+      {
+        "role": "user",
+        "characters": 8256,
+        "content_sha256": "sha256:54fd0b43cc8d3c1e26a48a9917ebe1f119a5cf06beb0e5ccddf34bdbe9f55d90"
+      }
+    ],
+    "request_parameters": {
+      "logprobs": true,
+      "max_tokens": 2048,
+      "model": "muse-glimmer-1.5",
+      "stream": true,
+      "temperature": 0.0,
+      "top_logprobs": 20
+    },
+    "provider_extensions": {
+      "reasoning_effort": "low"
+    },
+    "finish_reasons": {
+      "failure": [
+        "model_context_window_exceeded",
+        "network_error"
+      ],
+      "terminal": [
+        "content_filter",
+        "function_call",
+        "length",
+        "sensitive",
+        "stop",
+        "tool_calls"
+      ]
+    },
+    "request_timeout_seconds": 600.0,
+    "retained_event_limit": 20000,
+    "command": [
+      "llmtracefx-optimizer",
+      "workloads",
+      "run-api",
+      "--matrix",
+      "/home/riftuser/lab/ltfx/matrix-pack/manifest.json",
+      "--run-id",
+      "write-file-tool-2k-autoregressive",
+      "--provider",
+      "vllm-box",
+      "--endpoint",
+      "http://127.0.0.1:18000/v1/chat/completions",
+      "--model-id",
+      "muse-glimmer-1.5",
+      "--api-key-env",
+      "NO_KEY",
+      "--request-timeout",
+      "600.0",
+      "--max-stream-events",
+      "10000",
+      "--temperature",
+      "0.0",
+      "--top-logprobs",
+      "20",
+      "--reasoning-effort",
+      "low"
+    ],
+    "config_hash": "sha256:3e2128e8398fabf5991194db521eb8c8c270f6ce300ba7b5667707464e4a88ae",
+    "workload_hash": "sha256:54fd0b43cc8d3c1e26a48a9917ebe1f119a5cf06beb0e5ccddf34bdbe9f55d90",
+    "tools": {
+      "count": 2,
+      "names": [
+        "write_file",
+        "read_file"
+      ],
+      "sha256": "580929f5e0dffd5d38999599b2db4ffcbe5d0b8082d7a670da56cc68d8a852a0"
+    }
+  },
+  "success": true,
+  "response_id": "chatcmpl-9b5cdcaef0a043c1",
+  "provider_request_id": null,
+  "response_model": "muse-glimmer-1.5",
+  "system_fingerprint": "vllm-0.35.0-a543e2d3",
+  "response_provider": null,
+  "finish_reason": "tool_calls",
+  "finish_reason_classification": "terminal",
+  "finish_reason_code": "tool_calls",
+  "usage": {
+    "reported": false,
+    "provenance": "provider_reported",
+    "prompt_tokens": null,
+    "completion_tokens": null,
+    "total_tokens": null,
+    "cached_prompt_tokens": null,
+    "reasoning_tokens": null,
+    "cache_write_tokens": null,
+    "cost_usd": null,
+    "malformed_fields": []
+  },
+  "timeline": {
+    "clock": "monotonic_client_perf_counter",
+    "provenance": "measured_wall_clock",
+    "response_headers_offset_ms": 16.914343999815173,
+    "first_body_chunk_offset_ms": 174.75696499968763,
+    "first_content_token_offset_ms": null,
+    "last_event_offset_ms": 1809.345312000005,
+    "completed_offset_ms": 1809.4232389994431,
+    "events": [
+      {
+        "index": 0,
+        "offset_ms": 174.75696499968763,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 1,
+        "offset_ms": 175.44531999919855,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 2,
+        "offset_ms": 188.58162499964237,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 3,
+        "offset_ms": 202.02646300003835,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 4,
+        "offset_ms": 215.90929199919628,
+        "kind": "reasoning",
+        "characters": 6
+      },
+      {
+        "index": 5,
+        "offset_ms": 229.50816299999133,
+        "kind": "reasoning",
+        "characters": 4
+      },
+      {
+        "index": 6,
+        "offset_ms": 243.13831299969024,
+        "kind": "reasoning",
+        "characters": 3
+      },
+      {
+        "index": 7,
+        "offset_ms": 256.9920859996273,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 8,
+        "offset_ms": 271.1272939995979,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 9,
+        "offset_ms": 284.57206199982465,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 10,
+        "offset_ms": 298.1968419999248,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 11,
+        "offset_ms": 312.0627889993557,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 12,
+        "offset_ms": 325.8548759995392,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 13,
+        "offset_ms": 339.4306719992528,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 14,
+        "offset_ms": 353.29380499933905,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 15,
+        "offset_ms": 367.075019999902,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 16,
+        "offset_ms": 380.4445659998237,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 17,
+        "offset_ms": 394.25876599943876,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 18,
+        "offset_ms": 408.0120700000407,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 19,
+        "offset_ms": 421.84306899980584,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 20,
+        "offset_ms": 435.5108109994035,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 21,
+        "offset_ms": 449.2182869998942,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 22,
+        "offset_ms": 463.05626100001973,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 23,
+        "offset_ms": 476.70566699980554,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 24,
+        "offset_ms": 490.6428899994353,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 25,
+        "offset_ms": 504.4429809995563,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 26,
+        "offset_ms": 517.7552589993866,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 27,
+        "offset_ms": 531.717958999252,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 28,
+        "offset_ms": 545.6028819999119,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 29,
+        "offset_ms": 559.1662150000047,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 30,
+        "offset_ms": 572.7817179995327,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 31,
+        "offset_ms": 586.6294399993421,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 32,
+        "offset_ms": 600.3469449997283,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 33,
+        "offset_ms": 613.8182439999582,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 34,
+        "offset_ms": 627.8147689999969,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 35,
+        "offset_ms": 641.567901999224,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 36,
+        "offset_ms": 655.3053939996971,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 37,
+        "offset_ms": 668.905277999329,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 38,
+        "offset_ms": 683.0188029998681,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 39,
+        "offset_ms": 696.5076959995713,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 40,
+        "offset_ms": 710.0495289996616,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 41,
+        "offset_ms": 723.8978319992384,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 42,
+        "offset_ms": 737.4344149993703,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 43,
+        "offset_ms": 751.0125069993592,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 44,
+        "offset_ms": 764.948956999433,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 45,
+        "offset_ms": 778.9103449995309,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 46,
+        "offset_ms": 792.5164389998827,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 47,
+        "offset_ms": 806.1242859994309,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 48,
+        "offset_ms": 819.9388859993633,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 49,
+        "offset_ms": 833.5476139991442,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 50,
+        "offset_ms": 847.2758709995105,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 51,
+        "offset_ms": 860.9774959995775,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 52,
+        "offset_ms": 874.8428319995583,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 53,
+        "offset_ms": 888.3605679993707,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 54,
+        "offset_ms": 902.2513319996506,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 55,
+        "offset_ms": 916.0936949992902,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 56,
+        "offset_ms": 929.8174329996982,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 57,
+        "offset_ms": 943.4324739995645,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 58,
+        "offset_ms": 957.3440770000161,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 59,
+        "offset_ms": 970.9573949994592,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 60,
+        "offset_ms": 984.5802909994745,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 61,
+        "offset_ms": 998.468158999458,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 62,
+        "offset_ms": 1012.1571619993119,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 63,
+        "offset_ms": 1025.8917389992348,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 64,
+        "offset_ms": 1039.6097759994518,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 65,
+        "offset_ms": 1053.3929359999092,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 66,
+        "offset_ms": 1067.1368409994102,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 67,
+        "offset_ms": 1080.8024479993037,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 68,
+        "offset_ms": 1094.6806879992437,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 69,
+        "offset_ms": 1108.4718229994905,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 70,
+        "offset_ms": 1122.075402999144,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 71,
+        "offset_ms": 1135.8494059995792,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 72,
+        "offset_ms": 1149.4320059991878,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 73,
+        "offset_ms": 1162.8836379995846,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 74,
+        "offset_ms": 1176.9130239999868,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 75,
+        "offset_ms": 1190.338655999767,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 76,
+        "offset_ms": 1204.0499499998987,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 77,
+        "offset_ms": 1218.0694579992632,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 78,
+        "offset_ms": 1231.9449629994779,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 79,
+        "offset_ms": 1245.3952429996207,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 80,
+        "offset_ms": 1259.1335069992056,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 81,
+        "offset_ms": 1272.9990829993767,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 82,
+        "offset_ms": 1286.9420749993878,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 83,
+        "offset_ms": 1300.698413999271,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 84,
+        "offset_ms": 1314.2680599994492,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 85,
+        "offset_ms": 1328.125901999556,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 86,
+        "offset_ms": 1341.9057349992727,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 87,
+        "offset_ms": 1355.5286609998802,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 88,
+        "offset_ms": 1369.2825959997208,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 89,
+        "offset_ms": 1383.1296969992763,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 90,
+        "offset_ms": 1396.9416609998007,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 91,
+        "offset_ms": 1410.3912289992877,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 92,
+        "offset_ms": 1424.3038449994856,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 93,
+        "offset_ms": 1437.9782789992532,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 94,
+        "offset_ms": 1451.7836409995653,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 95,
+        "offset_ms": 1465.4861079998227,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 96,
+        "offset_ms": 1479.2133309993005,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 97,
+        "offset_ms": 1492.7083749998928,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 98,
+        "offset_ms": 1506.5128259993799,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 99,
+        "offset_ms": 1520.4959839993535,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 100,
+        "offset_ms": 1533.9771819999442,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 101,
+        "offset_ms": 1547.7347539999755,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 102,
+        "offset_ms": 1561.6616759998578,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 103,
+        "offset_ms": 1575.4422709997016,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 104,
+        "offset_ms": 1589.0518129999691,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 105,
+        "offset_ms": 1602.8089929995986,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 106,
+        "offset_ms": 1616.6061799995077,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 107,
+        "offset_ms": 1630.685970999366,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 108,
+        "offset_ms": 1644.0785509994384,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 109,
+        "offset_ms": 1657.613489999676,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 110,
+        "offset_ms": 1671.594976999586,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 111,
+        "offset_ms": 1685.3478679995533,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 112,
+        "offset_ms": 1698.8404379999338,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 113,
+        "offset_ms": 1712.7591449998363,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 114,
+        "offset_ms": 1727.0788219993847,
+        "kind": "tool_call",
+        "characters": 112
+      },
+      {
+        "index": 115,
+        "offset_ms": 1740.042438999808,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 116,
+        "offset_ms": 1754.037278999931,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 117,
+        "offset_ms": 1767.897324999467,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 118,
+        "offset_ms": 1781.3286779992268,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 119,
+        "offset_ms": 1795.309131999602,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 120,
+        "offset_ms": 1809.0843869995297,
+        "kind": "metadata",
+        "characters": 0
+      },
+      {
+        "index": 121,
+        "offset_ms": 1809.345312000005,
+        "kind": "done",
+        "characters": 6
+      }
+    ],
+    "total_event_count": 122,
+    "retained_event_count": 122,
+    "dropped_event_count": 0,
+    "events_truncated": false,
+    "retained_event_limit": 20000
+  },
+  "statistics": {
+    "content_delta_count": 0,
+    "content_characters": 0,
+    "reasoning_delta_count": 3,
+    "reasoning_characters": 13,
+    "metadata_event_count": 117,
+    "comment_count": 0,
+    "inter_content_delta": null,
+    "content_window_ms": null,
+    "content_window_definition": "first content delta arrival to last content delta arrival, client-observed; excludes request, headers, leading metadata and the trailing usage/finish-reason/[DONE] events",
+    "content_delta_rate_per_second": null,
+    "content_delta_rate_provenance": "derived",
+    "generation_window_ms": 1511.1695300001884,
+    "generation_window_definition": "first generated event arrival, reasoning or content, to the last, client-observed; equals content_window_ms when no reasoning delta was streamed",
+    "provider_completion_tokens_per_second": null,
+    "provider_completion_tokens_per_second_note": "provider-reported completion tokens divided by generation_window_ms; mixed provenance. completion_tokens includes reasoning tokens where the provider counts them, so the wider generation window is the matching denominator. The window starts at the first generated delta, so that delta's own generation time is excluded, and when the delta count is far below completion_tokens the window endpoints are delta boundaries rather than token boundaries. Treat this as a coarse estimate, not a measured per-token rate.",
+    "provider_completion_tokens_per_second_unavailable_reason": "the provider reported no completion token count, so there is no provider token count to divide by the observed generation window",
+    "provider_visible_completion_tokens_per_second": null,
+    "provider_visible_completion_tokens_per_second_note": "(completion tokens minus provider-reported reasoning tokens) divided by content_window_ms; mixed provenance. It is null whenever the provider did not report a reasoning token count, because a missing count is not zero and assuming it were would inflate the visible rate."
+  },
+  "rate_limit_headers": {},
+  "route_headers": {},
+  "stream_terminated_with_done": true,
+  "stream_had_unterminated_event": false,
+  "reasoning_content_returned": true,
+  "reasoning_text_persisted": false,
+  "failure": null,
+  "tool_calls": [
+    {
+      "id": "chatcmpl-tool-9a649eb400f757b8",
+      "name": "write_file",
+      "arguments": "{\"path\": \"fib.py\", \"content\": \"a, b = 0, 1\\nfor _ in range(30):\\n    print(a)\\n    a, b = b, a + b\\n\"}"
+    }
+  ],
+  "stream_conformance": {
+    "status": "not_checked",
+    "rules_checked": [],
+    "findings": []
+  },
+  "logprobs": {
+    "top_logprobs": 20,
+    "positions_seen": 114,
+    "positions_recorded": 114,
+    "reasoning_positions_skipped": 6,
+    "error": null,
+    "positions": [
+      [
+        "<|eom|>",
+        -0.17953786253929138,
+        [
+          [
+            "<|eom|>",
+            -0.17953786253929138
+          ],
+          [
+            " iterative",
+            -2.304537773132324
+          ],
+          [
+            " first",
+            -3.429537773132324
+          ],
+          [
+            " printing",
+            -4.304537773132324
+          ],
+          [
+            " containing",
+            -5.179537773132324
+          ],
+          [
+            " prints",
+            -5.242037773132324
+          ],
+          [
+            " using",
+            -6.179537773132324
+          ],
+          [
+            " with",
+            -6.429537773132324
+          ],
+          [
+            " ",
+            -7.179537773132324
+          ],
+          [
+            ",",
+            -7.367037773132324
+          ],
+          [
+            ".",
+            -7.429537773132324
+          ],
+          [
+            " iteratively",
+            -7.617037773132324
+          ],
+          [
+            " print",
+            -8.054537773132324
+          ],
+          [
+            " via",
+            -8.179537773132324
+          ],
+          [
+            "\n\n",
+            -8.367037773132324
+          ],
+          [
+            " file",
+            -8.929537773132324
+          ],
+          [
+            " ...",
+            -9.179537773132324
+          ],
+          [
+            " simple",
+            -9.242037773132324
+          ],
+          [
+            " iterating",
+            -9.679537773132324
+          ],
+          [
+            " .",
+            -10.054537773132324
+          ]
+        ]
+      ],
+      [
+        "<|start|>",
+        -1.1920928244535389e-07,
+        [
+          [
+            "<|start|>",
+            -1.1920928244535389e-07
+          ],
+          [
+            "assistant",
+            -17.0390625
+          ],
+          [
+            " write",
+            -18.9375
+          ],
+          [
+            "<|eom|>",
+            -20.328125
+          ],
+          [
+            "<|message|>",
+            -20.546875
+          ],
+          [
+            "anth",
+            -20.875
+          ],
+          [
+            "ar",
+            -21.0625
+          ],
+          [
+            "...",
+            -21.5625
+          ],
+          [
+            "Write",
+            -21.5625
+          ],
+          [
+            "=self",
+            -21.59375
+          ],
+          [
+            " Write",
+            -21.84375
+          ],
+          [
+            "aa",
+            -22.3125
+          ],
+          [
+            " assistant",
+            -22.53125
+          ],
+          [
+            "ent",
+            -22.5625
+          ],
+          [
+            "ant",
+            -22.625
+          ],
+          [
+            "s",
+            -22.65625
+          ],
+          [
+            "a",
+            -22.75
+          ],
+          [
+            "",
+            -22.78125
+          ],
+          [
+            "",
+            -22.84375
+          ],
+          [
+            "u",
+            -22.84375
+          ]
+        ]
+      ],
+      [
+        "assistant",
+        -1.1920928244535389e-07,
+        [
+          [
+            "assistant",
+            -1.1920928244535389e-07
+          ],
+          [
+            " assistant",
+            -16.9296875
+          ],
+          [
+            " Assistant",
+            -19.625
+          ],
+          [
+            "ilot",
+            -19.828125
+          ],
+          [
+            "script",
+            -20.078125
+          ],
+          [
+            "ending",
+            -20.09375
+          ],
+          [
+            "aila",
+            -20.125
+          ],
+          [
+            "reci",
+            -20.5
+          ],
+          [
+            "file",
+            -20.53125
+          ],
+          [
+            "old",
+            -20.546875
+          ],
+          [
+            "ibe",
+            -20.609375
+          ],
+          [
+            "iterate",
+            -20.859375
+          ],
+          [
+            "\u52a9\u7406",
+            -21.03125
+          ],
+          [
+            "eline",
+            -21.3125
+          ],
+          [
+            "py",
+            -21.3125
+          ],
+          [
+            "write",
+            -21.328125
+          ],
+          [
+            "Assistant",
+            -21.390625
+          ],
+          [
+            "ixel",
+            -21.390625
+          ],
+          [
+            "end",
+            -21.390625
+          ],
+          [
+            "i",
+            -21.46875
+          ]
+        ]
+      ],
+      [
+        " to",
+        0.0,
+        [
+          [
+            " to",
+            0.0
+          ],
+          [
+            " tothe",
+            -17.4453125
+          ],
+          [
+            " write",
+            -18.5625
+          ],
+          [
+            "assistant",
+            -19.59765625
+          ],
+          [
+            " content",
+            -20.09375
+          ],
+          [
+            " path",
+            -20.65625
+          ],
+          [
+            " file",
+            -20.8046875
+          ],
+          [
+            " spec",
+            -20.84375
+          ],
+          [
+            "<|message|>",
+            -20.9609375
+          ],
+          [
+            " top",
+            -21.09375
+          ],
+          [
+            " import",
+            -21.28125
+          ],
+          [
+            " too",
+            -21.4375
+          ],
+          [
+            "<|eot|>",
+            -21.46875
+          ],
+          [
+            " =>",
+            -21.625
+          ],
+          [
+            " with",
+            -21.625
+          ],
+          [
+            " my",
+            -21.671875
+          ],
+          [
+            " a",
+            -21.796875
+          ],
+          [
+            " r",
+            -21.8125
+          ],
+          [
+            " tom",
+            -21.90625
+          ],
+          [
+            "_name",
+            -21.953125
+          ]
+        ]
+      ],
+      [
+        "=",
+        -5.722029527532868e-06,
+        [
+          [
+            "=",
+            -5.722029527532868e-06
+          ],
+          [
+            "=user",
+            -12.062505722045898
+          ],
+          [
+            "=self",
+            -17.1718807220459
+          ],
+          [
+            "=white",
+            -18.7050838470459
+          ],
+          [
+            "={",
+            -19.5976619720459
+          ],
+          [
+            "=int",
+            -19.6796932220459
+          ],
+          [
+            " commentary",
+            -20.2031307220459
+          ],
+          [
+            "=w",
+            -20.3281307220459
+          ],
+          [
+            "=file",
+            -20.4921932220459
+          ],
+          [
+            "<|message|>",
+            -20.5312557220459
+          ],
+          [
+            "=[",
+            -20.7343807220459
+          ],
+          [
+            "/write",
+            -20.8125057220459
+          ],
+          [
+            "=c",
+            -20.9531307220459
+          ],
+          [
+            "=*",
+            -21.0625057220459
+          ],
+          [
+            "=None",
+            -21.0625057220459
+          ],
+          [
+            "=y",
+            -21.0937557220459
+          ],
+          [
+            "_=",
+            -21.1562557220459
+          ],
+          [
+            "=my",
+            -21.2343807220459
+          ],
+          [
+            "=log",
+            -21.3125057220459
+          ],
+          [
+            "=set",
+            -21.5312557220459
+          ]
+        ]
+      ],
+      [
+        "comment",
+        -5.829164365422912e-05,
+        [
+          [
+            "comment",
+            -5.829164365422912e-05
+          ],
+          [
+            "write",
+            -9.7500581741333
+          ],
+          [
+            "tool",
+            -18.493223190307617
+          ],
+          [
+            "read",
+            -19.070371627807617
+          ],
+          [
+            "<|message|>",
+            -19.101621627807617
+          ],
+          [
+            "__",
+            -19.625059127807617
+          ],
+          [
+            " commentary",
+            -19.703184127807617
+          ],
+          [
+            "compare",
+            -20.375059127807617
+          ],
+          [
+            "<|eot|>",
+            -20.421934127807617
+          ],
+          [
+            "create",
+            -20.453184127807617
+          ],
+          [
+            "code",
+            -20.500059127807617
+          ],
+          [
+            "call",
+            -20.609434127807617
+          ],
+          [
+            "<|eom|>",
+            -20.656309127807617
+          ],
+          [
+            "example",
+            -20.812559127807617
+          ],
+          [
+            "work",
+            -21.156309127807617
+          ],
+          [
+            "bash",
+            -21.203184127807617
+          ],
+          [
+            "commit",
+            -21.218809127807617
+          ],
+          [
+            "compile",
+            -21.390684127807617
+          ],
+          [
+            "/comment",
+            -21.390684127807617
+          ],
+          [
+            "note",
+            -21.406309127807617
+          ]
+        ]
+      ],
+      [
+        "ary",
+        0.0,
+        [
+          [
+            "ary",
+            0.0
+          ],
+          [
+            "aire",
+            -17.2890625
+          ],
+          [
+            "comment",
+            -17.54296875
+          ],
+          [
+            "<|message|>",
+            -17.8798828125
+          ],
+          [
+            "ari",
+            -18.298828125
+          ],
+          [
+            "ray",
+            -18.76171875
+          ],
+          [
+            "arys",
+            -19.1796875
+          ],
+          [
+            "ario",
+            -19.6796875
+          ],
+          [
+            "arium",
+            -20.40625
+          ],
+          [
+            "line",
+            -20.40625
+          ],
+          [
+            "ory",
+            -20.75
+          ],
+          [
+            "er",
+            -20.78125
+          ],
+          [
+            "y",
+            -20.96875
+          ],
+          [
+            "arial",
+            -21.0625
+          ],
+          [
+            "ery",
+            -21.15625
+          ],
+          [
+            "em",
+            -21.28125
+          ],
+          [
+            "ology",
+            -21.3125
+          ],
+          [
+            "aria",
+            -21.5
+          ],
+          [
+            "arying",
+            -21.53125
+          ],
+          [
+            "arya",
+            -21.671875
+          ]
+        ]
+      ],
+      [
+        "<|message|>",
+        0.0,
+        [
+          [
+            "<|message|>",
+            0.0
+          ],
+          [
+            "_line",
+            -21.0
+          ],
+          [
+            " Pa",
+            -21.4375
+          ],
+          [
+            " Mari",
+            -21.65625
+          ],
+          [
+            "61",
+            -21.6875
+          ],
+          [
+            "est",
+            -21.75
+          ],
+          [
+            "_context",
+            -22.09375
+          ],
+          [
+            "ough",
+            -22.09375
+          ],
+          [
+            "Params",
+            -22.1875
+          ],
+          [
+            " Burke",
+            -22.21875
+          ],
+          [
+            " designing",
+            -22.21875
+          ],
+          [
+            "_heap",
+            -22.25
+          ],
+          [
+            " noted",
+            -22.25
+          ],
+          [
+            " Chow",
+            -22.4375
+          ],
+          [
+            " Khan",
+            -22.59375
+          ],
+          [
+            "<|eom|>",
+            -22.71875
+          ],
+          [
+            "",
+            -22.71875
+          ],
+          [
+            "_params",
+            -22.8125
+          ],
+          [
+            "://",
+            -22.875
+          ],
+          [
+            "_response",
+            -22.9375
+          ]
+        ]
+      ],
+      [
+        "Creating",
+        -0.10798514634370804,
+        [
+          [
+            "Creating",
+            -0.10798514634370804
+          ],
+          [
+            "Writing",
+            -2.295485258102417
+          ],
+          [
+            "Printing",
+            -6.732985019683838
+          ],
+          [
+            "Generating",
+            -8.732985496520996
+          ],
+          [
+            "Created",
+            -8.732985496520996
+          ],
+          [
+            "Making",
+            -10.295485496520996
+          ],
+          [
+            "Building",
+            -10.326735496520996
+          ],
+          [
+            "I'll",
+            -11.264235496520996
+          ],
+          [
+            "Iter",
+            -11.326735496520996
+          ],
+          [
+            "Your",
+            -12.514235496520996
+          ],
+          [
+            "W",
+            -12.545485496520996
+          ],
+          [
+            "Saving",
+            -12.670485496520996
+          ],
+          [
+            "Create",
+            -12.889235496520996
+          ],
+          [
+            "Print",
+            -13.029860496520996
+          ],
+          [
+            "Done",
+            -13.201735496520996
+          ],
+          [
+            "I",
+            -13.326735496520996
+          ],
+          [
+            "Got",
+            -13.467360496520996
+          ],
+          [
+            "Pr",
+            -13.561110496520996
+          ],
+          [
+            "Computing",
+            -13.623610496520996
+          ],
+          [
+            "F",
+            -13.857985496520996
+          ]
+        ]
+      ],
+      [
+        " fib",
+        -0.30132606625556946,
+        [
+          [
+            " fib",
+            -0.30132606625556946
+          ],
+          [
+            " `",
+            -1.426326036453247
+          ],
+          [
+            " your",
+            -3.926326036453247
+          ],
+          [
+            " the",
+            -8.738825798034668
+          ],
+          [
+            " iterative",
+            -10.426325798034668
+          ],
+          [
+            " **",
+            -10.551325798034668
+          ],
+          [
+            " an",
+            -10.895075798034668
+          ],
+          [
+            " fig",
+            -12.145075798034668
+          ],
+          [
+            " a",
+            -12.363825798034668
+          ],
+          [
+            " fab",
+            -12.801325798034668
+          ],
+          [
+            " feb",
+            -12.988825798034668
+          ],
+          [
+            " *",
+            -13.082575798034668
+          ],
+          [
+            " fiber",
+            -14.098200798034668
+          ],
+          [
+            " Fibonacci",
+            -14.410700798034668
+          ],
+          [
+            " fb",
+            -14.566950798034668
+          ],
+          [
+            " Fib",
+            -14.566950798034668
+          ],
+          [
+            " fibonacci",
+            -14.613825798034668
+          ],
+          [
+            " fin",
+            -15.129450798034668
+          ],
+          [
+            " gib",
+            -15.129450798034668
+          ],
+          [
+            " lib",
+            -15.254450798034668
+          ]
+        ]
+      ],
+      [
+        ".py",
+        -1.1920928244535389e-07,
+        [
+          [
+            ".py",
+            -1.1920928244535389e-07
+          ],
+          [
+            " to",
+            -17.1171875
+          ],
+          [
+            ".",
+            -18.546875
+          ],
+          [
+            " script",
+            -18.921875
+          ],
+          [
+            ".p",
+            -19.171875
+          ],
+          [
+            ".js",
+            -19.453125
+          ],
+          [
+            ".rb",
+            -19.53125
+          ],
+          [
+            " \u2014",
+            -19.5625
+          ],
+          [
+            "-py",
+            -19.875
+          ],
+          [
+            "_",
+            -19.90625
+          ],
+          [
+            ".php",
+            -20.3125
+          ],
+          [
+            "-",
+            -20.34375
+          ],
+          [
+            " with",
+            -20.40625
+          ],
+          [
+            "2",
+            -20.40625
+          ],
+          [
+            "1",
+            -20.4375
+          ],
+          [
+            "<|eot|>",
+            -20.5
+          ],
+          [
+            "\u00b7",
+            -20.5
+          ],
+          [
+            ".go",
+            -20.5
+          ],
+          [
+            "py",
+            -20.53125
+          ],
+          [
+            "32",
+            -20.5625
+          ]
+        ]
+      ],
+      [
+        " to",
+        -0.6049404144287109,
+        [
+          [
+            " to",
+            -0.6049404144287109
+          ],
+          [
+            " with",
+            -0.8549404144287109
+          ],
+          [
+            " \u2014",
+            -3.604940414428711
+          ],
+          [
+            " that",
+            -6.729940414428711
+          ],
+          [
+            " printing",
+            -9.042440414428711
+          ],
+          [
+            " now",
+            -9.542440414428711
+          ],
+          [
+            " for",
+            -12.448690414428711
+          ],
+          [
+            "<|eom|>",
+            -13.261190414428711
+          ],
+          [
+            "<|eot|>",
+            -13.511190414428711
+          ],
+          [
+            " \u2013",
+            -14.151815414428711
+          ],
+          [
+            " iterative",
+            -14.729940414428711
+          ],
+          [
+            " iteratively",
+            -14.823690414428711
+          ],
+          [
+            ".",
+            -15.167440414428711
+          ],
+          [
+            ":",
+            -15.323690414428711
+          ],
+          [
+            " -",
+            -15.511190414428711
+          ],
+          [
+            ",",
+            -15.823690414428711
+          ],
+          [
+            " and",
+            -15.886190414428711
+          ],
+          [
+            "iter",
+            -15.901815414428711
+          ],
+          [
+            " as",
+            -16.11275291442871
+          ],
+          [
+            "printing",
+            -16.22994041442871
+          ]
+        ]
+      ],
+      [
+        " print",
+        -0.00019274283840786666,
+        [
+          [
+            " print",
+            -0.00019274283840786666
+          ],
+          [
+            " generate",
+            -8.750192642211914
+          ],
+          [
+            " iteratively",
+            -10.718942642211914
+          ],
+          [
+            " iterate",
+            -12.062692642211914
+          ],
+          [
+            " output",
+            -12.797067642211914
+          ],
+          [
+            "print",
+            -13.937692642211914
+          ],
+          [
+            " compute",
+            -14.015817642211914
+          ],
+          [
+            " iterative",
+            -14.328317642211914
+          ],
+          [
+            " list",
+            -14.765817642211914
+          ],
+          [
+            "iter",
+            -15.457223892211914
+          ],
+          [
+            "-print",
+            -15.937692642211914
+          ],
+          [
+            " Print",
+            -16.258005142211914
+          ],
+          [
+            "_iter",
+            -16.263376235961914
+          ],
+          [
+            " display",
+            -16.292673110961914
+          ],
+          [
+            ".print",
+            -16.503122329711914
+          ],
+          [
+            " loop",
+            -16.591012954711914
+          ],
+          [
+            " prints",
+            -16.988473892211914
+          ],
+          [
+            "\tprint",
+            -17.043161392211914
+          ],
+          [
+            " printed",
+            -17.750192642211914
+          ],
+          [
+            " calculate",
+            -17.843942642211914
+          ]
+        ]
+      ],
+      [
+        " the",
+        -7.510157047363464e-06,
+        [
+          [
+            " the",
+            -7.510157047363464e-06
+          ],
+          [
+            " ",
+            -12.000007629394531
+          ],
+          [
+            " first",
+            -13.562507629394531
+          ],
+          [
+            " its",
+            -16.56250762939453
+          ],
+          [
+            " your",
+            -16.71875762939453
+          ],
+          [
+            " Fibonacci",
+            -17.17188262939453
+          ],
+          [
+            "<|eot|>",
+            -17.37500762939453
+          ],
+          [
+            " thirty",
+            -19.41407012939453
+          ],
+          [
+            " those",
+            -19.98438262939453
+          ],
+          [
+            "30",
+            -20.11719512939453
+          ],
+          [
+            " all",
+            -20.26563262939453
+          ],
+          [
+            " Fib",
+            -20.40625762939453
+          ],
+          [
+            " you",
+            -20.56250762939453
+          ],
+          [
+            " \u2014",
+            -20.59375762939453
+          ],
+          [
+            "the",
+            -20.64063262939453
+          ],
+          [
+            " Python",
+            -20.92188262939453
+          ],
+          [
+            " th",
+            -21.09375762939453
+          ],
+          [
+            " out",
+            -21.12500762939453
+          ],
+          [
+            " and",
+            -21.23438262939453
+          ],
+          [
+            " of",
+            -21.28125762939453
+          ]
+        ]
+      ],
+      [
+        " first",
+        -1.1920928244535389e-07,
+        [
+          [
+            " first",
+            -1.1920928244535389e-07
+          ],
+          [
+            "first",
+            -16.328125
+          ],
+          [
+            " ",
+            -16.6796875
+          ],
+          [
+            " Fibonacci",
+            -17.70166015625
+          ],
+          [
+            " next",
+            -19.7109375
+          ],
+          [
+            " \ufb01rst",
+            -19.875
+          ],
+          [
+            " iterative",
+            -20.375
+          ],
+          [
+            " ersten",
+            -20.5
+          ],
+          [
+            "<|eom|>",
+            -20.75
+          ],
+          [
+            " First",
+            -20.953125
+          ],
+          [
+            " thirty",
+            -21.171875
+          ],
+          [
+            " sequence",
+            -21.34375
+          ],
+          [
+            "_first",
+            -21.5
+          ],
+          [
+            " \u043f\u0435\u0440\u0432\u044b\u0439",
+            -21.5
+          ],
+          [
+            " requested",
+            -21.8125
+          ],
+          [
+            " Fib",
+            -21.9375
+          ],
+          [
+            ":first",
+            -21.96875
+          ],
+          [
+            "<|eot|>",
+            -22.09375
+          ],
+          [
+            " \u09aa\u09cd\u09b0\u09a5\u09ae",
+            -22.40625
+          ],
+          [
+            " eerste",
+            -22.5
+          ]
+        ]
+      ],
+      [
+        " ",
+        -2.3841855067985307e-07,
+        [
+          [
+            " ",
+            -2.3841855067985307e-07
+          ],
+          [
+            " thirty",
+            -15.09375
+          ],
+          [
+            "<|eom|>",
+            -18.9765625
+          ],
+          [
+            "30",
+            -19.421875
+          ],
+          [
+            "<|eot|>",
+            -19.640625
+          ],
+          [
+            "\u00a0",
+            -20.21875
+          ],
+          [
+            "s",
+            -20.53125
+          ],
+          [
+            "\u202f",
+            -20.65625
+          ],
+          [
+            " Fibonacci",
+            -21.078125
+          ],
+          [
+            "-",
+            -21.71875
+          ],
+          [
+            " **",
+            -22.3125
+          ],
+          [
+            " Thirty",
+            -22.78125
+          ],
+          [
+            " Fib",
+            -22.875
+          ],
+          [
+            " \u2014",
+            -22.90625
+          ],
+          [
+            "\u2011",
+            -22.96875
+          ],
+          [
+            "<|message|>",
+            -23.09375
+          ],
+          [
+            " *",
+            -23.09375
+          ],
+          [
+            " $",
+            -23.125
+          ],
+          [
+            " ten",
+            -23.28125
+          ],
+          [
+            " (",
+            -23.375
+          ]
+        ]
+      ],
+      [
+        "30",
+        0.0,
+        [
+          [
+            "30",
+            0.0
+          ],
+          [
+            "\u06f3\u06f0",
+            -17.0
+          ],
+          [
+            " thirty",
+            -17.09375
+          ],
+          [
+            " ",
+            -18.25
+          ],
+          [
+            "<|eot|>",
+            -19.40625
+          ],
+          [
+            "50",
+            -19.546875
+          ],
+          [
+            " Thirty",
+            -20.0625
+          ],
+          [
+            "31",
+            -20.09375
+          ],
+          [
+            "35",
+            -20.34375
+          ],
+          [
+            "40",
+            -20.375
+          ],
+          [
+            "32",
+            -20.46875
+          ],
+          [
+            " with",
+            -20.5625
+          ],
+          [
+            "<|eom|>",
+            -20.625
+          ],
+          [
+            "\u0663",
+            -20.875
+          ],
+          [
+            "20",
+            -21.15625
+          ],
+          [
+            "3",
+            -21.1875
+          ],
+          [
+            "300",
+            -21.25
+          ],
+          [
+            "29",
+            -21.40625
+          ],
+          [
+            "<|message|>",
+            -21.5
+          ],
+          [
+            "100",
+            -21.5625
+          ]
+        ]
+      ],
+      [
+        " Fibonacci",
+        -2.50339189733495e-06,
+        [
+          [
+            " Fibonacci",
+            -2.50339189733495e-06
+          ],
+          [
+            " numbers",
+            -13.81250286102295
+          ],
+          [
+            " iterative",
+            -14.07031536102295
+          ],
+          [
+            " Fib",
+            -14.32812786102295
+          ],
+          [
+            " terms",
+            -17.312501907348633
+          ],
+          [
+            "Fib",
+            -18.125001907348633
+          ],
+          [
+            "<|eom|>",
+            -18.546876907348633
+          ],
+          [
+            " iteratively",
+            -19.187501907348633
+          ],
+          [
+            "th",
+            -19.468751907348633
+          ],
+          [
+            " iterations",
+            -19.625001907348633
+          ],
+          [
+            "<|eot|>",
+            -19.781251907348633
+          ],
+          [
+            " fibonacci",
+            -20.000001907348633
+          ],
+          [
+            " values",
+            -20.125001907348633
+          ],
+          [
+            "iter",
+            -20.187501907348633
+          ],
+          [
+            " Fi",
+            -20.187501907348633
+          ],
+          [
+            " primes",
+            -20.187501907348633
+          ],
+          [
+            " Feynman",
+            -20.375001907348633
+          ],
+          [
+            " integers",
+            -20.375001907348633
+          ],
+          [
+            " FIB",
+            -20.562501907348633
+          ],
+          [
+            " (",
+            -20.593751907348633
+          ]
+        ]
+      ],
+      [
+        " numbers",
+        -3.576278118089249e-07,
+        [
+          [
+            " numbers",
+            -3.576278118089249e-07
+          ],
+          [
+            " Numbers",
+            -16.25390625
+          ],
+          [
+            "<|eot|>",
+            -16.7578125
+          ],
+          [
+            " values",
+            -16.9296875
+          ],
+          [
+            "<|eom|>",
+            -17.4453125
+          ],
+          [
+            "Numbers",
+            -17.6875
+          ],
+          [
+            " number",
+            -18.390625
+          ],
+          [
+            "_numbers",
+            -18.453125
+          ],
+          [
+            " terms",
+            -18.6875
+          ],
+          [
+            " iteratively",
+            -19.125
+          ],
+          [
+            "numbers",
+            -19.28125
+          ],
+          [
+            " numerals",
+            -19.765625
+          ],
+          [
+            " #'",
+            -19.84375
+          ],
+          [
+            " n\u00fameros",
+            -19.9375
+          ],
+          [
+            " \u0447\u0438\u0441\u0435\u043b",
+            -19.96875
+          ],
+          [
+            " nums",
+            -20.125
+          ],
+          [
+            " \u2014",
+            -20.28125
+          ],
+          [
+            " integers",
+            -20.3125
+          ],
+          [
+            " iterations",
+            -20.375
+          ],
+          [
+            " nub",
+            -20.4375
+          ]
+        ]
+      ],
+      [
+        " iteratively",
+        -0.15509606897830963,
+        [
+          [
+            " iteratively",
+            -0.15509606897830963
+          ],
+          [
+            ".",
+            -2.0300960540771484
+          ],
+          [
+            " with",
+            -4.405096054077148
+          ],
+          [
+            " via",
+            -10.311346054077148
+          ],
+          [
+            ",",
+            -10.717596054077148
+          ],
+          [
+            "<|eom|>",
+            -10.936346054077148
+          ],
+          [
+            " using",
+            -10.967596054077148
+          ],
+          [
+            " iter",
+            -11.311346054077148
+          ],
+          [
+            " \u2014",
+            -11.780096054077148
+          ],
+          [
+            "iter",
+            -12.561346054077148
+          ],
+          [
+            " in",
+            -12.592596054077148
+          ],
+          [
+            "\u8fed\u4ee3",
+            -12.717596054077148
+          ],
+          [
+            "_iter",
+            -12.873846054077148
+          ],
+          [
+            "(iter",
+            -13.123846054077148
+          ],
+          [
+            " Iter",
+            -13.764471054077148
+          ],
+          [
+            ".iter",
+            -14.280096054077148
+          ],
+          [
+            " iterative",
+            -14.436346054077148
+          ],
+          [
+            "Iter",
+            -14.858221054077148
+          ],
+          [
+            " (",
+            -14.991033554077148
+          ],
+          [
+            " interact",
+            -15.076971054077148
+          ]
+        ]
+      ],
+      [
+        ".",
+        -7.629365427419543e-06,
+        [
+          [
+            ".",
+            -7.629365427419543e-06
+          ],
+          [
+            " \u2014",
+            -12.000007629394531
+          ],
+          [
+            ",",
+            -14.687507629394531
+          ],
+          [
+            ".OK",
+            -14.875007629394531
+          ],
+          [
+            ":",
+            -15.109382629394531
+          ],
+          [
+            ".\n",
+            -16.40625762939453
+          ],
+          [
+            "<|eom|>",
+            -16.84375762939453
+          ],
+          [
+            ".\n\n",
+            -17.11719512939453
+          ],
+          [
+            "\u2026",
+            -17.11719512939453
+          ],
+          [
+            "...",
+            -17.27344512939453
+          ],
+          [
+            "<|eot|>",
+            -17.83594512939453
+          ],
+          [
+            "\uff0e",
+            -18.63282012939453
+          ],
+          [
+            " .",
+            -18.63672637939453
+          ],
+          [
+            "!",
+            -18.71094512939453
+          ],
+          [
+            " one",
+            -18.79004669189453
+          ],
+          [
+            "",
+            -18.90528106689453
+          ],
+          [
+            ".L",
+            -19.01416778564453
+          ],
+          [
+            " as",
+            -19.06446075439453
+          ],
+          [
+            " (",
+            -19.10645294189453
+          ],
+          [
+            "\u3002",
+            -19.11328887939453
+          ]
+        ]
+      ],
+      [
+        "<|eom|>",
+        0.0,
+        [
+          [
+            "<|eom|>",
+            0.0
+          ],
+          [
+            "<|message|>",
+            -19.03564453125
+          ],
+          [
+            " \u2713",
+            -21.578125
+          ],
+          [
+            " I'll",
+            -21.796875
+          ],
+          [
+            " \u2728",
+            -22.578125
+          ],
+          [
+            "\u00b6",
+            -22.671875
+          ],
+          [
+            " Now",
+            -22.8125
+          ],
+          [
+            " \u00b7",
+            -23.03125
+          ],
+          [
+            "",
+            -23.09375
+          ],
+          [
+            "  \n",
+            -23.09375
+          ],
+          [
+            "",
+            -23.1875
+          ],
+          [
+            " \n",
+            -23.21875
+          ],
+          [
+            " Wait",
+            -23.3125
+          ],
+          [
+            "",
+            -23.34375
+          ],
+          [
+            "",
+            -23.34375
+          ],
+          [
+            " \n\n",
+            -23.40625
+          ],
+          [
+            "<|eot|>",
+            -23.40625
+          ],
+          [
+            " ",
+            -23.5
+          ],
+          [
+            " \u2014",
+            -23.5
+          ],
+          [
+            "",
+            -23.5
+          ]
+        ]
+      ],
+      [
+        "<|start|>",
+        0.0,
+        [
+          [
+            "<|start|>",
+            0.0
+          ],
+          [
+            "assistant",
+            -19.578125
+          ],
+          [
+            "<|message|>",
+            -21.0
+          ],
+          [
+            " tothe",
+            -25.03125
+          ],
+          [
+            "ar",
+            -25.1875
+          ],
+          [
+            "ient",
+            -25.4375
+          ],
+          [
+            "ape",
+            -25.4375
+          ],
+          [
+            "ype",
+            -25.5
+          ],
+          [
+            "rep",
+            -25.625
+          ],
+          [
+            "ant",
+            -25.6875
+          ],
+          [
+            "ante",
+            -25.8125
+          ],
+          [
+            "",
+            -25.875
+          ],
+          [
+            "",
+            -26.0
+          ],
+          [
+            "",
+            -26.0
+          ],
+          [
+            "ent",
+            -26.0
+          ],
+          [
+            "ast",
+            -26.0
+          ],
+          [
+            " often",
+            -26.0
+          ],
+          [
+            " derived",
+            -26.125
+          ],
+          [
+            "en",
+            -26.1875
+          ],
+          [
+            "\t",
+            -26.1875
+          ]
+        ]
+      ],
+      [
+        "assistant",
+        0.0,
+        [
+          [
+            "assistant",
+            0.0
+          ],
+          [
+            "\u52a9\u7406",
+            -19.05859375
+          ],
+          [
+            "sheet",
+            -19.265625
+          ],
+          [
+            " assistant",
+            -20.125
+          ],
+          [
+            "write",
+            -20.375
+          ],
+          [
+            "izard",
+            -20.6875
+          ],
+          [
+            "eline",
+            -20.890625
+          ],
+          [
+            "iode",
+            -21.046875
+          ],
+          [
+            "rote",
+            -21.109375
+          ],
+          [
+            "ilot",
+            -21.125
+          ],
+          [
+            "\u00e8se",
+            -21.21875
+          ],
+          [
+            "anie",
+            -21.34375
+          ],
+          [
+            "once",
+            -21.421875
+          ],
+          [
+            "uture",
+            -21.421875
+          ],
+          [
+            "icense",
+            -21.46875
+          ],
+          [
+            "icial",
+            -21.46875
+          ],
+          [
+            "otive",
+            -21.53125
+          ],
+          [
+            "side",
+            -21.625
+          ],
+          [
+            "\u00edte",
+            -21.640625
+          ],
+          [
+            "second",
+            -21.65625
+          ]
+        ]
+      ],
+      [
+        " to",
+        -2.3841855067985307e-07,
+        [
+          [
+            " to",
+            -2.3841855067985307e-07
+          ],
+          [
+            " tothe",
+            -15.28125
+          ],
+          [
+            "assistant",
+            -18.37890625
+          ],
+          [
+            "ACE",
+            -20.125
+          ],
+          [
+            " write",
+            -20.59375
+          ],
+          [
+            "<|message|>",
+            -21.03125
+          ],
+          [
+            " name",
+            -22.0625
+          ],
+          [
+            " top",
+            -22.328125
+          ],
+          [
+            "\">\n",
+            -22.34375
+          ],
+          [
+            " path",
+            -22.40625
+          ],
+          [
+            "\u81f3",
+            -22.75
+          ],
+          [
+            " found",
+            -23.0
+          ],
+          [
+            " content",
+            -23.3125
+          ],
+          [
+            "_name",
+            -23.3125
+          ],
+          [
+            "<|eot|>",
+            -23.40625
+          ],
+          [
+            " al",
+            -23.40625
+          ],
+          [
+            " go",
+            -23.46875
+          ],
+          [
+            " time",
+            -23.46875
+          ],
+          [
+            " a",
+            -23.53125
+          ],
+          [
+            " r",
+            -23.5625
+          ]
+        ]
+      ],
+      [
+        "=",
+        -1.1920928244535389e-07,
+        [
+          [
+            "=",
+            -1.1920928244535389e-07
+          ],
+          [
+            "=self",
+            -16.5390625
+          ],
+          [
+            " write",
+            -18.55859375
+          ],
+          [
+            "=user",
+            -19.0546875
+          ],
+          [
+            "<|message|>",
+            -19.7578125
+          ],
+          [
+            "/write",
+            -20.03125
+          ],
+          [
+            "=find",
+            -20.9375
+          ],
+          [
+            "=file",
+            -20.984375
+          ],
+          [
+            "=[",
+            -21.125
+          ],
+          [
+            "=default",
+            -21.1875
+          ],
+          [
+            "=\"",
+            -21.1875
+          ],
+          [
+            "=get",
+            -21.28125
+          ],
+          [
+            "=set",
+            -21.375
+          ],
+          [
+            "(write",
+            -21.390625
+          ],
+          [
+            ".write",
+            -21.40625
+          ],
+          [
+            "=image",
+            -21.46875
+          ],
+          [
+            "\twrite",
+            -21.546875
+          ],
+          [
+            "=p",
+            -21.625
+          ],
+          [
+            "=white",
+            -21.625
+          ],
+          [
+            "=open",
+            -21.96875
+          ]
+        ]
+      ],
+      [
+        "write",
+        -1.1920928244535389e-07,
+        [
+          [
+            "write",
+            -1.1920928244535389e-07
+          ],
+          [
+            "read",
+            -16.8125
+          ],
+          [
+            " write",
+            -18.8125
+          ],
+          [
+            "comment",
+            -19.0
+          ],
+          [
+            "<|eom|>",
+            -19.0625
+          ],
+          [
+            "wrap",
+            -19.15625
+          ],
+          [
+            "wire",
+            -19.5
+          ],
+          [
+            "Write",
+            -20.03125
+          ],
+          [
+            "tool",
+            -20.25
+          ],
+          [
+            "web",
+            -20.25
+          ],
+          [
+            "show",
+            -20.34375
+          ],
+          [
+            "create",
+            -20.4375
+          ],
+          [
+            "we",
+            -20.625
+          ],
+          [
+            "/write",
+            -20.625
+          ],
+          [
+            "insert",
+            -20.8125
+          ],
+          [
+            "run",
+            -20.84375
+          ],
+          [
+            "_write",
+            -20.84375
+          ],
+          [
+            "edit",
+            -20.9375
+          ],
+          [
+            "first",
+            -21.0
+          ],
+          [
+            "use",
+            -21.0
+          ]
+        ]
+      ],
+      [
+        "_file",
+        -1.1920928244535389e-07,
+        [
+          [
+            "_file",
+            -1.1920928244535389e-07
+          ],
+          [
+            "<|message|>",
+            -15.875
+          ],
+          [
+            "-file",
+            -18.25
+          ],
+          [
+            "_FILE",
+            -18.46875
+          ],
+          [
+            "File",
+            -18.65625
+          ],
+          [
+            "_f",
+            -18.75
+          ],
+          [
+            "_write",
+            -19.15625
+          ],
+          [
+            "_tool",
+            -20.03125
+          ],
+          [
+            " File",
+            -20.09375
+          ],
+          [
+            "_files",
+            -20.1875
+          ],
+          [
+            " file",
+            -20.3125
+          ],
+          [
+            "<|eom|>",
+            -20.40625
+          ],
+          [
+            "_",
+            -20.53125
+          ],
+          [
+            "_File",
+            -20.65625
+          ],
+          [
+            "_fe",
+            -20.8125
+          ],
+          [
+            "_fl",
+            -20.875
+          ],
+          [
+            "_to",
+            -21.0
+          ],
+          [
+            "file",
+            -21.0625
+          ],
+          [
+            "_text",
+            -21.0625
+          ],
+          [
+            "_t",
+            -21.15625
+          ]
+        ]
+      ],
+      [
+        "<|message|>",
+        0.0,
+        [
+          [
+            "<|message|>",
+            0.0
+          ],
+          [
+            "<|eom|>",
+            -22.75
+          ],
+          [
+            "<|eot|>",
+            -23.0
+          ],
+          [
+            "/write",
+            -23.3125
+          ],
+          [
+            "_tool",
+            -23.53125
+          ],
+          [
+            "_write",
+            -23.65625
+          ],
+          [
+            "tool",
+            -24.125
+          ],
+          [
+            "<|start|>",
+            -24.59375
+          ],
+          [
+            ".Write",
+            -24.6875
+          ],
+          [
+            " tothe",
+            -24.90625
+          ],
+          [
+            " tool",
+            -24.9375
+          ],
+          [
+            "{\"",
+            -25.03125
+          ],
+          [
+            ".write",
+            -25.3125
+          ],
+          [
+            " (",
+            -25.3125
+          ],
+          [
+            "_g",
+            -25.5
+          ],
+          [
+            "_stub",
+            -25.625
+          ],
+          [
+            "[{\"",
+            -25.6875
+          ],
+          [
+            "\n",
+            -25.6875
+          ],
+          [
+            " path",
+            -25.6875
+          ],
+          [
+            "_to",
+            -25.75
+          ]
+        ]
+      ],
+      [
+        "<",
+        0.0,
+        [
+          [
+            "<",
+            0.0
+          ],
+          [
+            "<![",
+            -17.9892578125
+          ],
+          [
+            "<\n",
+            -18.12939453125
+          ],
+          [
+            "<!",
+            -18.279296875
+          ],
+          [
+            "to",
+            -18.6796875
+          ],
+          [
+            "function",
+            -18.9140625
+          ],
+          [
+            "{\"",
+            -18.953125
+          ],
+          [
+            "<|message|>",
+            -19.2265625
+          ],
+          [
+            "def",
+            -19.234375
+          ],
+          [
+            "<\"",
+            -19.2890625
+          ],
+          [
+            "with",
+            -19.34375
+          ],
+          [
+            "<|eom|>",
+            -19.359375
+          ],
+          [
+            "parameter",
+            -19.453125
+          ],
+          [
+            "EOF",
+            -19.59375
+          ],
+          [
+            "from",
+            -19.6953125
+          ],
+          [
+            "import",
+            -19.875
+          ],
+          [
+            "write",
+            -19.9375
+          ],
+          [
+            "#!/",
+            -19.953125
+          ],
+          [
+            "[{\"",
+            -19.9921875
+          ],
+          [
+            "path",
+            -20.359375
+          ]
+        ]
+      ],
+      [
+        "atem",
+        0.0,
+        [
+          [
+            "atem",
+            0.0
+          ],
+          [
+            "tool",
+            -18.1328125
+          ],
+          [
+            "function",
+            -19.203125
+          ],
+          [
+            "uc",
+            -19.44921875
+          ],
+          [
+            "ant",
+            -20.09375
+          ],
+          [
+            "rew",
+            -20.2109375
+          ],
+          [
+            "arg",
+            -20.34375
+          ],
+          [
+            "pr",
+            -20.34375
+          ],
+          [
+            "func",
+            -20.6796875
+          ],
+          [
+            "plan",
+            -21.078125
+          ],
+          [
+            "asm",
+            -21.359375
+          ],
+          [
+            "oom",
+            -21.390625
+          ],
+          [
+            "write",
+            -21.453125
+          ],
+          [
+            "AB",
+            -21.546875
+          ],
+          [
+            "[\n",
+            -21.609375
+          ],
+          [
+            "<|eot|>",
+            -21.78125
+          ],
+          [
+            "final",
+            -21.859375
+          ],
+          [
+            "INC",
+            -21.9375
+          ],
+          [
+            "stem",
+            -22.03125
+          ],
+          [
+            "app",
+            -22.03125
+          ]
+        ]
+      ],
+      [
+        ":function",
+        -1.1920928244535389e-07,
+        [
+          [
+            ":function",
+            -1.1920928244535389e-07
+          ],
+          [
+            " function",
+            -18.6875
+          ],
+          [
+            "By",
+            -18.734375
+          ],
+          [
+            ":",
+            -19.59375
+          ],
+          [
+            "<|message|>",
+            -19.6875
+          ],
+          [
+            "__",
+            -19.78125
+          ],
+          [
+            "<|start|>",
+            -20.34375
+          ],
+          [
+            "*",
+            -20.6875
+          ],
+          [
+            " By",
+            -20.96875
+          ],
+          [
+            "_by",
+            -21.03125
+          ],
+          [
+            "\u3000\u5728",
+            -21.03125
+          ],
+          [
+            ":\"",
+            -21.1875
+          ],
+          [
+            "",
+            -21.375
+          ],
+          [
+            "/function",
+            -21.625
+          ],
+          [
+            "kan",
+            -21.65625
+          ],
+          [
+            "=True",
+            -21.78125
+          ],
+          [
+            "",
+            -21.78125
+          ],
+          [
+            "_function",
+            -21.96875
+          ],
+          [
+            "",
+            -22.0
+          ],
+          [
+            "",
+            -22.0625
+          ]
+        ]
+      ],
+      [
+        "_calls",
+        -1.1920928244535389e-07,
+        [
+          [
+            "_calls",
+            -1.1920928244535389e-07
+          ],
+          [
+            "_tokens",
+            -17.291015625
+          ],
+          [
+            ".nih",
+            -17.986328125
+          ],
+          [
+            "_msgs",
+            -19.0703125
+          ],
+          [
+            "_context",
+            -20.375
+          ],
+          [
+            "<|eot|>",
+            -20.96875
+          ],
+          [
+            "",
+            -21.03125
+          ],
+          [
+            "_queries",
+            -21.359375
+          ],
+          [
+            "_comments",
+            -21.359375
+          ],
+          [
+            "_contents",
+            -21.359375
+          ],
+          [
+            " Stra",
+            -21.5
+          ],
+          [
+            "\u63aa\u65bd",
+            -21.5625
+          ],
+          [
+            "_call",
+            -21.59375
+          ],
+          [
+            "_tables",
+            -21.625
+          ],
+          [
+            "ns",
+            -21.71875
+          ],
+          [
+            "++.",
+            -21.71875
+          ],
+          [
+            "_operations",
+            -21.8125
+          ],
+          [
+            "Selector",
+            -21.9375
+          ],
+          [
+            "_steps",
+            -22.0625
+          ],
+          [
+            "_mode",
+            -22.09375
+          ]
+        ]
+      ],
+      [
+        ">\n",
+        0.0,
+        [
+          [
+            ">\n",
+            0.0
+          ],
+          [
+            ">\n///",
+            -17.27734375
+          ],
+          [
+            "<|eom|>",
+            -18.890625
+          ],
+          [
+            "name",
+            -19.34375
+          ],
+          [
+            "a",
+            -19.65625
+          ],
+          [
+            ">,",
+            -19.6875
+          ],
+          [
+            "ates",
+            -19.78125
+          ],
+          [
+            " Berg",
+            -19.796875
+          ],
+          [
+            "><",
+            -20.046875
+          ],
+          [
+            ">\n\n",
+            -20.046875
+          ],
+          [
+            "\u03b9",
+            -20.046875
+          ],
+          [
+            "></",
+            -20.09375
+          ],
+          [
+            "cmd",
+            -20.125
+          ],
+          [
+            ">\n//",
+            -20.203125
+          ],
+          [
+            "<|eot|>",
+            -20.46875
+          ],
+          [
+            "file",
+            -20.59375
+          ],
+          [
+            " Sal",
+            -20.625
+          ],
+          [
+            "assistant",
+            -20.875
+          ],
+          [
+            ">\n\n//",
+            -21.03125
+          ],
+          [
+            "head",
+            -21.03125
+          ]
+        ]
+      ],
+      [
+        "<",
+        0.0,
+        [
+          [
+            "<",
+            0.0
+          ],
+          [
+            "#!/",
+            -18.890625
+          ],
+          [
+            "<a",
+            -19.0
+          ],
+          [
+            "<code",
+            -20.09375
+          ],
+          [
+            "path",
+            -20.25
+          ],
+          [
+            "[{\"",
+            -20.34375
+          ],
+          [
+            "<div",
+            -21.28125
+          ],
+          [
+            "def",
+            -21.28125
+          ],
+          [
+            "import",
+            -21.28125
+          ],
+          [
+            "#",
+            -21.5
+          ],
+          [
+            "{\"",
+            -21.5
+          ],
+          [
+            "<<<<",
+            -21.65625
+          ],
+          [
+            "a",
+            -21.65625
+          ],
+          [
+            "<pre",
+            -21.78125
+          ],
+          [
+            "content",
+            -21.78125
+          ],
+          [
+            "for",
+            -21.78125
+          ],
+          [
+            "<|message|>",
+            -21.8125
+          ],
+          [
+            "n",
+            -21.8125
+          ],
+          [
+            "file",
+            -21.96875
+          ],
+          [
+            "<|eot|>",
+            -22.25
+          ]
+        ]
+      ],
+      [
+        "atem",
+        -1.1920928244535389e-07,
+        [
+          [
+            "atem",
+            -1.1920928244535389e-07
+          ],
+          [
+            "item",
+            -18.58984375
+          ],
+          [
+            "function",
+            -18.71875
+          ],
+          [
+            "asm",
+            -18.796875
+          ],
+          [
+            "ant",
+            -18.921875
+          ],
+          [
+            "pr",
+            -18.986328125
+          ],
+          [
+            "em",
+            -19.044921875
+          ],
+          [
+            "parameter",
+            -19.63671875
+          ],
+          [
+            "tool",
+            -20.1875
+          ],
+          [
+            "atest",
+            -20.23046875
+          ],
+          [
+            "atm",
+            -20.2890625
+          ],
+          [
+            "tem",
+            -20.515625
+          ],
+          [
+            "plan",
+            -20.53125
+          ],
+          [
+            "app",
+            -20.7734375
+          ],
+          [
+            "cmd",
+            -20.84375
+          ],
+          [
+            "aa",
+            -20.84375
+          ],
+          [
+            "invoke",
+            -20.953125
+          ],
+          [
+            "nbsp",
+            -20.953125
+          ],
+          [
+            "atom",
+            -21.1171875
+          ],
+          [
+            "aude",
+            -21.15625
+          ]
+        ]
+      ],
+      [
+        ":",
+        0.0,
+        [
+          [
+            ":",
+            0.0
+          ],
+          [
+            ":;\"",
+            -20.1640625
+          ],
+          [
+            "*",
+            -20.53125
+          ],
+          [
+            ":function",
+            -20.578125
+          ],
+          [
+            "__",
+            -20.78125
+          ],
+          [
+            "=\"",
+            -20.890625
+          ],
+          [
+            "=",
+            -21.46875
+          ],
+          [
+            "ACE",
+            -21.78125
+          ],
+          [
+            ":a",
+            -21.96875
+          ],
+          [
+            ":true",
+            -22.046875
+          ],
+          [
+            ":\"",
+            -22.125
+          ],
+          [
+            "By",
+            -22.25
+          ],
+          [
+            "_",
+            -22.265625
+          ],
+          [
+            " name",
+            -22.265625
+          ],
+          [
+            "<|start|>",
+            -22.34375
+          ],
+          [
+            ":<",
+            -22.34375
+          ],
+          [
+            "_cache",
+            -22.375
+          ],
+          [
+            "_a",
+            -22.40625
+          ],
+          [
+            "=True",
+            -22.40625
+          ],
+          [
+            "_author",
+            -22.53125
+          ]
+        ]
+      ],
+      [
+        "invoke",
+        -1.1920928244535389e-07,
+        [
+          [
+            "invoke",
+            -1.1920928244535389e-07
+          ],
+          [
+            "parameter",
+            -16.140625
+          ],
+          [
+            "<|eot|>",
+            -17.3125
+          ],
+          [
+            " true",
+            -19.90625
+          ],
+          [
+            "module",
+            -20.71875
+          ],
+          [
+            "one",
+            -21.46875
+          ],
+          [
+            "def",
+            -21.5625
+          ],
+          [
+            "eline",
+            -21.59375
+          ],
+          [
+            "assistant",
+            -22.0625
+          ],
+          [
+            "target",
+            -22.09375
+          ],
+          [
+            "tool",
+            -22.25
+          ],
+          [
+            "func",
+            -22.28125
+          ],
+          [
+            " false",
+            -22.375
+          ],
+          [
+            "temp",
+            -22.8125
+          ],
+          [
+            "print",
+            -22.8125
+          ],
+          [
+            "file",
+            -22.8125
+          ],
+          [
+            "__",
+            -23.0
+          ],
+          [
+            "00",
+            -23.0
+          ],
+          [
+            "pre",
+            -23.0
+          ],
+          [
+            " name",
+            -23.1875
+          ]
+        ]
+      ],
+      [
+        " name",
+        0.0,
+        [
+          [
+            " name",
+            0.0
+          ],
+          [
+            "\u7684\u540d\u79f0",
+            -17.7919921875
+          ],
+          [
+            "antly",
+            -18.5703125
+          ],
+          [
+            "<|start|>",
+            -19.78125
+          ],
+          [
+            "(name",
+            -20.25
+          ],
+          [
+            "\">",
+            -20.25
+          ],
+          [
+            " http",
+            -20.453125
+          ],
+          [
+            "/null",
+            -20.65625
+          ],
+          [
+            "<|eom|>",
+            -20.75
+          ],
+          [
+            ".name",
+            -20.765625
+          ],
+          [
+            " n",
+            -20.890625
+          ],
+          [
+            "\tname",
+            -20.90625
+          ],
+          [
+            " called",
+            -21.234375
+          ],
+          [
+            "322",
+            -21.234375
+          ],
+          [
+            ">\n",
+            -21.40625
+          ],
+          [
+            " id",
+            -21.5
+          ],
+          [
+            "\u826f\u597d\u7684",
+            -21.59375
+          ],
+          [
+            "n",
+            -21.6875
+          ],
+          [
+            " a",
+            -21.6875
+          ],
+          [
+            " A",
+            -21.6875
+          ]
+        ]
+      ],
+      [
+        "=\"",
+        0.0,
+        [
+          [
+            "=\"",
+            0.0
+          ],
+          [
+            "=\"-",
+            -18.1875
+          ],
+          [
+            "=\u201d",
+            -18.5546875
+          ],
+          [
+            "='",
+            -18.796875
+          ],
+          [
+            "=\"$",
+            -19.90625
+          ],
+          [
+            "=\"\"",
+            -19.96875
+          ],
+          [
+            "=\"_",
+            -20.25
+          ],
+          [
+            "=",
+            -20.359375
+          ],
+          [
+            "=self",
+            -20.71875
+          ],
+          [
+            "<|eot|>",
+            -20.96875
+          ],
+          [
+            "=\"/",
+            -21.09375
+          ],
+          [
+            "=\"#",
+            -21.40625
+          ],
+          [
+            "=\"\">",
+            -21.4375
+          ],
+          [
+            "=\".",
+            -21.65625
+          ],
+          [
+            "=\"'",
+            -22.0625
+          ],
+          [
+            "=\\\"",
+            -22.15625
+          ],
+          [
+            "=\"[",
+            -22.25
+          ],
+          [
+            "=\"!",
+            -22.28125
+          ],
+          [
+            "=\"{{",
+            -22.375
+          ],
+          [
+            "={",
+            -22.75
+          ]
+        ]
+      ],
+      [
+        "write",
+        -1.1920928244535389e-07,
+        [
+          [
+            "write",
+            -1.1920928244535389e-07
+          ],
+          [
+            "Write",
+            -18.265625
+          ],
+          [
+            "execute",
+            -18.296875
+          ],
+          [
+            "invoke",
+            -18.359375
+          ],
+          [
+            "read",
+            -18.65625
+          ],
+          [
+            "a",
+            -18.78125
+          ],
+          [
+            "A",
+            -18.96875
+          ],
+          [
+            "function",
+            -19.09375
+          ],
+          [
+            "<|message|>",
+            -19.1875
+          ],
+          [
+            "tool",
+            -19.25
+          ],
+          [
+            "exec",
+            -19.46875
+          ],
+          [
+            "m",
+            -19.65625
+          ],
+          [
+            "file",
+            -19.65625
+          ],
+          [
+            " write",
+            -19.65625
+          ],
+          [
+            "create",
+            -19.8125
+          ],
+          [
+            "c",
+            -19.96875
+          ],
+          [
+            "comment",
+            -19.96875
+          ],
+          [
+            "/write",
+            -20.0625
+          ],
+          [
+            ".write",
+            -20.125
+          ],
+          [
+            "cl",
+            -20.125
+          ]
+        ]
+      ],
+      [
+        "_file",
+        -1.1920928244535389e-07,
+        [
+          [
+            "_file",
+            -1.1920928244535389e-07
+          ],
+          [
+            "\">\n",
+            -16.875
+          ],
+          [
+            "_fl",
+            -17.5
+          ],
+          [
+            "_for",
+            -18.1875
+          ],
+          [
+            "_line",
+            -18.5625
+          ],
+          [
+            "_tool",
+            -18.625
+          ],
+          [
+            " File",
+            -18.9375
+          ],
+          [
+            "<|eom|>",
+            -19.1875
+          ],
+          [
+            "\\_",
+            -19.25
+          ],
+          [
+            "_text",
+            -19.3125
+          ],
+          [
+            "_f",
+            -19.40625
+          ],
+          [
+            "_filepath",
+            -19.5
+          ],
+          [
+            "_write",
+            -19.59375
+          ],
+          [
+            "_",
+            -19.59375
+          ],
+          [
+            "-file",
+            -19.59375
+          ],
+          [
+            "_a",
+            -19.6875
+          ],
+          [
+            "File",
+            -19.75
+          ],
+          [
+            "_and",
+            -20.03125
+          ],
+          [
+            "_script",
+            -20.15625
+          ],
+          [
+            "_time",
+            -20.15625
+          ]
+        ]
+      ],
+      [
+        "\">\n",
+        -5.960462772236497e-07,
+        [
+          [
+            "\">\n",
+            -5.960462772236497e-07
+          ],
+          [
+            ".write",
+            -14.390625953674316
+          ],
+          [
+            ".path",
+            -18.46875
+          ],
+          [
+            ".Write",
+            -19.1875
+          ],
+          [
+            ".content",
+            -20.1875
+          ],
+          [
+            ".b",
+            -20.25
+          ],
+          [
+            ".",
+            -20.640625
+          ],
+          [
+            ".set",
+            -20.65625
+          ],
+          [
+            "\");\n",
+            -20.84375
+          ],
+          [
+            ".read",
+            -20.875
+          ],
+          [
+            ".invoke",
+            -20.9375
+          ],
+          [
+            "\">",
+            -21.0625
+          ],
+          [
+            "\";\n",
+            -21.0625
+          ],
+          [
+            "_write",
+            -21.15625
+          ],
+          [
+            ".m",
+            -21.15625
+          ],
+          [
+            ".all",
+            -21.25
+          ],
+          [
+            ".create",
+            -21.25
+          ],
+          [
+            ".add",
+            -21.3125
+          ],
+          [
+            " |\n",
+            -21.375
+          ],
+          [
+            ".c",
+            -21.40625
+          ]
+        ]
+      ],
+      [
+        "<",
+        0.0,
+        [
+          [
+            "<",
+            0.0
+          ],
+          [
+            "</",
+            -17.3515625
+          ],
+          [
+            "from",
+            -18.26953125
+          ],
+          [
+            "import",
+            -19.25
+          ],
+          [
+            "   ",
+            -20.0078125
+          ],
+          [
+            "\"<",
+            -20.1171875
+          ],
+          [
+            "for",
+            -20.34375
+          ],
+          [
+            "#!/",
+            -20.453125
+          ],
+          [
+            "\\",
+            -21.484375
+          ],
+          [
+            "path",
+            -21.546875
+          ],
+          [
+            "<<<<",
+            -21.703125
+          ],
+          [
+            "d",
+            -21.875
+          ],
+          [
+            "a",
+            -21.875
+          ],
+          [
+            "<th",
+            -21.96875
+          ],
+          [
+            "{\"",
+            -22.015625
+          ],
+          [
+            "{",
+            -22.0625
+          ],
+          [
+            "def",
+            -22.09375
+          ],
+          [
+            "#",
+            -22.15625
+          ],
+          [
+            " ",
+            -22.1875
+          ],
+          [
+            "/",
+            -22.21875
+          ]
+        ]
+      ],
+      [
+        "atem",
+        -2.3841855067985307e-07,
+        [
+          [
+            "atem",
+            -2.3841855067985307e-07
+          ],
+          [
+            "parameter",
+            -15.515625
+          ],
+          [
+            "path",
+            -18.0
+          ],
+          [
+            "ant",
+            -18.109375
+          ],
+          [
+            "uc",
+            -18.791015625
+          ],
+          [
+            "asm",
+            -19.06591796875
+          ],
+          [
+            "app",
+            -19.32421875
+          ],
+          [
+            "pm",
+            -19.8203125
+          ],
+          [
+            "pr",
+            -20.0390625
+          ],
+          [
+            "filepath",
+            -20.3125
+          ],
+          [
+            "plan",
+            -20.6796875
+          ],
+          [
+            "Name",
+            -20.6875
+          ],
+          [
+            "ulp",
+            -20.71875
+          ],
+          [
+            "name",
+            -20.875
+          ],
+          [
+            "yn",
+            -20.875
+          ],
+          [
+            "item",
+            -20.96875
+          ],
+          [
+            "cmd",
+            -20.96875
+          ],
+          [
+            "atum",
+            -21.09375
+          ],
+          [
+            "atu",
+            -21.125
+          ],
+          [
+            "arg",
+            -21.53125
+          ]
+        ]
+      ],
+      [
+        ":",
+        0.0,
+        [
+          [
+            ":",
+            0.0
+          ],
+          [
+            ":path",
+            -16.859375
+          ],
+          [
+            ":)\n",
+            -18.03515625
+          ],
+          [
+            ":;\"",
+            -18.12890625
+          ],
+          [
+            ":function",
+            -18.5390625
+          ],
+          [
+            " file",
+            -19.703125
+          ],
+          [
+            ":true",
+            -19.9921875
+          ],
+          [
+            " created",
+            -20.0859375
+          ],
+          [
+            "=\"",
+            -20.25
+          ],
+          [
+            "::",
+            -20.515625
+          ],
+          [
+            ":<",
+            -21.046875
+          ],
+          [
+            ":left",
+            -21.234375
+          ],
+          [
+            ":\n",
+            -21.28125
+          ],
+          [
+            ":px",
+            -21.3125
+          ],
+          [
+            ":,",
+            -21.390625
+          ],
+          [
+            "=",
+            -21.46875
+          ],
+          [
+            ":string",
+            -21.671875
+          ],
+          [
+            ":data",
+            -21.78125
+          ],
+          [
+            ":ring",
+            -21.859375
+          ],
+          [
+            ":)",
+            -21.921875
+          ]
+        ]
+      ],
+      [
+        "parameter",
+        0.0,
+        [
+          [
+            "parameter",
+            0.0
+          ],
+          [
+            "def",
+            -18.859375
+          ],
+          [
+            "path",
+            -18.921875
+          ],
+          [
+            "<|eot|>",
+            -20.328125
+          ],
+          [
+            "py",
+            -20.40625
+          ],
+          [
+            " parameter",
+            -20.46875
+          ],
+          [
+            "parameters",
+            -20.515625
+          ],
+          [
+            "2",
+            -20.625
+          ],
+          [
+            "invoke",
+            -20.890625
+          ],
+          [
+            "count",
+            -20.96875
+          ],
+          [
+            "old",
+            -20.96875
+          ],
+          [
+            "1",
+            -21.125
+          ],
+          [
+            "Parameter",
+            -21.203125
+          ],
+          [
+            "arg",
+            -21.34375
+          ],
+          [
+            "paramet",
+            -21.375
+          ],
+          [
+            "target",
+            -21.46875
+          ],
+          [
+            "parent",
+            -21.53125
+          ],
+          [
+            "action",
+            -21.53125
+          ],
+          [
+            "part",
+            -21.875
+          ],
+          [
+            "file",
+            -21.875
+          ]
+        ]
+      ],
+      [
+        " name",
+        0.0,
+        [
+          [
+            " name",
+            0.0
+          ],
+          [
+            "\u7684\u540d\u79f0",
+            -18.265625
+          ],
+          [
+            " path",
+            -18.7890625
+          ],
+          [
+            ">\n",
+            -18.8984375
+          ],
+          [
+            "POINT",
+            -19.6328125
+          ],
+          [
+            "\">\n",
+            -19.703125
+          ],
+          [
+            "ILES",
+            -20.65625
+          ],
+          [
+            "\">",
+            -20.84375
+          ],
+          [
+            "\u0435\u0442\u0438\u044f",
+            -21.203125
+          ],
+          [
+            "(name",
+            -21.28125
+          ],
+          [
+            "\u540d\u79f0",
+            -21.421875
+          ],
+          [
+            " Name",
+            -21.578125
+          ],
+          [
+            "/null",
+            -21.6875
+          ],
+          [
+            " called",
+            -21.84375
+          ],
+          [
+            " id",
+            -22.03125
+          ],
+          [
+            "++.",
+            -22.0625
+          ],
+          [
+            " said",
+            -22.0625
+          ],
+          [
+            "_cmd",
+            -22.1875
+          ],
+          [
+            " way",
+            -22.40625
+          ],
+          [
+            " specified",
+            -22.53125
+          ]
+        ]
+      ],
+      [
+        "=\"",
+        0.0,
+        [
+          [
+            "=\"",
+            0.0
+          ],
+          [
+            "=\u201d",
+            -19.421875
+          ],
+          [
+            "=\"\n",
+            -19.75
+          ],
+          [
+            "=\"$",
+            -20.03125
+          ],
+          [
+            "=",
+            -20.25
+          ],
+          [
+            "=\".",
+            -20.625
+          ],
+          [
+            "='",
+            -20.71875
+          ],
+          [
+            "=\"/",
+            -20.84375
+          ],
+          [
+            "={`",
+            -21.15625
+          ],
+          [
+            "=\"@",
+            -21.1875
+          ],
+          [
+            "\">\n",
+            -21.3125
+          ],
+          [
+            "=\"!",
+            -21.40625
+          ],
+          [
+            "=\"{{",
+            -21.5
+          ],
+          [
+            "=\"{",
+            -21.75
+          ],
+          [
+            "<|eom|>",
+            -21.78125
+          ],
+          [
+            "=\"`",
+            -21.8125
+          ],
+          [
+            "=\"//",
+            -21.8125
+          ],
+          [
+            "=\"_",
+            -22.0
+          ],
+          [
+            "=\"?",
+            -22.0625
+          ],
+          [
+            "=\"#",
+            -22.4375
+          ]
+        ]
+      ],
+      [
+        "path",
+        -3.3378546504536644e-06,
+        [
+          [
+            "path",
+            -3.3378546504536644e-06
+          ],
+          [
+            "content",
+            -12.62500286102295
+          ],
+          [
+            "atem",
+            -18.140628814697266
+          ],
+          [
+            "file",
+            -19.000003814697266
+          ],
+          [
+            "body",
+            -19.046878814697266
+          ],
+          [
+            "param",
+            -19.093753814697266
+          ],
+          [
+            "parameter",
+            -19.125003814697266
+          ],
+          [
+            "patch",
+            -19.250003814697266
+          ],
+          [
+            "code",
+            -19.281253814697266
+          ],
+          [
+            "name",
+            -19.406253814697266
+          ],
+          [
+            " path",
+            -19.437503814697266
+          ],
+          [
+            "action",
+            -19.468753814697266
+          ],
+          [
+            "comment",
+            -19.765628814697266
+          ],
+          [
+            "description",
+            -19.781253814697266
+          ],
+          [
+            "contents",
+            -19.812503814697266
+          ],
+          [
+            "parameters",
+            -19.937503814697266
+          ],
+          [
+            "params",
+            -20.015628814697266
+          ],
+          [
+            "encoding",
+            -20.140628814697266
+          ],
+          [
+            "pass",
+            -20.234378814697266
+          ],
+          [
+            "key",
+            -20.328128814697266
+          ]
+        ]
+      ],
+      [
+        "\">",
+        0.0,
+        [
+          [
+            "\">",
+            0.0
+          ],
+          [
+            "\">@",
+            -18.921875
+          ],
+          [
+            "\"></",
+            -19.390625
+          ],
+          [
+            " fib",
+            -20.375
+          ],
+          [
+            ">",
+            -20.390625
+          ],
+          [
+            "\">\"",
+            -20.546875
+          ],
+          [
+            "<|start|>",
+            -20.75
+          ],
+          [
+            "/f",
+            -20.75
+          ],
+          [
+            "\">*</",
+            -21.03125
+          ],
+          [
+            "\"><",
+            -21.09375
+          ],
+          [
+            "\">\n",
+            -21.125
+          ],
+          [
+            "\">#",
+            -21.21875
+          ],
+          [
+            "fib",
+            -21.375
+          ],
+          [
+            "<|message|>",
+            -21.4375
+          ],
+          [
+            "\">{",
+            -21.4375
+          ],
+          [
+            "\"",
+            -21.6875
+          ],
+          [
+            "\">[",
+            -21.8125
+          ],
+          [
+            "-f",
+            -21.9375
+          ],
+          [
+            "<|eom|>",
+            -22.15625
+          ],
+          [
+            "_f",
+            -22.34375
+          ]
+        ]
+      ],
+      [
+        "fib",
+        -3.4570634852570947e-06,
+        [
+          [
+            "fib",
+            -3.4570634852570947e-06
+          ],
+          [
+            "/",
+            -13.828128814697266
+          ],
+          [
+            " fib",
+            -14.242191314697266
+          ],
+          [
+            "./",
+            -14.695316314697266
+          ],
+          [
+            "f",
+            -15.416019439697266
+          ],
+          [
+            "fish",
+            -15.535160064697266
+          ],
+          [
+            "fig",
+            -15.544925689697266
+          ],
+          [
+            "fiber",
+            -16.191410064697266
+          ],
+          [
+            "file",
+            -16.347660064697266
+          ],
+          [
+            "fid",
+            -16.585941314697266
+          ],
+          [
+            "feb",
+            -16.640628814697266
+          ],
+          [
+            "fil",
+            -16.960941314697266
+          ],
+          [
+            "fab",
+            -17.359378814697266
+          ],
+          [
+            "fb",
+            -17.500003814697266
+          ],
+          [
+            "fin",
+            -17.828128814697266
+          ],
+          [
+            "dib",
+            -17.875003814697266
+          ],
+          [
+            "Fib",
+            -18.187503814697266
+          ],
+          [
+            ".",
+            -18.656253814697266
+          ],
+          [
+            "fit",
+            -18.671878814697266
+          ],
+          [
+            "fir",
+            -18.750003814697266
+          ]
+        ]
+      ],
+      [
+        ".py",
+        0.0,
+        [
+          [
+            ".py",
+            0.0
+          ],
+          [
+            "onacci",
+            -17.375
+          ],
+          [
+            ".p",
+            -19.65625
+          ],
+          [
+            "</",
+            -20.25
+          ],
+          [
+            "-py",
+            -20.3125
+          ],
+          [
+            " py",
+            -20.4375
+          ],
+          [
+            ".php",
+            -20.59375
+          ],
+          [
+            ".txt",
+            -20.6875
+          ],
+          [
+            "py",
+            -20.71875
+          ],
+          [
+            ".",
+            -20.9375
+          ],
+          [
+            "<|message|>",
+            -21.03125
+          ],
+          [
+            "<|eot|>",
+            -21.375
+          ],
+          [
+            "ipy",
+            -21.375
+          ],
+          [
+            ".com",
+            -21.5
+          ],
+          [
+            "_py",
+            -21.5625
+          ],
+          [
+            ".</",
+            -21.65625
+          ],
+          [
+            ".js",
+            -21.65625
+          ],
+          [
+            ".P",
+            -21.8125
+          ],
+          [
+            ".java",
+            -21.8125
+          ],
+          [
+            ".cpp",
+            -21.875
+          ]
+        ]
+      ],
+      [
+        "</",
+        0.0,
+        [
+          [
+            "</",
+            0.0
+          ],
+          [
+            "\n",
+            -19.625
+          ],
+          [
+            "<|message|>",
+            -20.09375
+          ],
+          [
+            ".</",
+            -20.21875
+          ],
+          [
+            "<|eom|>",
+            -20.25
+          ],
+          [
+            " content",
+            -20.28125
+          ],
+          [
+            "<",
+            -20.3125
+          ],
+          [
+            "}</",
+            -20.375
+          ],
+          [
+            ".py",
+            -20.53125
+          ],
+          [
+            ".txt",
+            -20.625
+          ],
+          [
+            " </",
+            -20.8125
+          ],
+          [
+            ".b",
+            -20.8125
+          ],
+          [
+            ".tmp",
+            -20.9375
+          ],
+          [
+            "r",
+            -20.96875
+          ],
+          [
+            "i",
+            -20.96875
+          ],
+          [
+            "w",
+            -20.96875
+          ],
+          [
+            "f",
+            -21.25
+          ],
+          [
+            "_",
+            -21.25
+          ],
+          [
+            "\"</",
+            -21.28125
+          ],
+          [
+            ",",
+            -21.3125
+          ]
+        ]
+      ],
+      [
+        "atem",
+        0.0,
+        [
+          [
+            "atem",
+            0.0
+          ],
+          [
+            "item",
+            -20.125
+          ],
+          [
+            "parameter",
+            -20.21875
+          ],
+          [
+            "path",
+            -20.921875
+          ],
+          [
+            "cmd",
+            -21.34375
+          ],
+          [
+            "span",
+            -21.34375
+          ],
+          [
+            "content",
+            -21.4375
+          ],
+          [
+            "main",
+            -21.4375
+          ],
+          [
+            "a",
+            -21.53125
+          ],
+          [
+            "pn",
+            -21.59375
+          ],
+          [
+            "ant",
+            -21.65625
+          ],
+          [
+            "script",
+            -21.75
+          ],
+          [
+            "option",
+            -22.0625
+          ],
+          [
+            "pan",
+            -22.1875
+          ],
+          [
+            "pm",
+            -22.375
+          ],
+          [
+            "n",
+            -22.40625
+          ],
+          [
+            "enh",
+            -22.4375
+          ],
+          [
+            "nav",
+            -22.625
+          ],
+          [
+            "plan",
+            -22.625
+          ],
+          [
+            "param",
+            -22.71875
+          ]
+        ]
+      ],
+      [
+        ":",
+        0.0,
+        [
+          [
+            ":",
+            0.0
+          ],
+          [
+            ":)\n",
+            -19.283203125
+          ],
+          [
+            ":function",
+            -20.7578125
+          ],
+          [
+            "By",
+            -21.1171875
+          ],
+          [
+            ":.",
+            -21.625
+          ],
+          [
+            ":;\"",
+            -21.96875
+          ],
+          [
+            ":true",
+            -21.96875
+          ],
+          [
+            ":for",
+            -22.09375
+          ],
+          [
+            ":...",
+            -22.109375
+          ],
+          [
+            ":string",
+            -22.40625
+          ],
+          [
+            "_",
+            -22.484375
+          ],
+          [
+            ":px",
+            -22.796875
+          ],
+          [
+            "_by",
+            -22.84375
+          ],
+          [
+            ":])\n",
+            -22.875
+          ],
+          [
+            "__:",
+            -22.9375
+          ],
+          [
+            "_path",
+            -22.96875
+          ],
+          [
+            ":property",
+            -23.015625
+          ],
+          [
+            ":=",
+            -23.015625
+          ],
+          [
+            "\uff1a",
+            -23.03125
+          ],
+          [
+            ":)",
+            -23.09375
+          ]
+        ]
+      ],
+      [
+        "parameter",
+        0.0,
+        [
+          [
+            "parameter",
+            0.0
+          ],
+          [
+            "py",
+            -17.9921875
+          ],
+          [
+            "<|eot|>",
+            -20.5625
+          ],
+          [
+            "(parameter",
+            -20.6875
+          ],
+          [
+            " parameter",
+            -20.828125
+          ],
+          [
+            "payload",
+            -21.03125
+          ],
+          [
+            "invoke",
+            -21.046875
+          ],
+          [
+            "column",
+            -21.15625
+          ],
+          [
+            "file",
+            -21.625
+          ],
+          [
+            "target",
+            -21.96875
+          ],
+          [
+            "def",
+            -22.0625
+          ],
+          [
+            "po",
+            -22.25
+          ],
+          [
+            "paramet",
+            -22.3125
+          ],
+          [
+            "paper",
+            -22.34375
+          ],
+          [
+            "buffer",
+            -22.375
+          ],
+          [
+            "period",
+            -22.40625
+          ],
+          [
+            "PARAM",
+            -22.53125
+          ],
+          [
+            "python",
+            -22.59375
+          ],
+          [
+            "parameters",
+            -22.59375
+          ],
+          [
+            "panel",
+            -22.59375
+          ]
+        ]
+      ],
+      [
+        ">\n",
+        0.0,
+        [
+          [
+            ">\n",
+            0.0
+          ],
+          [
+            "\">\n",
+            -16.7041015625
+          ],
+          [
+            "parameter",
+            -20.28125
+          ],
+          [
+            "<|message|>",
+            -20.40625
+          ],
+          [
+            ">\\",
+            -20.625
+          ],
+          [
+            " >\n",
+            -21.25
+          ],
+          [
+            "_calls",
+            -21.875
+          ],
+          [
+            ">\n///",
+            -22.78125
+          ],
+          [
+            "><",
+            -23.0625
+          ],
+          [
+            ">.\n",
+            -23.21875
+          ],
+          [
+            " Labor",
+            -23.21875
+          ],
+          [
+            " Major",
+            -23.21875
+          ],
+          [
+            " Fischer",
+            -23.3125
+          ],
+          [
+            "Call",
+            -23.40625
+          ],
+          [
+            "astr",
+            -23.40625
+          ],
+          [
+            "Order",
+            -23.625
+          ],
+          [
+            " Efe",
+            -23.625
+          ],
+          [
+            " |\n",
+            -23.71875
+          ],
+          [
+            " Minor",
+            -23.71875
+          ],
+          [
+            " Horn",
+            -23.71875
+          ]
+        ]
+      ],
+      [
+        "<",
+        -1.1920928244535389e-07,
+        [
+          [
+            "<",
+            -1.1920928244535389e-07
+          ],
+          [
+            "</",
+            -16.7275390625
+          ],
+          [
+            "import",
+            -19.3125
+          ],
+          [
+            "from",
+            -20.546875
+          ],
+          [
+            "<code",
+            -20.84375
+          ],
+          [
+            "for",
+            -20.90625
+          ],
+          [
+            "<<<<",
+            -21.03125
+          ],
+          [
+            "n",
+            -21.21875
+          ],
+          [
+            "<n",
+            -21.3125
+          ],
+          [
+            "<meta",
+            -21.375
+          ],
+          [
+            "content",
+            -21.53125
+          ],
+          [
+            "\"<",
+            -21.5625
+          ],
+          [
+            "<g",
+            -21.71875
+          ],
+          [
+            "&lt",
+            -21.71875
+          ],
+          [
+            "<link",
+            -21.84375
+          ],
+          [
+            "   ",
+            -21.9375
+          ],
+          [
+            "<th",
+            -22.03125
+          ],
+          [
+            " content",
+            -22.0625
+          ],
+          [
+            "def",
+            -22.125
+          ],
+          [
+            "<c",
+            -22.15625
+          ]
+        ]
+      ],
+      [
+        "atem",
+        0.0,
+        [
+          [
+            "atem",
+            0.0
+          ],
+          [
+            "ant",
+            -19.19921875
+          ],
+          [
+            "parameter",
+            -19.328125
+          ],
+          [
+            "content",
+            -19.3671875
+          ],
+          [
+            "item",
+            -20.3671875
+          ],
+          [
+            "current",
+            -21.0625
+          ],
+          [
+            "tool",
+            -21.390625
+          ],
+          [
+            "app",
+            -21.75
+          ],
+          [
+            "RB",
+            -21.84375
+          ],
+          [
+            "nb",
+            -22.203125
+          ],
+          [
+            "pr",
+            -22.203125
+          ],
+          [
+            "em",
+            -22.21875
+          ],
+          [
+            "<|eot|>",
+            -22.3125
+          ],
+          [
+            "tem",
+            -22.5
+          ],
+          [
+            "nbsp",
+            -22.53125
+          ],
+          [
+            "templ",
+            -22.53125
+          ],
+          [
+            "oom",
+            -22.75
+          ],
+          [
+            "eten",
+            -22.78125
+          ],
+          [
+            "uc",
+            -22.84375
+          ],
+          [
+            "ion",
+            -22.84375
+          ]
+        ]
+      ],
+      [
+        ":",
+        0.0,
+        [
+          [
+            ":",
+            0.0
+          ],
+          [
+            "=\"",
+            -19.96875
+          ],
+          [
+            "=",
+            -21.859375
+          ],
+          [
+            " print",
+            -22.21875
+          ],
+          [
+            ":function",
+            -22.25
+          ],
+          [
+            ":,",
+            -22.4375
+          ],
+          [
+            ":)\n",
+            -22.5625
+          ],
+          [
+            ":])\n",
+            -23.0
+          ],
+          [
+            ":\n",
+            -23.21875
+          ],
+          [
+            " tothe",
+            -23.4375
+          ],
+          [
+            "/content",
+            -23.65625
+          ],
+          [
+            "<|start|>",
+            -23.65625
+          ],
+          [
+            " name",
+            -23.65625
+          ],
+          [
+            "By",
+            -23.65625
+          ],
+          [
+            ":;\"",
+            -23.6875
+          ],
+          [
+            "-content",
+            -23.78125
+          ],
+          [
+            ":left",
+            -23.78125
+          ],
+          [
+            "__",
+            -24.0
+          ],
+          [
+            "L",
+            -24.0
+          ],
+          [
+            ":data",
+            -24.0625
+          ]
+        ]
+      ],
+      [
+        "parameter",
+        0.0,
+        [
+          [
+            "parameter",
+            0.0
+          ],
+          [
+            "<|eot|>",
+            -19.09375
+          ],
+          [
+            "content",
+            -19.296875
+          ],
+          [
+            "space",
+            -19.875
+          ],
+          [
+            " parameter",
+            -20.84375
+          ],
+          [
+            "invoke",
+            -20.890625
+          ],
+          [
+            "(parameter",
+            -21.359375
+          ],
+          [
+            "def",
+            -21.5
+          ],
+          [
+            "output",
+            -21.65625
+          ],
+          [
+            "part",
+            -21.6875
+          ],
+          [
+            "buffer",
+            -21.9375
+          ],
+          [
+            "quality",
+            -22.0
+          ],
+          [
+            "encoded",
+            -22.03125
+          ],
+          [
+            "eline",
+            -22.09375
+          ],
+          [
+            "column",
+            -22.15625
+          ],
+          [
+            "description",
+            -22.25
+          ],
+          [
+            "parameters",
+            -22.375
+          ],
+          [
+            "py",
+            -22.40625
+          ],
+          [
+            "arg",
+            -22.4375
+          ],
+          [
+            "paramet",
+            -22.46875
+          ]
+        ]
+      ],
+      [
+        " name",
+        -1.1920928244535389e-07,
+        [
+          [
+            " name",
+            -1.1920928244535389e-07
+          ],
+          [
+            "POINT",
+            -16.5546875
+          ],
+          [
+            "<|message|>",
+            -19.5
+          ],
+          [
+            "_calls",
+            -19.5
+          ],
+          [
+            "parameter",
+            -20.375
+          ],
+          [
+            "004",
+            -20.46875
+          ],
+          [
+            " tothe",
+            -20.625
+          ],
+          [
+            "\u7684\u540d\u79f0",
+            -20.640625
+          ],
+          [
+            " content",
+            -20.8125
+          ],
+          [
+            " proposed",
+            -20.890625
+          ],
+          [
+            "ILES",
+            -21.046875
+          ],
+          [
+            " command",
+            -21.046875
+          ],
+          [
+            " spelling",
+            -21.125
+          ],
+          [
+            ">\n",
+            -21.125
+          ],
+          [
+            "\">",
+            -21.203125
+          ],
+          [
+            "_ev",
+            -21.203125
+          ],
+          [
+            "_tokens",
+            -21.265625
+          ],
+          [
+            " group",
+            -21.46875
+          ],
+          [
+            "",
+            -21.6875
+          ],
+          [
+            " key",
+            -21.78125
+          ]
+        ]
+      ],
+      [
+        "=\"",
+        0.0,
+        [
+          [
+            "=\"",
+            0.0
+          ],
+          [
+            "=",
+            -19.3125
+          ],
+          [
+            "=\u201d",
+            -19.390625
+          ],
+          [
+            "=\"$",
+            -19.5625
+          ],
+          [
+            "<|eot|>",
+            -20.1875
+          ],
+          [
+            "<|eom|>",
+            -20.59375
+          ],
+          [
+            "=\"\n",
+            -20.90625
+          ],
+          [
+            "=\"#",
+            -21.0
+          ],
+          [
+            "=\"!",
+            -21.0
+          ],
+          [
+            "/content",
+            -21.0
+          ],
+          [
+            "-content",
+            -21.09375
+          ],
+          [
+            "=\"{{",
+            -21.1875
+          ],
+          [
+            "=\"-",
+            -21.21875
+          ],
+          [
+            "='",
+            -21.25
+          ],
+          [
+            "=\"@",
+            -21.3125
+          ],
+          [
+            "\u591f",
+            -21.8125
+          ],
+          [
+            "=\"{",
+            -21.9375
+          ],
+          [
+            "=\"_",
+            -22.15625
+          ],
+          [
+            "=\"`",
+            -22.15625
+          ],
+          [
+            "\u5920",
+            -22.21875
+          ]
+        ]
+      ],
+      [
+        "content",
+        0.0,
+        [
+          [
+            "content",
+            0.0
+          ],
+          [
+            " content",
+            -17.8125
+          ],
+          [
+            "Content",
+            -19.4375
+          ],
+          [
+            "__",
+            -19.4375
+          ],
+          [
+            "parameter",
+            -19.46875
+          ],
+          [
+            "description",
+            -19.46875
+          ],
+          [
+            "code",
+            -19.6875
+          ],
+          [
+            "co",
+            -19.78125
+          ],
+          [
+            "text",
+            -20.0625
+          ],
+          [
+            "file",
+            -20.0625
+          ],
+          [
+            "parameters",
+            -20.0625
+          ],
+          [
+            "count",
+            -20.09375
+          ],
+          [
+            "c",
+            -20.125
+          ],
+          [
+            "contents",
+            -20.21875
+          ],
+          [
+            "<",
+            -20.21875
+          ],
+          [
+            "<|eom|>",
+            -20.40625
+          ],
+          [
+            "<|eot|>",
+            -20.625
+          ],
+          [
+            "filename",
+            -20.71875
+          ],
+          [
+            "body",
+            -20.8125
+          ],
+          [
+            "con",
+            -20.875
+          ]
+        ]
+      ],
+      [
+        "\">",
+        -0.002055676421150565,
+        [
+          [
+            "\">",
+            -0.002055676421150565
+          ],
+          [
+            "\">#",
+            -6.189555644989014
+          ],
+          [
+            ">a",
+            -12.939556121826172
+          ],
+          [
+            "/a",
+            -14.720806121826172
+          ],
+          [
+            "\">\n",
+            -15.720806121826172
+          ],
+          [
+            "469",
+            -16.767681121826172
+          ],
+          [
+            "-a",
+            -17.302837371826172
+          ],
+          [
+            "?a",
+            -17.380962371826172
+          ],
+          [
+            "#a",
+            -17.543071746826172
+          ],
+          [
+            ";a",
+            -17.969829559326172
+          ],
+          [
+            "\">(",
+            -18.026592254638672
+          ],
+          [
+            "\">\"",
+            -18.166118621826172
+          ],
+          [
+            "\"><",
+            -18.167095184326172
+          ],
+          [
+            "\">'",
+            -18.177837371826172
+          ],
+          [
+            "def",
+            -18.564556121826172
+          ],
+          [
+            ")a",
+            -18.662212371826172
+          ],
+          [
+            ":a",
+            -18.775493621826172
+          ],
+          [
+            "\">@",
+            -18.908306121826172
+          ],
+          [
+            "\"><!--",
+            -19.025493621826172
+          ],
+          [
+            " \u0430",
+            -19.056743621826172
+          ]
+        ]
+      ],
+      [
+        "a",
+        -0.0020086844451725483,
+        [
+          [
+            "a",
+            -0.0020086844451725483
+          ],
+          [
+            "def",
+            -6.25200891494751
+          ],
+          [
+            "\"\"\"",
+            -10.127008438110352
+          ],
+          [
+            "#!/",
+            -10.939508438110352
+          ],
+          [
+            "count",
+            -11.939508438110352
+          ],
+          [
+            "if",
+            -12.127008438110352
+          ],
+          [
+            "n",
+            -12.564508438110352
+          ],
+          [
+            "first",
+            -13.158258438110352
+          ],
+          [
+            "import",
+            -13.611383438110352
+          ],
+          [
+            "fib",
+            -14.470758438110352
+          ],
+          [
+            "current",
+            -14.923883438110352
+          ],
+          [
+            " a",
+            -14.923883438110352
+          ],
+          [
+            "for",
+            -14.986383438110352
+          ],
+          [
+            "total",
+            -15.064508438110352
+          ],
+          [
+            "print",
+            -15.220758438110352
+          ],
+          [
+            "f",
+            -15.283258438110352
+          ],
+          [
+            "i",
+            -15.423883438110352
+          ],
+          [
+            "from",
+            -15.533258438110352
+          ],
+          [
+            "\"\"\"\n",
+            -15.673883438110352
+          ],
+          [
+            "num",
+            -15.736383438110352
+          ]
+        ]
+      ],
+      [
+        ",",
+        -0.0014115142403170466,
+        [
+          [
+            ",",
+            -0.0014115142403170466
+          ],
+          [
+            " =",
+            -6.563911437988281
+          ],
+          [
+            ",b",
+            -15.962348937988281
+          ],
+          [
+            "=",
+            -18.47016143798828
+          ],
+          [
+            ":",
+            -18.48969268798828
+          ],
+          [
+            "_b",
+            -18.52875518798828
+          ],
+          [
+            "_old",
+            -19.43109893798828
+          ],
+          [
+            "<|eom|>",
+            -19.68891143798828
+          ],
+          [
+            " ,",
+            -19.82953643798828
+          ],
+          [
+            "<|eot|>",
+            -19.92328643798828
+          ],
+          [
+            "1",
+            -20.42328643798828
+          ],
+          [
+            "_val",
+            -20.50141143798828
+          ],
+          [
+            " b",
+            -20.56391143798828
+          ],
+          [
+            "fern",
+            -20.73578643798828
+          ],
+          [
+            "_",
+            -20.78266143798828
+          ],
+          [
+            "_num",
+            -20.81391143798828
+          ],
+          [
+            "_and",
+            -20.84516143798828
+          ],
+          [
+            "0",
+            -20.84516143798828
+          ],
+          [
+            "_list",
+            -20.87641143798828
+          ],
+          [
+            " ",
+            -20.87641143798828
+          ]
+        ]
+      ],
+      [
+        " b",
+        0.0,
+        [
+          [
+            " b",
+            0.0
+          ],
+          [
+            "<|eot|>",
+            -17.78125
+          ],
+          [
+            " n",
+            -18.359375
+          ],
+          [
+            " count",
+            -18.71875
+          ],
+          [
+            " _",
+            -18.78125
+          ],
+          [
+            " c",
+            -19.625
+          ],
+          [
+            " current",
+            -19.65625
+          ],
+          [
+            " prev",
+            -20.0
+          ],
+          [
+            " fib",
+            -20.09375
+          ],
+          [
+            " num",
+            -20.1875
+          ],
+          [
+            " nxt",
+            -20.59375
+          ],
+          [
+            " k",
+            -20.59375
+          ],
+          [
+            " d",
+            -20.59375
+          ],
+          [
+            " counter",
+            -20.65625
+          ],
+          [
+            " j",
+            -20.6875
+          ],
+          [
+            "<|eom|>",
+            -20.8125
+          ],
+          [
+            " i",
+            -20.84375
+          ],
+          [
+            " ",
+            -21.0625
+          ],
+          [
+            " t",
+            -21.0625
+          ],
+          [
+            " f",
+            -21.0625
+          ]
+        ]
+      ],
+      [
+        " =",
+        -1.1920928244535389e-07,
+        [
+          [
+            " =",
+            -1.1920928244535389e-07
+          ],
+          [
+            ",",
+            -16.6171875
+          ],
+          [
+            "_count",
+            -19.953125
+          ],
+          [
+            "<|message|>",
+            -20.34375
+          ],
+          [
+            "_counter",
+            -20.40625
+          ],
+          [
+            "=",
+            -20.625
+          ],
+          [
+            " :=",
+            -21.171875
+          ],
+          [
+            "_val",
+            -21.421875
+          ],
+          [
+            "_list",
+            -21.421875
+          ],
+          [
+            "_value",
+            -21.625
+          ],
+          [
+            " ",
+            -21.71875
+          ],
+          [
+            "_",
+            -21.75
+          ],
+          [
+            ":",
+            -21.875
+          ],
+          [
+            "Count",
+            -21.9375
+          ],
+          [
+            " &",
+            -22.09375
+          ],
+          [
+            "_num",
+            -22.09375
+          ],
+          [
+            "_index",
+            -22.15625
+          ],
+          [
+            "di",
+            -22.3125
+          ],
+          [
+            "count",
+            -22.3125
+          ],
+          [
+            " -",
+            -22.40625
+          ]
+        ]
+      ],
+      [
+        " ",
+        0.0,
+        [
+          [
+            " ",
+            0.0
+          ],
+          [
+            " (",
+            -17.994140625
+          ],
+          [
+            "0",
+            -18.62109375
+          ],
+          [
+            " -",
+            -19.27734375
+          ],
+          [
+            " None",
+            -19.703125
+          ],
+          [
+            " fib",
+            -20.203125
+          ],
+          [
+            " a",
+            -20.375
+          ],
+          [
+            " range",
+            -20.53125
+          ],
+          [
+            " f",
+            -20.6875
+          ],
+          [
+            " \"",
+            -20.734375
+          ],
+          [
+            " [",
+            -20.96875
+          ],
+          [
+            " n",
+            -21.125
+          ],
+          [
+            " Fib",
+            -21.171875
+          ],
+          [
+            " {},",
+            -21.1875
+          ],
+          [
+            " fibonacci",
+            -21.328125
+          ],
+          [
+            " .",
+            -21.34375
+          ],
+          [
+            "<|eom|>",
+            -21.40625
+          ],
+          [
+            " b",
+            -21.46875
+          ],
+          [
+            " i",
+            -21.578125
+          ],
+          [
+            " F",
+            -21.734375
+          ]
+        ]
+      ],
+      [
+        "0",
+        -6.198863957251888e-06,
+        [
+          [
+            "0",
+            -6.198863957251888e-06
+          ],
+          [
+            "1",
+            -12.000005722045898
+          ],
+          [
+            " ",
+            -18.7392635345459
+          ],
+          [
+            "2",
+            -21.1250057220459
+          ],
+          [
+            "10",
+            -21.5625057220459
+          ],
+          [
+            "<|eot|>",
+            -21.7500057220459
+          ],
+          [
+            "7",
+            -22.0000057220459
+          ],
+          [
+            "3",
+            -22.0156307220459
+          ],
+          [
+            "<|message|>",
+            -22.5312557220459
+          ],
+          [
+            "<|eom|>",
+            -22.6562557220459
+          ],
+          [
+            "6",
+            -22.8437557220459
+          ],
+          [
+            "5",
+            -22.8437557220459
+          ],
+          [
+            "100",
+            -22.9375057220459
+          ],
+          [
+            "11",
+            -23.0625057220459
+          ],
+          [
+            "8",
+            -23.2500057220459
+          ],
+          [
+            "19",
+            -23.2500057220459
+          ],
+          [
+            "9",
+            -23.2500057220459
+          ],
+          [
+            "30",
+            -23.3125057220459
+          ],
+          [
+            "12",
+            -23.4687557220459
+          ],
+          [
+            "34",
+            -23.6250057220459
+          ]
+        ]
+      ],
+      [
+        ",",
+        0.0,
+        [
+          [
+            ",",
+            0.0
+          ],
+          [
+            "\n",
+            -19.6015625
+          ],
+          [
+            ".",
+            -19.96875
+          ],
+          [
+            " ,",
+            -20.515625
+          ],
+          [
+            "\n\n",
+            -21.234375
+          ],
+          [
+            " ",
+            -21.3125
+          ],
+          [
+            "<|eot|>",
+            -21.40625
+          ],
+          [
+            ".,",
+            -21.546875
+          ],
+          [
+            " +",
+            -21.6875
+          ],
+          [
+            ",\n",
+            -21.703125
+          ],
+          [
+            "<|eom|>",
+            -21.78125
+          ],
+          [
+            "<|message|>",
+            -21.96875
+          ],
+          [
+            ":",
+            -22.03125
+          ],
+          [
+            " &",
+            -22.28125
+          ],
+          [
+            "L",
+            -22.375
+          ],
+          [
+            "x",
+            -22.375
+          ],
+          [
+            "(",
+            -22.5625
+          ],
+          [
+            "b",
+            -22.5625
+          ],
+          [
+            "n",
+            -22.59375
+          ],
+          [
+            "1",
+            -22.59375
+          ]
+        ]
+      ],
+      [
+        " ",
+        0.0,
+        [
+          [
+            " ",
+            0.0
+          ],
+          [
+            "1",
+            -18.7109375
+          ],
+          [
+            " -",
+            -21.875
+          ],
+          [
+            "<|eom|>",
+            -22.3125
+          ],
+          [
+            " b",
+            -22.8125
+          ],
+          [
+            " n",
+            -23.0
+          ],
+          [
+            " None",
+            -23.0
+          ],
+          [
+            " i",
+            -23.15625
+          ],
+          [
+            " \n",
+            -23.28125
+          ],
+          [
+            " l",
+            -23.375
+          ],
+          [
+            " r",
+            -23.5
+          ],
+          [
+            " (",
+            -23.5
+          ],
+          [
+            " v",
+            -23.5
+          ],
+          [
+            " [",
+            -23.5
+          ],
+          [
+            " a",
+            -23.59375
+          ],
+          [
+            " y",
+            -23.59375
+          ],
+          [
+            "\u00a0",
+            -23.8125
+          ],
+          [
+            "  ",
+            -23.9375
+          ],
+          [
+            " #",
+            -23.9375
+          ],
+          [
+            " _",
+            -23.9375
+          ]
+        ]
+      ],
+      [
+        "1",
+        0.0,
+        [
+          [
+            "1",
+            0.0
+          ],
+          [
+            " ",
+            -19.34375
+          ],
+          [
+            "0",
+            -19.5
+          ],
+          [
+            "2",
+            -20.65625
+          ],
+          [
+            " for",
+            -21.0
+          ],
+          [
+            "100",
+            -21.5625
+          ],
+          [
+            "3",
+            -21.5625
+          ],
+          [
+            "5",
+            -22.09375
+          ],
+          [
+            "<|eom|>",
+            -22.28125
+          ],
+          [
+            "10",
+            -22.3125
+          ],
+          [
+            "7",
+            -22.3125
+          ],
+          [
+            "30",
+            -22.5
+          ],
+          [
+            "9",
+            -22.6875
+          ],
+          [
+            "11",
+            -22.875
+          ],
+          [
+            "101",
+            -23.15625
+          ],
+          [
+            "15",
+            -23.1875
+          ],
+          [
+            "01",
+            -23.34375
+          ],
+          [
+            " For",
+            -23.4375
+          ],
+          [
+            "12",
+            -23.5
+          ],
+          [
+            "19",
+            -23.5
+          ]
+        ]
+      ],
+      [
+        "\n",
+        -0.004078879952430725,
+        [
+          [
+            "\n",
+            -0.004078879952430725
+          ],
+          [
+            "\n\n",
+            -5.5040788650512695
+          ],
+          [
+            "\r\n",
+            -15.61345386505127
+          ],
+          [
+            " ",
+            -15.95720386505127
+          ],
+          [
+            "<|eom|>",
+            -16.043142318725586
+          ],
+          [
+            " for",
+            -16.050954818725586
+          ],
+          [
+            "\\n",
+            -16.855642318725586
+          ],
+          [
+            "\n\n\n",
+            -17.023611068725586
+          ],
+          [
+            ".",
+            -18.071462631225586
+          ],
+          [
+            "<br",
+            -19.183767318725586
+          ],
+          [
+            "\n \n",
+            -19.527517318725586
+          ],
+          [
+            "</",
+            -19.535329818725586
+          ],
+          [
+            "n",
+            -19.816579818725586
+          ],
+          [
+            "<|eot|>",
+            -19.886892318725586
+          ],
+          [
+            "\r\n\r\n",
+            -19.941579818725586
+          ],
+          [
+            " #",
+            -19.965017318725586
+          ],
+          [
+            ",",
+            -20.222829818725586
+          ],
+          [
+            " \n",
+            -20.394704818725586
+          ],
+          [
+            "         ",
+            -20.535329818725586
+          ],
+          [
+            "for",
+            -20.597829818725586
+          ]
+        ]
+      ],
+      [
+        "for",
+        -2.622600959512056e-06,
+        [
+          [
+            "for",
+            -2.622600959512056e-06
+          ],
+          [
+            "count",
+            -13.12500286102295
+          ],
+          [
+            "print",
+            -15.10937786102295
+          ],
+          [
+            "n",
+            -15.23437786102295
+          ],
+          [
+            "#",
+            -16.523439407348633
+          ],
+          [
+            "i",
+            -18.132814407348633
+          ],
+          [
+            "def",
+            -18.402345657348633
+          ],
+          [
+            "result",
+            -18.437501907348633
+          ],
+          [
+            "seen",
+            -18.890626907348633
+          ],
+          [
+            "from",
+            -18.890626907348633
+          ],
+          [
+            "f",
+            -19.070314407348633
+          ],
+          [
+            "if",
+            -19.125001907348633
+          ],
+          [
+            "while",
+            -19.625001907348633
+          ],
+          [
+            "results",
+            -19.906251907348633
+          ],
+          [
+            "remaining",
+            -19.937501907348633
+          ],
+          [
+            "output",
+            -20.000001907348633
+          ],
+          [
+            "numbers",
+            -20.125001907348633
+          ],
+          [
+            "c",
+            -20.140626907348633
+          ],
+          [
+            "with",
+            -20.250001907348633
+          ],
+          [
+            "fib",
+            -20.359376907348633
+          ]
+        ]
+      ],
+      [
+        " _",
+        -0.00016878610767889768,
+        [
+          [
+            " _",
+            -0.00016878610767889768
+          ],
+          [
+            " i",
+            -8.687668800354004
+          ],
+          [
+            " n",
+            -16.257980346679688
+          ],
+          [
+            "<|eom|>",
+            -17.255050659179688
+          ],
+          [
+            " count",
+            -18.625167846679688
+          ],
+          [
+            " _,",
+            -18.656417846679688
+          ],
+          [
+            " index",
+            -18.890792846679688
+          ],
+          [
+            " __",
+            -19.203292846679688
+          ],
+          [
+            "_",
+            -19.734542846679688
+          ],
+          [
+            " number",
+            -19.812667846679688
+          ],
+          [
+            " a",
+            -19.812667846679688
+          ],
+          [
+            " x",
+            -19.859542846679688
+          ],
+          [
+            "<|eot|>",
+            -20.125167846679688
+          ],
+          [
+            " num",
+            -20.328292846679688
+          ],
+          [
+            " fib",
+            -20.390792846679688
+          ],
+          [
+            " counter",
+            -20.390792846679688
+          ],
+          [
+            " ___",
+            -20.640792846679688
+          ],
+          [
+            " current",
+            -20.812667846679688
+          ],
+          [
+            "<|message|>",
+            -21.031417846679688
+          ],
+          [
+            " range",
+            -21.250167846679688
+          ]
+        ]
+      ],
+      [
+        " in",
+        0.0,
+        [
+          [
+            " in",
+            0.0
+          ],
+          [
+            "i",
+            -17.31640625
+          ],
+          [
+            "<|eom|>",
+            -18.0078125
+          ],
+          [
+            "<|message|>",
+            -19.125
+          ],
+          [
+            " i",
+            -20.03125
+          ],
+          [
+            " range",
+            -20.0625
+          ],
+          [
+            "n",
+            -20.3125
+          ],
+          [
+            "index",
+            -21.0625
+          ],
+          [
+            " ",
+            -21.25
+          ],
+          [
+            "gi",
+            -21.34375
+          ],
+          [
+            "x",
+            -21.40625
+          ],
+          [
+            "j",
+            -21.5625
+          ],
+          [
+            "lock",
+            -21.65625
+          ],
+          [
+            "count",
+            -21.78125
+          ],
+          [
+            "termin",
+            -22.0625
+          ],
+          [
+            "s",
+            -22.15625
+          ],
+          [
+            "self",
+            -22.15625
+          ],
+          [
+            "3",
+            -22.1875
+          ],
+          [
+            "k",
+            -22.3125
+          ],
+          [
+            "h",
+            -22.3125
+          ]
+        ]
+      ],
+      [
+        " range",
+        0.0,
+        [
+          [
+            " range",
+            0.0
+          ],
+          [
+            "range",
+            -19.125
+          ],
+          [
+            " enumerate",
+            -19.6875
+          ],
+          [
+            "<|eom|>",
+            -19.953125
+          ],
+          [
+            " ",
+            -20.8125
+          ],
+          [
+            " tqdm",
+            -20.875
+          ],
+          [
+            " rage",
+            -20.9375
+          ],
+          [
+            "<|message|>",
+            -21.03125
+          ],
+          [
+            " r",
+            -21.09375
+          ],
+          [
+            " (",
+            -21.28125
+          ],
+          [
+            "_range",
+            -21.5
+          ],
+          [
+            " xrange",
+            -21.6875
+          ],
+          [
+            " count",
+            -21.75
+          ],
+          [
+            " ra",
+            -21.75
+          ],
+          [
+            ".range",
+            -21.75
+          ],
+          [
+            " tr",
+            -21.9375
+          ],
+          [
+            " Range",
+            -22.0
+          ],
+          [
+            " reversed",
+            -22.46875
+          ],
+          [
+            " iter",
+            -22.625
+          ],
+          [
+            " \"",
+            -22.625
+          ]
+        ]
+      ],
+      [
+        "(",
+        0.0,
+        [
+          [
+            "(",
+            0.0
+          ],
+          [
+            "(n",
+            -17.9609375
+          ],
+          [
+            " (",
+            -18.8359375
+          ],
+          [
+            " ",
+            -19.6171875
+          ],
+          [
+            "(-",
+            -20.46875
+          ],
+          [
+            "30",
+            -20.78125
+          ],
+          [
+            "(first",
+            -21.296875
+          ],
+          [
+            "(r",
+            -21.5
+          ],
+          [
+            "(N",
+            -21.59375
+          ],
+          [
+            "<|eom|>",
+            -21.59375
+          ],
+          [
+            "/",
+            -21.625
+          ],
+          [
+            "(len",
+            -21.8125
+          ],
+          [
+            "(min",
+            -21.9375
+          ],
+          [
+            ":",
+            -22.03125
+          ],
+          [
+            "{",
+            -22.0625
+          ],
+          [
+            "(m",
+            -22.1875
+          ],
+          [
+            "(range",
+            -22.28125
+          ],
+          [
+            "(c",
+            -22.28125
+          ],
+          [
+            "-",
+            -22.3125
+          ],
+          [
+            "(count",
+            -22.375
+          ]
+        ]
+      ],
+      [
+        "30",
+        -1.1920928244535389e-07,
+        [
+          [
+            "30",
+            -1.1920928244535389e-07
+          ],
+          [
+            "10",
+            -17.453125
+          ],
+          [
+            "31",
+            -17.65234375
+          ],
+          [
+            "3",
+            -17.90625
+          ],
+          [
+            "1",
+            -18.171875
+          ],
+          [
+            "20",
+            -18.40625
+          ],
+          [
+            "2",
+            -18.8125
+          ],
+          [
+            "5",
+            -18.875
+          ],
+          [
+            "29",
+            -18.921875
+          ],
+          [
+            "15",
+            -19.03125
+          ],
+          [
+            "32",
+            -19.421875
+          ],
+          [
+            "25",
+            -19.484375
+          ],
+          [
+            "50",
+            -19.546875
+          ],
+          [
+            "100",
+            -19.71875
+          ],
+          [
+            "35",
+            -19.8125
+          ],
+          [
+            "28",
+            -20.0
+          ],
+          [
+            "0",
+            -20.421875
+          ],
+          [
+            "40",
+            -20.5625
+          ],
+          [
+            "60",
+            -20.59375
+          ],
+          [
+            "4",
+            -20.71875
+          ]
+        ]
+      ],
+      [
+        "):\n",
+        -1.1920928244535389e-07,
+        [
+          [
+            "):\n",
+            -1.1920928244535389e-07
+          ],
+          [
+            "):",
+            -15.97265625
+          ],
+          [
+            "<|message|>",
+            -18.203125
+          ],
+          [
+            ",",
+            -18.8125
+          ],
+          [
+            ")",
+            -18.890625
+          ],
+          [
+            "]:\n",
+            -20.0
+          ],
+          [
+            "):\n\n",
+            -20.0625
+          ],
+          [
+            "<|eom|>",
+            -20.21875
+          ],
+          [
+            " -",
+            -20.21875
+          ],
+          [
+            ")\n",
+            -20.21875
+          ],
+          [
+            " *",
+            -20.71875
+          ],
+          [
+            "   ",
+            -20.75
+          ],
+          [
+            ":\n",
+            -20.96875
+          ],
+          [
+            "_",
+            -21.5
+          ],
+          [
+            " ):\n",
+            -21.5
+          ],
+          [
+            " if",
+            -21.5
+          ],
+          [
+            "n",
+            -21.5625
+          ],
+          [
+            " +",
+            -21.5625
+          ],
+          [
+            ":",
+            -21.65625
+          ],
+          [
+            "**:\n",
+            -21.6875
+          ]
+        ]
+      ],
+      [
+        "   ",
+        -1.1920928244535389e-07,
+        [
+          [
+            "   ",
+            -1.1920928244535389e-07
+          ],
+          [
+            "\tprint",
+            -15.7890625
+          ],
+          [
+            " print",
+            -17.18359375
+          ],
+          [
+            "       ",
+            -17.7435302734375
+          ],
+          [
+            "print",
+            -17.998046875
+          ],
+          [
+            "<|eom|>",
+            -19.4296875
+          ],
+          [
+            " ",
+            -19.5390625
+          ],
+          [
+            "  ",
+            -20.109375
+          ],
+          [
+            "\t",
+            -20.265625
+          ],
+          [
+            "    ",
+            -20.484375
+          ],
+          [
+            "\ta",
+            -20.625
+          ],
+          [
+            "<<<<",
+            -21.015625
+          ],
+          [
+            "<|message|>",
+            -21.46875
+          ],
+          [
+            "\u00a0 \u00a0",
+            -21.5625
+          ],
+          [
+            "     ",
+            -21.5625
+          ],
+          [
+            "           ",
+            -21.625
+          ],
+          [
+            "\ts",
+            -21.625
+          ],
+          [
+            "\tp",
+            -22.03125
+          ],
+          [
+            "import",
+            -22.1875
+          ],
+          [
+            "</",
+            -22.3125
+          ]
+        ]
+      ],
+      [
+        " print",
+        -1.1920928244535389e-07,
+        [
+          [
+            " print",
+            -1.1920928244535389e-07
+          ],
+          [
+            " a",
+            -16.98046875
+          ],
+          [
+            " #",
+            -17.046875
+          ],
+          [
+            " if",
+            -17.625
+          ],
+          [
+            " c",
+            -18.78125
+          ],
+          [
+            " yield",
+            -19.171875
+          ],
+          [
+            "<|eom|>",
+            -19.421875
+          ],
+          [
+            " current",
+            -19.65625
+          ],
+          [
+            " n",
+            -19.8125
+          ],
+          [
+            " try",
+            -19.890625
+          ],
+          [
+            "print",
+            -20.28125
+          ],
+          [
+            " next",
+            -20.4375
+          ],
+          [
+            " result",
+            -20.46875
+          ],
+          [
+            " curr",
+            -20.53125
+          ],
+          [
+            " x",
+            -20.5625
+          ],
+          [
+            " temp",
+            -20.625
+          ],
+          [
+            " _",
+            -20.65625
+          ],
+          [
+            " import",
+            -20.6875
+          ],
+          [
+            " fib",
+            -20.71875
+          ],
+          [
+            " t",
+            -20.71875
+          ]
+        ]
+      ],
+      [
+        "(a",
+        -2.3841855067985307e-07,
+        [
+          [
+            "(a",
+            -2.3841855067985307e-07
+          ],
+          [
+            "/a",
+            -16.578125
+          ],
+          [
+            "(b",
+            -17.2734375
+          ],
+          [
+            "(f",
+            -17.90625
+          ],
+          [
+            "<|eom|>",
+            -20.4375
+          ],
+          [
+            "[a",
+            -20.4375
+          ],
+          [
+            ":a",
+            -20.4375
+          ],
+          [
+            " (",
+            -20.5625
+          ],
+          [
+            "_a",
+            -20.5625
+          ],
+          [
+            "(ab",
+            -20.65625
+          ],
+          [
+            "(\u0430",
+            -20.65625
+          ],
+          [
+            "(",
+            -20.75
+          ],
+          [
+            "(int",
+            -21.125
+          ],
+          [
+            "-a",
+            -21.21875
+          ],
+          [
+            " \u0430",
+            -21.21875
+          ],
+          [
+            "()\n",
+            -21.25
+          ],
+          [
+            "(_",
+            -21.28125
+          ],
+          [
+            "(c",
+            -21.40625
+          ],
+          [
+            " a",
+            -21.40625
+          ],
+          [
+            "(n",
+            -21.5625
+          ]
+        ]
+      ],
+      [
+        ")\n",
+        0.0,
+        [
+          [
+            ")\n",
+            0.0
+          ],
+          [
+            ",",
+            -17.3671875
+          ],
+          [
+            ")",
+            -18.046875
+          ],
+          [
+            ")\n\n",
+            -20.96875
+          ],
+          [
+            "<|eom|>",
+            -21.09375
+          ],
+          [
+            " if",
+            -21.625
+          ],
+          [
+            "\")\n",
+            -21.625
+          ],
+          [
+            " +",
+            -21.71875
+          ],
+          [
+            ");\n",
+            -21.78125
+          ],
+          [
+            " &",
+            -22.03125
+          ],
+          [
+            ">\n",
+            -22.125
+          ],
+          [
+            "\uff09\n",
+            -22.125
+          ],
+          [
+            "))\n",
+            -22.125
+          ],
+          [
+            "())\n",
+            -22.21875
+          ],
+          [
+            "')\n",
+            -22.21875
+          ],
+          [
+            " %",
+            -22.3125
+          ],
+          [
+            "]\n",
+            -22.3125
+          ],
+          [
+            " *",
+            -22.34375
+          ],
+          [
+            ")a",
+            -22.34375
+          ],
+          [
+            ")\\",
+            -22.5
+          ]
+        ]
+      ],
+      [
+        "   ",
+        0.0,
+        [
+          [
+            "   ",
+            0.0
+          ],
+          [
+            "       ",
+            -18.546875
+          ],
+          [
+            "a",
+            -18.6015625
+          ],
+          [
+            "  ",
+            -19.59375
+          ],
+          [
+            "</",
+            -19.921875
+          ],
+          [
+            " a",
+            -19.953125
+          ],
+          [
+            "\ta",
+            -20.03125
+          ],
+          [
+            "    ",
+            -20.625
+          ],
+          [
+            "    \n",
+            -21.03125
+          ],
+          [
+            "#",
+            -21.109375
+          ],
+          [
+            " ",
+            -21.59375
+          ],
+          [
+            "<<<<",
+            -21.75
+          ],
+          [
+            "<|eom|>",
+            -21.875
+          ],
+          [
+            "     ",
+            -22.09375
+          ],
+          [
+            "           ",
+            -22.09375
+          ],
+          [
+            "print",
+            -22.1875
+          ],
+          [
+            "n",
+            -22.25
+          ],
+          [
+            "c",
+            -22.375
+          ],
+          [
+            "for",
+            -22.46875
+          ],
+          [
+            "<",
+            -22.46875
+          ]
+        ]
+      ],
+      [
+        " a",
+        -2.3841855067985307e-07,
+        [
+          [
+            " a",
+            -2.3841855067985307e-07
+          ],
+          [
+            " temp",
+            -15.9296875
+          ],
+          [
+            " #",
+            -16.4765625
+          ],
+          [
+            " next",
+            -16.740234375
+          ],
+          [
+            " tmp",
+            -17.578125
+          ],
+          [
+            " nxt",
+            -17.71875
+          ],
+          [
+            " c",
+            -17.78515625
+          ],
+          [
+            " print",
+            -17.9921875
+          ],
+          [
+            "<|eom|>",
+            -18.8828125
+          ],
+          [
+            " t",
+            -19.234375
+          ],
+          [
+            " b",
+            -19.484375
+          ],
+          [
+            " _",
+            -20.0625
+          ],
+          [
+            " if",
+            -20.0625
+          ],
+          [
+            " x",
+            -20.125
+          ],
+          [
+            " n",
+            -20.265625
+          ],
+          [
+            "<|eot|>",
+            -20.28125
+          ],
+          [
+            " total",
+            -20.578125
+          ],
+          [
+            "\ta",
+            -20.75
+          ],
+          [
+            " current",
+            -20.78125
+          ],
+          [
+            " prev",
+            -20.828125
+          ]
+        ]
+      ],
+      [
+        ",",
+        0.0,
+        [
+          [
+            ",",
+            0.0
+          ],
+          [
+            " =",
+            -19.2109375
+          ],
+          [
+            ",b",
+            -20.2109375
+          ],
+          [
+            "_,",
+            -20.3125
+          ],
+          [
+            "_next",
+            -21.15625
+          ],
+          [
+            "<|eom|>",
+            -21.203125
+          ],
+          [
+            "_new",
+            -21.3125
+          ],
+          [
+            "<|eot|>",
+            -21.3125
+          ],
+          [
+            ":",
+            -22.125
+          ],
+          [
+            "_old",
+            -22.21875
+          ],
+          [
+            " ,",
+            -22.3125
+          ],
+          [
+            "2",
+            -22.90625
+          ],
+          [
+            "_tmp",
+            -22.90625
+          ],
+          [
+            ".",
+            -22.90625
+          ],
+          [
+            " b",
+            -22.9375
+          ],
+          [
+            "_",
+            -22.96875
+          ],
+          [
+            "_b",
+            -23.0
+          ],
+          [
+            "1",
+            -23.09375
+          ],
+          [
+            " +=",
+            -23.28125
+          ],
+          [
+            "_val",
+            -23.3125
+          ]
+        ]
+      ],
+      [
+        " b",
+        0.0,
+        [
+          [
+            " b",
+            0.0
+          ],
+          [
+            " _",
+            -20.15625
+          ],
+          [
+            " t",
+            -20.71875
+          ],
+          [
+            " a",
+            -21.1875
+          ],
+          [
+            " d",
+            -21.625
+          ],
+          [
+            "<|eom|>",
+            -21.875
+          ],
+          [
+            " swap",
+            -21.9375
+          ],
+          [
+            " z",
+            -22.09375
+          ],
+          [
+            " c",
+            -22.09375
+          ],
+          [
+            " next",
+            -22.1875
+          ],
+          [
+            "<|eot|>",
+            -22.71875
+          ],
+          [
+            " y",
+            -22.875
+          ],
+          [
+            " k",
+            -23.0
+          ],
+          [
+            "\u00a0b",
+            -23.03125
+          ],
+          [
+            "_b",
+            -23.25
+          ],
+          [
+            " n",
+            -23.25
+          ],
+          [
+            " e",
+            -23.4375
+          ],
+          [
+            " l",
+            -23.4375
+          ],
+          [
+            "<|start|>",
+            -23.4375
+          ],
+          [
+            " s",
+            -23.5
+          ]
+        ]
+      ],
+      [
+        " =",
+        0.0,
+        [
+          [
+            " =",
+            0.0
+          ],
+          [
+            ",",
+            -19.6875
+          ],
+          [
+            "<|message|>",
+            -20.125
+          ],
+          [
+            "_next",
+            -20.21875
+          ],
+          [
+            "_",
+            -21.78125
+          ],
+          [
+            " b",
+            -21.78125
+          ],
+          [
+            "=b",
+            -21.875
+          ],
+          [
+            "=",
+            -22.09375
+          ],
+          [
+            "_new",
+            -22.21875
+          ],
+          [
+            "<|eot|>",
+            -22.21875
+          ],
+          [
+            "<|eom|>",
+            -22.34375
+          ],
+          [
+            " ",
+            -22.65625
+          ],
+          [
+            ".",
+            -22.75
+          ],
+          [
+            " &",
+            -22.84375
+          ],
+          [
+            "_value",
+            -22.9375
+          ],
+          [
+            " -",
+            -22.96875
+          ],
+          [
+            ".b",
+            -23.03125
+          ],
+          [
+            "_val",
+            -23.0625
+          ],
+          [
+            " +=",
+            -23.125
+          ],
+          [
+            "1",
+            -23.1875
+          ]
+        ]
+      ],
+      [
+        " b",
+        -4.768370445162873e-07,
+        [
+          [
+            " b",
+            -4.768370445162873e-07
+          ],
+          [
+            " a",
+            -14.5234375
+          ],
+          [
+            " (",
+            -18.09375
+          ],
+          [
+            " ",
+            -19.78125
+          ],
+          [
+            " next",
+            -20.1875
+          ],
+          [
+            " _",
+            -20.53125
+          ],
+          [
+            "\u00a0b",
+            -20.53125
+          ],
+          [
+            " ab",
+            -20.5625
+          ],
+          [
+            " t",
+            -20.6875
+          ],
+          [
+            "<|eom|>",
+            -20.75
+          ],
+          [
+            " n",
+            -20.75
+          ],
+          [
+            " c",
+            -20.75
+          ],
+          [
+            "b",
+            -20.75
+          ],
+          [
+            " int",
+            -20.75
+          ],
+          [
+            "<|eot|>",
+            -20.875
+          ],
+          [
+            " sum",
+            -20.96875
+          ],
+          [
+            " bb",
+            -21.0625
+          ],
+          [
+            " f",
+            -21.15625
+          ],
+          [
+            " p",
+            -21.1875
+          ],
+          [
+            " r",
+            -21.25
+          ]
+        ]
+      ],
+      [
+        ",",
+        0.0,
+        [
+          [
+            ",",
+            0.0
+          ],
+          [
+            " +",
+            -18.9765625
+          ],
+          [
+            "<|eom|>",
+            -19.46875
+          ],
+          [
+            "<|eot|>",
+            -20.703125
+          ],
+          [
+            " %",
+            -21.03125
+          ],
+          [
+            ".a",
+            -21.078125
+          ],
+          [
+            " if",
+            -21.140625
+          ],
+          [
+            " ,",
+            -21.15625
+          ],
+          [
+            " -",
+            -21.1875
+          ],
+          [
+            " /",
+            -21.4375
+          ],
+          [
+            " a",
+            -21.65625
+          ],
+          [
+            " &",
+            -21.65625
+          ],
+          [
+            " *",
+            -21.6875
+          ],
+          [
+            ".c",
+            -21.75
+          ],
+          [
+            "[",
+            -21.8125
+          ],
+          [
+            ".",
+            -21.90625
+          ],
+          [
+            "[a",
+            -22.03125
+          ],
+          [
+            ".value",
+            -22.09375
+          ],
+          [
+            "-b",
+            -22.15625
+          ],
+          [
+            "/a",
+            -22.3125
+          ]
+        ]
+      ],
+      [
+        " a",
+        -2.3841855067985307e-07,
+        [
+          [
+            " a",
+            -2.3841855067985307e-07
+          ],
+          [
+            " b",
+            -15.34375
+          ],
+          [
+            " (",
+            -18.875
+          ],
+          [
+            " sum",
+            -20.5
+          ],
+          [
+            "<|eom|>",
+            -21.25
+          ],
+          [
+            " ",
+            -21.25
+          ],
+          [
+            " \u0430",
+            -21.25
+          ],
+          [
+            "\u00a0a",
+            -21.3125
+          ],
+          [
+            " int",
+            -21.40625
+          ],
+          [
+            " abs",
+            -21.71875
+          ],
+          [
+            " f",
+            -22.25
+          ],
+          [
+            " next",
+            -22.34375
+          ],
+          [
+            " c",
+            -22.34375
+          ],
+          [
+            " _",
+            -22.4375
+          ],
+          [
+            " float",
+            -22.5625
+          ],
+          [
+            " ab",
+            -22.5625
+          ],
+          [
+            " [",
+            -22.625
+          ],
+          [
+            " \"",
+            -22.71875
+          ],
+          [
+            " print",
+            -22.75
+          ],
+          [
+            " i",
+            -22.75
+          ]
+        ]
+      ],
+      [
+        " +",
+        0.0,
+        [
+          [
+            " +",
+            0.0
+          ],
+          [
+            "<|eom|>",
+            -17.286376953125
+          ],
+          [
+            "+b",
+            -17.640625
+          ],
+          [
+            "<|eot|>",
+            -20.203125
+          ],
+          [
+            " -",
+            -20.203125
+          ],
+          [
+            " b",
+            -20.3125
+          ],
+          [
+            " *",
+            -20.390625
+          ],
+          [
+            "<|message|>",
+            -20.703125
+          ],
+          [
+            " if",
+            -20.875
+          ],
+          [
+            "\n",
+            -21.0
+          ],
+          [
+            " %",
+            -21.21875
+          ],
+          [
+            " /",
+            -21.34375
+          ],
+          [
+            ",",
+            -21.75
+          ],
+          [
+            "-b",
+            -22.03125
+          ],
+          [
+            "_b",
+            -22.8125
+          ],
+          [
+            " ",
+            -22.84375
+          ],
+          [
+            "\n\n",
+            -22.9375
+          ],
+          [
+            "</",
+            -22.9375
+          ],
+          [
+            " =",
+            -23.0
+          ],
+          [
+            " &",
+            -23.0625
+          ]
+        ]
+      ],
+      [
+        " b",
+        0.0,
+        [
+          [
+            " b",
+            0.0
+          ],
+          [
+            " a",
+            -19.375
+          ],
+          [
+            "<|eom|>",
+            -20.125
+          ],
+          [
+            "\u00a0b",
+            -20.28125
+          ],
+          [
+            " ",
+            -20.875
+          ],
+          [
+            "<|eot|>",
+            -20.90625
+          ],
+          [
+            " c",
+            -21.0
+          ],
+          [
+            "b",
+            -21.375
+          ],
+          [
+            " bb",
+            -21.53125
+          ],
+          [
+            " n",
+            -21.75
+          ],
+          [
+            " t",
+            -21.8125
+          ],
+          [
+            " (",
+            -21.90625
+          ],
+          [
+            " B",
+            -21.90625
+          ],
+          [
+            " bi",
+            -21.90625
+          ],
+          [
+            " _",
+            -22.03125
+          ],
+          [
+            " v",
+            -22.1875
+          ],
+          [
+            " p",
+            -22.21875
+          ],
+          [
+            " beta",
+            -22.25
+          ],
+          [
+            " d",
+            -22.34375
+          ],
+          [
+            " s",
+            -22.34375
+          ]
+        ]
+      ],
+      [
+        "\n",
+        -0.0003589939442463219,
+        [
+          [
+            "\n",
+            -0.0003589939442463219
+          ],
+          [
+            "</",
+            -7.937859058380127
+          ],
+          [
+            "<|eom|>",
+            -13.812858581542969
+          ],
+          [
+            "\n\n\n",
+            -14.672233581542969
+          ],
+          [
+            "\n\n",
+            -15.078483581542969
+          ],
+          [
+            "<|eot|>",
+            -17.00817108154297
+          ],
+          [
+            " \n",
+            -17.68785858154297
+          ],
+          [
+            " ",
+            -18.17028045654297
+          ],
+          [
+            "<br",
+            -18.76598358154297
+          ],
+          [
+            ")\n",
+            -18.89488983154297
+          ],
+          [
+            " if",
+            -19.11754608154297
+          ],
+          [
+            ">\n",
+            -19.17223358154297
+          ],
+          [
+            " </",
+            -19.32067108154297
+          ],
+          [
+            "<|message|>",
+            -19.39098358154297
+          ],
+          [
+            " +",
+            -19.43785858154297
+          ],
+          [
+            "\\n",
+            -19.74254608154297
+          ],
+          [
+            "\r\n",
+            -19.78160858154297
+          ],
+          [
+            " En",
+            -19.92223358154297
+          ],
+          [
+            "<",
+            -20.10973358154297
+          ],
+          [
+            ".\n",
+            -20.32848358154297
+          ]
+        ]
+      ],
+      [
+        "</",
+        0.0,
+        [
+          [
+            "</",
+            0.0
+          ],
+          [
+            "if",
+            -17.90625
+          ],
+          [
+            "   ",
+            -17.919921875
+          ],
+          [
+            "print",
+            -18.37109375
+          ],
+          [
+            "EOF",
+            -18.7890625
+          ],
+          [
+            "from",
+            -19.3359375
+          ],
+          [
+            "```",
+            -19.5078125
+          ],
+          [
+            "#",
+            -19.7421875
+          ],
+          [
+            "main",
+            -19.796875
+          ],
+          [
+            "<|eot|>",
+            -19.859375
+          ],
+          [
+            "\"\"\"\n",
+            -19.90625
+          ],
+          [
+            "PY",
+            -19.90625
+          ],
+          [
+            ">\n",
+            -19.90625
+          ],
+          [
+            "a",
+            -19.984375
+          ],
+          [
+            " </",
+            -19.984375
+          ],
+          [
+            "<",
+            -20.078125
+          ],
+          [
+            "<|eom|>",
+            -20.1640625
+          ],
+          [
+            "}\n",
+            -20.5
+          ],
+          [
+            "r",
+            -20.609375
+          ],
+          [
+            "n",
+            -20.65625
+          ]
+        ]
+      ],
+      [
+        "atem",
+        -5.960462772236497e-07,
+        [
+          [
+            "atem",
+            -5.960462772236497e-07
+          ],
+          [
+            "content",
+            -14.593750953674316
+          ],
+          [
+            "script",
+            -17.669921875
+          ],
+          [
+            "ant",
+            -18.1640625
+          ],
+          [
+            "body",
+            -18.31640625
+          ],
+          [
+            "parameter",
+            -18.96875
+          ],
+          [
+            "write",
+            -19.265625
+          ],
+          [
+            "item",
+            -19.4453125
+          ],
+          [
+            "file",
+            -19.59375
+          ],
+          [
+            "textarea",
+            -19.65625
+          ],
+          [
+            "div",
+            -20.078125
+          ],
+          [
+            "name",
+            -20.078125
+          ],
+          [
+            "main",
+            -20.359375
+          ],
+          [
+            "end",
+            -20.40625
+          ],
+          [
+            " Coleman",
+            -20.515625
+          ],
+          [
+            "n",
+            -20.515625
+          ],
+          [
+            "ent",
+            -20.75
+          ],
+          [
+            "python",
+            -20.75
+          ],
+          [
+            "text",
+            -20.828125
+          ],
+          [
+            "code",
+            -20.90625
+          ]
+        ]
+      ],
+      [
+        ":",
+        -1.1920928244535389e-07,
+        [
+          [
+            ":",
+            -1.1920928244535389e-07
+          ],
+          [
+            ":)\n",
+            -16.4375
+          ],
+          [
+            ":data",
+            -20.359375
+          ],
+          [
+            ":function",
+            -20.53125
+          ],
+          [
+            ":;\"",
+            -20.71875
+          ],
+          [
+            ":start",
+            -21.03125
+          ],
+          [
+            ":left",
+            -21.09375
+          ],
+          [
+            "::",
+            -21.109375
+          ],
+          [
+            ":true",
+            -21.1875
+          ],
+          [
+            ":)",
+            -21.28125
+          ],
+          [
+            ":string",
+            -21.390625
+          ],
+          [
+            "<|start|>",
+            -21.5
+          ],
+          [
+            ":block",
+            -21.78125
+          ],
+          [
+            ":a",
+            -21.8125
+          ],
+          [
+            ":=",
+            -21.875
+          ],
+          [
+            ":none",
+            -21.90625
+          ],
+          [
+            ":K",
+            -21.96875
+          ],
+          [
+            ":message",
+            -21.96875
+          ],
+          [
+            ":self",
+            -22.015625
+          ],
+          [
+            ":])\n",
+            -22.078125
+          ]
+        ]
+      ],
+      [
+        "parameter",
+        0.0,
+        [
+          [
+            "parameter",
+            0.0
+          ],
+          [
+            "py",
+            -18.119140625
+          ],
+          [
+            "<|eot|>",
+            -18.7890625
+          ],
+          [
+            "(parameter",
+            -19.7109375
+          ],
+          [
+            " parameter",
+            -19.7109375
+          ],
+          [
+            "eline",
+            -19.796875
+          ],
+          [
+            "po",
+            -20.21875
+          ],
+          [
+            "invoke",
+            -20.5625
+          ],
+          [
+            "target",
+            -21.0
+          ],
+          [
+            "buffer",
+            -21.03125
+          ],
+          [
+            "part",
+            -21.359375
+          ],
+          [
+            "space",
+            -21.421875
+          ],
+          [
+            "operator",
+            -21.5
+          ],
+          [
+            "program",
+            -21.578125
+          ],
+          [
+            "output",
+            -21.71875
+          ],
+          [
+            "module",
+            -21.75
+          ],
+          [
+            "POINT",
+            -21.78125
+          ],
+          [
+            "file",
+            -21.78125
+          ],
+          [
+            "payload",
+            -21.9375
+          ],
+          [
+            "def",
+            -21.9375
+          ]
+        ]
+      ],
+      [
+        ">\n",
+        0.0,
+        [
+          [
+            ">\n",
+            0.0
+          ],
+          [
+            ">",
+            -18.59375
+          ],
+          [
+            ">\n///",
+            -19.15625
+          ],
+          [
+            ">\\",
+            -19.1875
+          ],
+          [
+            "<|message|>",
+            -19.71875
+          ],
+          [
+            ">{\"",
+            -19.71875
+          ],
+          [
+            ">\n//",
+            -19.875
+          ],
+          [
+            ">true",
+            -20.34375
+          ],
+          [
+            ">;\n",
+            -20.78125
+          ],
+          [
+            "<|start|>",
+            -20.96875
+          ],
+          [
+            "_calls",
+            -21.1875
+          ],
+          [
+            ">s",
+            -21.1875
+          ],
+          [
+            " Arsen",
+            -21.59375
+          ],
+          [
+            ">n",
+            -21.59375
+          ],
+          [
+            ">\n\n\n",
+            -21.6875
+          ],
+          [
+            " >\n",
+            -21.90625
+          ],
+          [
+            "}>\n",
+            -22.03125
+          ],
+          [
+            ">\"\n",
+            -22.0625
+          ],
+          [
+            ">}\n",
+            -22.25
+          ],
+          [
+            " name",
+            -22.3125
+          ]
+        ]
+      ],
+      [
+        "</",
+        0.0,
+        [
+          [
+            "</",
+            0.0
+          ],
+          [
+            "<",
+            -18.078125
+          ],
+          [
+            "<|eot|>",
+            -19.1875
+          ],
+          [
+            "}</",
+            -21.25
+          ],
+          [
+            "<|eom|>",
+            -21.34375
+          ],
+          [
+            "<|message|>",
+            -21.4375
+          ],
+          [
+            "   ",
+            -22.46875
+          ],
+          [
+            "end",
+            -22.71875
+          ],
+          [
+            "}",
+            -22.78125
+          ],
+          [
+            "de",
+            -23.0
+          ],
+          [
+            "deb",
+            -23.09375
+          ],
+          [
+            "<!--",
+            -23.09375
+          ],
+          [
+            ")</",
+            -23.09375
+          ],
+          [
+            "}}\n",
+            -23.21875
+          ],
+          [
+            "__",
+            -23.4375
+          ],
+          [
+            "\u9996",
+            -23.4375
+          ],
+          [
+            "<\\/",
+            -23.4375
+          ],
+          [
+            "}\n",
+            -23.53125
+          ],
+          [
+            "<|start|>",
+            -23.53125
+          ],
+          [
+            "1",
+            -23.625
+          ]
+        ]
+      ],
+      [
+        "atem",
+        0.0,
+        [
+          [
+            "atem",
+            0.0
+          ],
+          [
+            "ant",
+            -19.9375
+          ],
+          [
+            "function",
+            -20.265625
+          ],
+          [
+            "<|eot|>",
+            -20.5390625
+          ],
+          [
+            "em",
+            -20.5390625
+          ],
+          [
+            "asm",
+            -20.90625
+          ],
+          [
+            "home",
+            -21.53125
+          ],
+          [
+            "len",
+            -21.65625
+          ],
+          [
+            "nam",
+            -21.6875
+          ],
+          [
+            "dl",
+            -21.90625
+          ],
+          [
+            "aff",
+            -21.9375
+          ],
+          [
+            "assistant",
+            -21.984375
+          ],
+          [
+            "de",
+            -21.984375
+          ],
+          [
+            "atim",
+            -22.25
+          ],
+          [
+            "nth",
+            -22.25
+          ],
+          [
+            "event",
+            -22.625
+          ],
+          [
+            "ates",
+            -22.625
+          ],
+          [
+            "head",
+            -22.8125
+          ],
+          [
+            "autom",
+            -22.8125
+          ],
+          [
+            "ans",
+            -22.96875
+          ]
+        ]
+      ],
+      [
+        ":",
+        0.0,
+        [
+          [
+            ":",
+            0.0
+          ],
+          [
+            ":)\n",
+            -18.73974609375
+          ],
+          [
+            ":function",
+            -19.076171875
+          ],
+          [
+            ":;\"",
+            -20.5859375
+          ],
+          [
+            ":)",
+            -20.9375
+          ],
+          [
+            "<|start|>",
+            -21.375
+          ],
+          [
+            ":...",
+            -22.03125
+          ],
+          [
+            ":,",
+            -22.140625
+          ],
+          [
+            "BOX",
+            -22.296875
+          ],
+          [
+            " file",
+            -22.34375
+          ],
+          [
+            ":true",
+            -22.453125
+          ],
+          [
+            ":W",
+            -22.46875
+          ],
+          [
+            ":=",
+            -22.46875
+          ],
+          [
+            ":image",
+            -22.5
+          ],
+          [
+            ":**",
+            -22.71875
+          ],
+          [
+            ":k",
+            -22.75
+          ],
+          [
+            " iterative",
+            -22.78125
+          ],
+          [
+            ":string",
+            -22.875
+          ],
+          [
+            ":any",
+            -22.9375
+          ],
+          [
+            ":none",
+            -22.96875
+          ]
+        ]
+      ],
+      [
+        "invoke",
+        0.0,
+        [
+          [
+            "invoke",
+            0.0
+          ],
+          [
+            "parameter",
+            -18.71875
+          ],
+          [
+            "iterator",
+            -19.2109375
+          ],
+          [
+            "<|eot|>",
+            -19.421875
+          ],
+          [
+            "ide",
+            -19.5
+          ],
+          [
+            "ice",
+            -19.765625
+          ],
+          [
+            "iterate",
+            -20.09375
+          ],
+          [
+            "assistant",
+            -20.453125
+          ],
+          [
+            "file",
+            -20.78125
+          ],
+          [
+            "eline",
+            -21.34375
+          ],
+          [
+            "induced",
+            -21.46875
+          ],
+          [
+            "join",
+            -21.59375
+          ],
+          [
+            "video",
+            -21.75
+          ],
+          [
+            "-index",
+            -22.125
+          ],
+          [
+            "ict",
+            -22.1875
+          ],
+          [
+            "Invoke",
+            -22.21875
+          ],
+          [
+            "ivate",
+            -22.21875
+          ],
+          [
+            "_calls",
+            -22.25
+          ],
+          [
+            "iter",
+            -22.28125
+          ],
+          [
+            "ital",
+            -22.3125
+          ]
+        ]
+      ],
+      [
+        ">\n",
+        -1.1920928244535389e-07,
+        [
+          [
+            ">\n",
+            -1.1920928244535389e-07
+          ],
+          [
+            ">\n///",
+            -16.083984375
+          ],
+          [
+            "<|eom|>",
+            -16.76953125
+          ],
+          [
+            ">",
+            -17.7890625
+          ],
+          [
+            ">\",\n",
+            -18.6875
+          ],
+          [
+            "<|start|>",
+            -18.875
+          ],
+          [
+            ">,\n",
+            -19.65625
+          ],
+          [
+            "\">\n",
+            -19.78125
+          ],
+          [
+            "></",
+            -19.796875
+          ],
+          [
+            "_context",
+            -20.34375
+          ],
+          [
+            ">',\n",
+            -20.78125
+          ],
+          [
+            " name",
+            -20.8125
+          ],
+          [
+            ">\n\n",
+            -21.03125
+          ],
+          [
+            ">,",
+            -21.28125
+          ],
+          [
+            ">;\n",
+            -21.5
+          ],
+          [
+            "fund",
+            -21.875
+          ],
+          [
+            "<|eot|>",
+            -21.9375
+          ],
+          [
+            ">-->\n",
+            -21.96875
+          ],
+          [
+            ">`;\n",
+            -22.0
+          ],
+          [
+            ">\n\n\n",
+            -22.03125
+          ]
+        ]
+      ],
+      [
+        "</",
+        0.0,
+        [
+          [
+            "</",
+            0.0
+          ],
+          [
+            "<|eot|>",
+            -17.6796875
+          ],
+          [
+            "<",
+            -18.140625
+          ],
+          [
+            "}</",
+            -20.25
+          ],
+          [
+            "<|eom|>",
+            -20.28125
+          ],
+          [
+            "]]",
+            -21.265625
+          ],
+          [
+            " </",
+            -21.78125
+          ],
+          [
+            "invoke",
+            -21.875
+          ],
+          [
+            "cmd",
+            -22.03125
+          ],
+          [
+            ")</",
+            -22.125
+          ],
+          [
+            "<|start|>",
+            -22.28125
+          ],
+          [
+            "1",
+            -22.40625
+          ],
+          [
+            "<br",
+            -22.4375
+          ],
+          [
+            "!</",
+            -22.4375
+          ],
+          [
+            "\"</",
+            -22.5
+          ],
+          [
+            "```",
+            -22.65625
+          ],
+          [
+            "></",
+            -22.65625
+          ],
+          [
+            "/",
+            -22.71875
+          ],
+          [
+            "/</",
+            -22.9375
+          ],
+          [
+            "de",
+            -22.9375
+          ]
+        ]
+      ],
+      [
+        "atem",
+        -1.1920928244535389e-07,
+        [
+          [
+            "atem",
+            -1.1920928244535389e-07
+          ],
+          [
+            "em",
+            -18.84765625
+          ],
+          [
+            "item",
+            -19.39453125
+          ],
+          [
+            "cmd",
+            -19.4296875
+          ],
+          [
+            "div",
+            -19.6015625
+          ],
+          [
+            "pr",
+            -19.84375
+          ],
+          [
+            "important",
+            -20.046875
+          ],
+          [
+            "<|eot|>",
+            -20.21875
+          ],
+          [
+            "ates",
+            -20.34375
+          ],
+          [
+            "code",
+            -20.4140625
+          ],
+          [
+            "ant",
+            -20.421875
+          ],
+          [
+            "home",
+            -20.546875
+          ],
+          [
+            "te",
+            -20.5625
+          ],
+          [
+            "main",
+            -20.5625
+          ],
+          [
+            "content",
+            -20.75
+          ],
+          [
+            "assistant",
+            -20.828125
+          ],
+          [
+            "app",
+            -20.890625
+          ],
+          [
+            "function",
+            -20.890625
+          ],
+          [
+            "lean",
+            -20.9375
+          ],
+          [
+            "invoke",
+            -21.015625
+          ]
+        ]
+      ],
+      [
+        ":function",
+        0.0,
+        [
+          [
+            ":function",
+            0.0
+          ],
+          [
+            "kan",
+            -18.375
+          ],
+          [
+            "q",
+            -19.34375
+          ],
+          [
+            "<|start|>",
+            -19.46875
+          ],
+          [
+            ":",
+            -19.796875
+          ],
+          [
+            "By",
+            -20.75
+          ],
+          [
+            "<|message|>",
+            -21.6875
+          ],
+          [
+            "</",
+            -21.71875
+          ],
+          [
+            ":</",
+            -21.78125
+          ],
+          [
+            "/function",
+            -22.125
+          ],
+          [
+            "<|eom|>",
+            -22.34375
+          ],
+          [
+            "State",
+            -22.375
+          ],
+          [
+            " loop",
+            -22.65625
+          ],
+          [
+            " function",
+            -22.65625
+          ],
+          [
+            "*",
+            -22.71875
+          ],
+          [
+            "  \n",
+            -22.71875
+          ],
+          [
+            "\u3000\u5728",
+            -22.875
+          ],
+          [
+            "",
+            -22.9375
+          ],
+          [
+            ":true",
+            -22.9375
+          ],
+          [
+            "\n",
+            -23.15625
+          ]
+        ]
+      ],
+      [
+        "_calls",
+        -1.1920928244535389e-07,
+        [
+          [
+            "_calls",
+            -1.1920928244535389e-07
+          ],
+          [
+            ".nih",
+            -17.390625
+          ],
+          [
+            "_msgs",
+            -17.92578125
+          ],
+          [
+            "_tokens",
+            -18.03515625
+          ],
+          [
+            "icted",
+            -18.580078125
+          ],
+          [
+            "++.",
+            -19.0546875
+          ],
+          [
+            "_context",
+            -19.21875
+          ],
+          [
+            "Selector",
+            -19.4765625
+          ],
+          [
+            "ns",
+            -19.9296875
+          ],
+          [
+            " name",
+            -20.328125
+          ],
+          [
+            "\u00b9",
+            -20.40625
+          ],
+          [
+            "\u3044\u307e\u3057\u305f",
+            -20.609375
+          ],
+          [
+            "Listener",
+            -20.84375
+          ],
+          [
+            "Calls",
+            -21.234375
+          ],
+          [
+            " States",
+            -21.5625
+          ],
+          [
+            "ils",
+            -21.75
+          ],
+          [
+            "_mode",
+            -21.765625
+          ],
+          [
+            "n\u00e9",
+            -21.84375
+          ],
+          [
+            "_misc",
+            -21.859375
+          ],
+          [
+            " Cus",
+            -22.09375
+          ]
+        ]
+      ],
+      [
+        ">",
+        -4.768370445162873e-07,
+        [
+          [
+            ">",
+            -4.768370445162873e-07
+          ],
+          [
+            ">\n\n",
+            -15.203125
+          ],
+          [
+            "<|eom|>",
+            -16.34375
+          ],
+          [
+            "",
+            -16.3671875
+          ],
+          [
+            "<|eot|>",
+            -17.7421875
+          ],
+          [
+            "assistant",
+            -17.8984375
+          ],
+          [
+            ">\n",
+            -18.671875
+          ],
+          [
+            "/bin",
+            -18.9375
+          ],
+          [
+            "",
+            -19.59375
+          ],
+          [
+            "",
+            -19.84375
+          ],
+          [
+            "ed",
+            -19.9375
+          ],
+          [
+            "?v",
+            -20.03125
+          ],
+          [
+            "",
+            -20.03125
+          ],
+          [
+            "&",
+            -20.25
+          ],
+          [
+            "any",
+            -20.34375
+          ],
+          [
+            "",
+            -20.390625
+          ],
+          [
+            "/libs",
+            -20.40625
+          ],
+          [
+            ">;\n\n",
+            -20.546875
+          ],
+          [
+            "",
+            -20.5625
+          ],
+          [
+            "",
+            -20.578125
+          ]
+        ]
+      ],
+      [
+        "<|eot|>",
+        -2.7418097943154862e-06,
+        [
+          [
+            "<|eot|>",
+            -2.7418097943154862e-06
+          ],
+          [
+            "<|eom|>",
+            -12.90625286102295
+          ],
+          [
+            " end",
+            -16.031251907348633
+          ],
+          [
+            "```",
+            -19.558595657348633
+          ],
+          [
+            "end",
+            -19.742189407348633
+          ],
+          [
+            "<|message|>",
+            -20.375001907348633
+          ],
+          [
+            " End",
+            -20.609376907348633
+          ],
+          [
+            "$$",
+            -20.742189407348633
+          ],
+          [
+            "=self",
+            -21.031251907348633
+          ],
+          [
+            "assistant",
+            -21.531251907348633
+          ],
+          [
+            "EOF",
+            -21.531251907348633
+          ],
+          [
+            "\u0000",
+            -21.671876907348633
+          ],
+          [
+            "End",
+            -21.718751907348633
+          ],
+          [
+            "<|start|>",
+            -21.921876907348633
+          ],
+          [
+            "_end",
+            -22.125001907348633
+          ],
+          [
+            "self",
+            -22.187501907348633
+          ],
+          [
+            "285",
+            -22.234376907348633
+          ],
+          [
+            "767",
+            -22.312501907348633
+          ],
+          [
+            "]]",
+            -22.328126907348633
+          ],
+          [
+            "-end",
+            -22.406251907348633
+          ]
+        ]
+      ]
+    ]
+  }
+}
