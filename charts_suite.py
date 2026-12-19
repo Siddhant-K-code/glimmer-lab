@@ -79,7 +79,7 @@ def chart(plt, t):
              "seeing the output. Right: sessions on the four slow issues that ended on that claim. All 8 runs Glimmer "
              "called a pass had 2 or 3 failures.",
              source=SOURCE, legend=([Patch(color=H.TEAL), Patch(color=H.STONE)],
-                                    ["reported a pass", "read the output first"]))
+                                    ["Reported a pass", "Read the output first"]))
     plt.close(fig)
 
 

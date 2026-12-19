@@ -57,7 +57,7 @@ def chart_copy(plt, rows):
     handles = [Line2D([], [], marker="o", linestyle="", color=colors[e], markersize=8) for e in colors]
     H.finish(fig, "copy-overlap", "At xhigh, the answer is a copy of a private draft",
              "Each dot is one reply. At xhigh, Glimmer writes the story in its reasoning, often several times, then "
-             "copies the last draft out word for word.", source=SOURCE, legend=(handles, ["low", "xhigh"]))
+             "copies the last draft out word for word.", source=SOURCE, legend=(handles, ["Low", "Xhigh"]))
     plt.close(fig)
 
 
@@ -120,7 +120,7 @@ def chart_length(plt, rows, s):
                         fontweight="bold" if s[key][eff]['exact'] else "normal")
         ax.axvline(0, color=H.RULE, linewidth=1, zorder=1)
         ax.set_title(lab, fontsize=11)
-        ax.set_yticks(range(len(EFFORTS)), EFFORTS)
+        ax.set_yticks(range(len(EFFORTS)), [e.capitalize() for e in EFFORTS])
         ax.set_ylim(len(EFFORTS) - 0.4, -0.6)
         lim = max(12, max((abs(100 * r["off_by"] / target) for r in rows if r.get("task") == key and "count" in r),
                           default=10) * 1.15)
@@ -133,7 +133,7 @@ def chart_length(plt, rows, s):
              "Length returned against length asked for, one dot per reply; on the right, replies exactly on target. "
              "Glimmer numbers the words of its draft in private, then trims; at high and xhigh, 24 of 24 English "
              "stories came back exact.", source=SOURCE,
-             legend=(handles, ["exactly on target", "off target"]))
+             legend=(handles, ["Exactly on target", "Off target"]))
     plt.close(fig)
 
 
