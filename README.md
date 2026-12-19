@@ -2,7 +2,7 @@
 
 Experiments on [Muse Glimmer 1.5](https://huggingface.co/collections/meta-models/muse-glimmer-15) (30B dense, Apache 2.0), served by vLLM on one rented NVIDIA RTX PRO 6000 (96 GB) the day after release: Meta's NVFP4 checkpoint with the DFlash-2 drafter, and the BF16 checkpoint as the reference. Same card, harnesses and tasks as [qwen-lab](https://github.com/Siddhant-K-code/qwen-lab), so the two read side by side.
 
-Write-up: PENDING (link once published). Full numbers: [REPORT.md](REPORT.md).
+Write-up: [Learnings from self-hosting Muse Glimmer: it kept pace with Sonnet](https://siddhantkhare.com/writing/self-hosting-muse-glimmer). Full numbers: [REPORT.md](REPORT.md).
 
 ![At xhigh, the answer is a copy of a private draft](results/charts/copy-overlap.png)
 
